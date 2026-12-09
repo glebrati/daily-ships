@@ -115,7 +115,7 @@ static void test_register_formats(void)
     TST_NEAR(s.cj_c, -0.015625, 1e-9);
     TST_EQ(s.fault, 0x40);
     /* the unused low bits are ignored */
-    m->reg[0x0B] = 0x03;
+    m->reg[0x0B] = 0xFF; /* 0xFFFC with both unused bits set */
     m->reg[0x0E] = 0x1F;
     TST_EQ(max31856_read(HAL_SPI_TC1, &s), 0);
     TST_NEAR(s.tc_c, 1600.0, 1e-9);

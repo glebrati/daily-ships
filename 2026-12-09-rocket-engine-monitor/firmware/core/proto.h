@@ -86,6 +86,7 @@ typedef struct {
     uint32_t       t_ms;
     const uint8_t *payload; /* points into the packet buffer              */
     uint16_t       len;
+    bool           len_ok;  /* payload length matches msg_id              */
 } proto_pkt_t;
 
 /* Length rule per message id. Known ids must match exactly (LOG_DATA:
@@ -94,17 +95,27 @@ typedef struct {
  * answer them with ACK UNKNOWN. */
 bool proto_len_ok(uint8_t msg_id, const uint8_t *payload, size_t len);
 
-/* Validate a decoded packet (no COBS) and split it into fields. */
+/* Validate a decoded packet (no COBS) and split it into fields. Returns
+ * PROTO_E_SHORT or PROTO_E_CRC for a damaged packet (out untouched). For an
+ * intact packet the fields are always filled in; the result is PROTO_OK,
+ * or PROTO_E_LEN with out->len_ok = false when the payload length does not
+ * match the message id. */
 proto_err_t proto_parse_packet(const uint8_t *pkt, size_t len, proto_pkt_t *out);
 
-/* Byte stream receiver. Every dropped frame (COBS, short, CRC, length)
- * increments rx_errors and its per cause counter. */
+/* Byte stream receiver of the device (rems_icd.h, docs/ICD.md section 2).
+ * Transport errors (bad COBS, overlong frame, fewer bytes than header and
+ * CRC, bad CRC) are dropped and counted in rx_errors (HEALTH.rx_errors) and
+ * in their per cause counter. Every intact packet is delivered, including
+ * one whose length does not match its id (out->len_ok = false, counted in
+ * len_mismatch, not in rx_errors), because an intact command is always
+ * answered: ACK BAD_LEN or ACK UNKNOWN. */
 typedef struct {
     cobs_stream_t cobs;
     uint8_t       buf[REMS_MAX_PACKET];
     uint32_t      rx_ok;
     uint32_t      rx_errors;
-    uint32_t      err_cobs, err_short, err_crc, err_len;
+    uint32_t      err_cobs, err_short, err_crc;
+    uint32_t      len_mismatch;  /* intact, delivered, not in rx_errors   */
 } proto_rx_t;
 
 void proto_rx_init(proto_rx_t *rx);

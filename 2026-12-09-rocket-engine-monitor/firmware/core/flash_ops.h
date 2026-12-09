@@ -4,12 +4,12 @@
  * after every program or erase).
  *
  * Rules every user of this struct follows:
- *   - program_start / erase_start / read are only called when busy() is
+ *   * program_start / erase_start / read are only called when busy() is
  *     false, so whoever finds the chip idle may start an operation and every
  *     earlier operation (of any user) is known to be complete;
- *   - program_start never crosses a 256 byte page and copies the data before
+ *   * program_start never crosses a 256 byte page and copies the data before
  *     it returns (the SPI transfer is done, only the cell programming runs);
- *   - erase_start takes a 4 KiB aligned address. */
+ *   * erase_start takes a 4 KiB aligned address. */
 #ifndef REMS_FLASH_OPS_H
 #define REMS_FLASH_OPS_H
 #include <stdbool.h>

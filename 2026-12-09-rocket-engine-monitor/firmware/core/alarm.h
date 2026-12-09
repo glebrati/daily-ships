@@ -6,7 +6,7 @@
  *  2. Each level (caution, warning) has its own persistence counter. It
  *     sets when the value is beyond a limit (v > hi or v < lo) for persist
  *     consecutive evaluations, and clears when it is back inside both limits
- *     by hyst (v <= hi - hyst and v >= lo + hyst) for persist evaluations.
+ *     by hyst (v <= hi-hyst and v >= lo + hyst) for persist evaluations.
  *     A value inside the hysteresis band resets the counter.
  *  3. warning implies caution is not reported: the TLM caution mask is
  *     caution & ~warning_mask (the latched view), so a channel shows one

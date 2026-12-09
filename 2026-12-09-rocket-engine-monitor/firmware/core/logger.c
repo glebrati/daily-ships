@@ -195,6 +195,9 @@ bool log_push(logger_t *lg, const uint8_t rec[REMS_LOG_REC_LEN])
     uint16_t slot = (uint16_t)((lg->r_head + lg->r_count) % LOG_RING_LEN);
     memcpy(lg->ring[slot], rec, REMS_LOG_REC_LEN);
     lg->r_count++;
+    if (lg->r_count > lg->max_ring) {
+        lg->max_ring = lg->r_count;
+    }
     return true;
 }
 
@@ -373,6 +376,9 @@ void log_step(logger_t *lg)
         want = LOG_CAPACITY;
     }
     if (lg->erased_end < want) {
+        if (lg->r_count > 0u && lg->wp >= lg->erased_end) {
+            lg->erase_stalls++;
+        }
         (void)issue_erase(lg, lg->erased_end, LOG_OP_ERASE);
     }
 }

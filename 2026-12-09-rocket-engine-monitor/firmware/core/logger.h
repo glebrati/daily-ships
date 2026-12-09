@@ -1,24 +1,27 @@
 /* logger.h : NOR flash data logger (ICD section 8, record layout in
  * rems_icd.h).
  *
- *  - 32 byte records, 8 per 256 byte page, 128 per 4 KiB sector, linear fill
+ *  * 32 byte records, 8 per 256 byte page, 128 per 4 KiB sector, linear fill
  *    of 0x010000..0xFFFFFF (LOG_CAPACITY = 522240 records), no wrap.
- *  - Records are packed at push time into a RAM ring (LOG_RING_LEN) and
+ *  * Records are packed at push time into a RAM ring (LOG_RING_LEN) and
  *    programmed one page at a time (a partial page only on flush).
- *  - Invariant: records [wp, erased_end) are known erased. Nothing is
+ *  * Invariant: records [wp, erased_end) are known erased. Nothing is
  *    programmed at or beyond erased_end, so no program ever lands in a non
  *    erased sector. The next sector is pre erased as soon as the current one
  *    is half full (64 records = 640 ms at 100 Hz, more than the 400 ms
  *    worst case sector erase of the W25Q128JV datasheet), so in steady state
- *    no program waits for an erase.
- *  - Boot: binary search for the first erased record (about 20 reads), then
+ *    no record ever waits for an erase of the sector it goes to. The chip
+ *    cannot program while it erases (the driver has no erase suspend), so
+ *    records queue in the RAM ring during a pre erase: 400 ms worst case is
+ *    40 records, the ring holds 128.
+ *  * Boot: binary search for the first erased record (about 20 reads), then
  *    the rest of that sector is checked to be really erased; if not (an
  *    interrupted erase or program), writing resumes at the next sector,
  *    which gets erased first.
- *  - Erase all walks from the highest used sector down to the first one, so
+ *  * Erase all walks from the highest used sector down to the first one, so
  *    an interruption (power loss) still leaves a written prefix followed by
  *    erased space and the binary search stays valid.
- *  - Every flash access goes through flash_ops_t and starts only when the
+ *  * Every flash access goes through flash_ops_t and starts only when the
  *    chip is idle; log_step() never waits, it returns at once if busy. */
 #ifndef REMS_LOGGER_H
 #define REMS_LOGGER_H
@@ -102,6 +105,9 @@ typedef struct {
     uint32_t void_base;   /* first record of the sector being voided    */
     uint32_t dropped;     /* records lost: ring full or log full        */
     uint32_t verify_errors;
+    uint32_t erase_stalls; /* records waited for an erase of their own
+                              sector (pre erase too late): 0 in steady state */
+    uint32_t max_ring;     /* high water mark of the RAM ring            */
     uint32_t programs, erases;
 } logger_t;
 

@@ -100,16 +100,14 @@ proto_err_t proto_parse_packet(const uint8_t *pkt, size_t len, proto_pkt_t *out)
     }
     size_t n = body - REMS_HDR_LEN;
     const uint8_t *payload = &pkt[REMS_HDR_LEN];
-    if (!proto_len_ok(pkt[0], payload, n)) {
-        return PROTO_E_LEN;
-    }
     out->msg_id = pkt[0];
     out->flags = pkt[1];
     out->seq = rems_get_u16le(&pkt[2]);
     out->t_ms = rems_get_u32le(&pkt[4]);
     out->payload = payload;
     out->len = (uint16_t)n;
-    return PROTO_OK;
+    out->len_ok = proto_len_ok(pkt[0], payload, n);
+    return out->len_ok ? PROTO_OK : PROTO_E_LEN;
 }
 
 void proto_rx_init(proto_rx_t *rx)
@@ -134,11 +132,13 @@ bool proto_rx_byte(proto_rx_t *rx, uint8_t byte, proto_pkt_t *out)
     case PROTO_OK:
         rx->rx_ok++;
         return true;
+    case PROTO_E_LEN: /* intact: delivered so the app can ACK BAD_LEN */
+        rx->rx_ok++;
+        rx->len_mismatch++;
+        return true;
     case PROTO_E_SHORT: rx->err_short++; break;
     case PROTO_E_CRC:   rx->err_crc++; break;
-    case PROTO_E_LEN:   rx->err_len++; break;
-    case PROTO_E_COBS:  rx->err_cobs++; break;
-    default: break;
+    default:            rx->err_cobs++; break;
     }
     rx->rx_errors++;
     return false;

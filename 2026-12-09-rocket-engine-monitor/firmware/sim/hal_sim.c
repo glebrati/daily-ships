@@ -569,6 +569,14 @@ uint64_t sim_wdg_max_gap_ns(void)
 }
 
 uint32_t sim_wdg_kicks(void) { return S.kicks; }
+
+void sim_wdg_reset_stats(void)
+{
+    S.max_kick_gap_ns = 0;
+    S.kicks = 0;
+    S.last_kick_ns = S.now_ns;
+    S.kicked = true;
+}
 uint8_t  hal_reset_cause(void) { return REMS_RST_POR; }
 
 void hal_uid(uint32_t uid[3])

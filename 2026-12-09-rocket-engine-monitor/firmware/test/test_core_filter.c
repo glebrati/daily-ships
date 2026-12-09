@@ -38,7 +38,7 @@ static void test_iir_step(void)
     TST_NEAR(f.a, 0.2696f, 1e-3);
     /* first sample initialises the state: no start up ramp */
     TST_NEAR(iir1_push(&f, 0.0f), 0.0f, 0);
-    /* unit step: y[n] = 1 - (1 - a)^n, exactly the sampled RC response */
+    /* unit step: y[n] = 1-(1-a)^n, exactly the sampled RC response */
     float y = 0.0f;
     int n63 = -1;
     for (int n = 1; n <= 200; n++) {

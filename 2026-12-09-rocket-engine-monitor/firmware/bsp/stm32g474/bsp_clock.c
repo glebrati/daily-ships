@@ -128,7 +128,7 @@ bool bsp_clock_init(void)
     DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
     /* PWR clock, then disable the UCPD dead battery pull downs on PB4/PB6
-     * (PWR_CR3.UCPD_DBDIS, stm32g474xx.h line 10811; same write as
+     * (PWR_CR3.UCPD_DBDIS, stm32g474xx.h lines 10811 to 10813; same write as
      * HAL_PWREx_DisableUCPDDeadBattery). PB4 is LED_RUN, PB6 is FDCAN2_TX. */
     RCC->APB1ENR1 |= RCC_APB1ENR1_PWREN;
     (void)RCC->APB1ENR1;

@@ -29,12 +29,12 @@ size_t cobs_encode(const uint8_t *in, size_t len, uint8_t *out, size_t cap);
 size_t cobs_decode(const uint8_t *in, size_t len, uint8_t *out, size_t cap);
 
 /* Streaming decoder: feed one byte at a time from an unreliable link.
- * - 0x00 always ends the current frame, so the decoder resynchronises on
+ * * 0x00 always ends the current frame, so the decoder resynchronises on
  *   the next delimiter whatever garbage came before.
- * - Empty frames (consecutive 0x00) are ignored silently.
- * - A frame that would decode to more than cap bytes is marked bad and its
+ * * Empty frames (consecutive 0x00) are ignored silently.
+ * * A frame that would decode to more than cap bytes is marked bad and its
  *   remaining bytes are discarded up to the next 0x00.
- * - A frame that ends inside a block (truncated) is bad. */
+ * * A frame that ends inside a block (truncated) is bad. */
 typedef enum {
     COBS_STREAM_NONE  = 0, /* byte consumed, no frame boundary            */
     COBS_STREAM_FRAME = 1, /* frame complete: buf[0..len) valid until the

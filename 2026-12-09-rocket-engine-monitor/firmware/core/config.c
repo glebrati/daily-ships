@@ -7,7 +7,7 @@
 #include "crc16.h"
 
 /* ---------------------------------------------------------- defaults
- * ICD section 5 table. P1/P2: MPX5100GP class gauge, P = (ratio - 0.04) /
+ * ICD section 5 table. P1/P2: MPX5100GP class gauge, P = (ratio-0.04) /
  * 0.009, so gain = 1/0.009 and offset = -0.04/0.009 rounded to binary32
  * (bit patterns 0x42DE38E4 and 0xC08E38E4, as in the config_p1 golden
  * vector). V5 and VEXC: gain 2.0 for the 10k/10k divider. */
@@ -27,7 +27,7 @@ static const cfg_default_row_t k_defaults[REMS_CH_COUNT] = {
     [REMS_CH_AIN2] = {"P2",   "kPa",  111.111115f, -4.44444466f, OFF,  80.0f,   OFF,    95.0f,   1.0f,  50},
     [REMS_CH_AIN3] = {"AIN3", "%",    100.0f,      0.0f,        OFF,   80.0f,   OFF,    95.0f,   1.0f,  50},
     [REMS_CH_AIN4] = {"AIN4", "%",    100.0f,      0.0f,        OFF,   80.0f,   OFF,    95.0f,   1.0f,  50},
-    [REMS_CH_VBUS] = {"VBUS", "V",    1.0f,        0.0f,        10.0f, 25.0f,   9.0f,   26.5f,   0.2f,  100},
+    [REMS_CH_VBUS] = {"VBUS", "V",    1.0f,        0.0f,        10.0f, 25.0f,   9.0f,   25.5f,   0.2f,  100},
     [REMS_CH_IBUS] = {"IBUS", "A",    1.0f,        0.0f,        OFF,   0.40f,   OFF,    0.45f,   0.01f, 100},
     [REMS_CH_PBUS] = {"PBUS", "W",    1.0f,        0.0f,        OFF,   5.0f,    OFF,    6.0f,    0.1f,  100},
     [REMS_CH_V5]   = {"V5",   "V",    2.0f,        0.0f,        4.75f, 5.25f,   4.60f,  5.40f,   0.03f, 200},

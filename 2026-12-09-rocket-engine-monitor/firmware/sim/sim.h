@@ -74,6 +74,7 @@ uint32_t sim_out_edges(hal_out_t pin);
 float    sim_exc_voltage(void);
 uint64_t sim_wdg_max_gap_ns(void);         /* since the first kick         */
 uint32_t sim_wdg_kicks(void);
+void     sim_wdg_reset_stats(void);         /* e.g. after app_init()        */
 uint32_t sim_can_frames(void);
 uint32_t sim_spi_errors(void);             /* bus contention, bad calls    */
 int      sim_lcd_dump_ppm(const char *path);

@@ -73,8 +73,11 @@ enum rems_ack_status {
     REMS_ACK_BUSY      = 4,
     REMS_ACK_UNKNOWN   = 5,
 };
-/* Frames with a bad CRC or bad COBS are dropped silently and counted in
- * HEALTH.rx_errors. They are never ACKed. */
+/* Frames with bad COBS, a bad CRC or fewer than 8 bytes (no full header) are
+ * dropped silently and counted in HEALTH.rx_errors. They are never ACKed.
+ * An intact command (CRC good) is always ACKed exactly once: wrong payload
+ * length -> REMS_ACK_BAD_LEN, unknown cmd_id -> REMS_ACK_UNKNOWN (not counted
+ * in rx_errors). Lead decision 2026-12-09, docs/ICD.md section 2. */
 
 /* ------------------------------------------------------------- modes */
 enum rems_mode {
@@ -127,7 +130,7 @@ enum rems_fault_bit {
     REMS_F_VEXC_LOW    = 9,  /* VEXC < 4.5 V while excitation enabled      */
     REMS_F_V5_TOL      = 10, /* V5 outside 4.5 .. 5.5 V                    */
     REMS_F_VBUS_UV     = 11, /* VBUS < 8.0 V                               */
-    REMS_F_VBUS_OV     = 12, /* VBUS > 28.0 V                              */
+    REMS_F_VBUS_OV     = 12, /* VBUS > 26.0 V (below TVS breakdown, F-03) */
     REMS_F_IBUS_OC     = 13, /* IBUS > 0.60 A                              */
     REMS_F_ADS_COMM    = 14, /* ADS1220 readback mismatch or no DRDY       */
     REMS_F_TC1_COMM    = 15,

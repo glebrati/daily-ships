@@ -181,16 +181,21 @@ def dec_ack(p: bytes) -> dict:
 LOG_FMT = "<IHBBIhhhhhhHhh"
 
 
+def _round_away(v: float) -> int:
+    """Round half away from zero, as the firmware does (C lroundf), not Python's half to even."""
+    return int(math.floor(abs(v) + 0.5)) * (1 if v >= 0 else -1)
+
+
 def enc_log_record(t_ms, session, mode, master, fault, tc1, tc2, ain, vbus, ibus, cj1) -> bytes:
     def s16(x, scale):
         if x is None or (isinstance(x, float) and math.isnan(x)):
             return -32768
-        return max(-32767, min(32767, int(round(x * scale))))
+        return max(-32767, min(32767, _round_away(x * scale)))
 
     def u16(x, scale):
         if x is None or (isinstance(x, float) and math.isnan(x)):
             return 0xFFFF
-        return max(0, min(0xFFFE, int(round(x * scale))))
+        return max(0, min(0xFFFE, _round_away(x * scale)))
 
     body = struct.pack("<IHBBIhhhhhhHhh", t_ms, session, mode, master, fault,
                        s16(tc1, 10), s16(tc2, 10), *(s16(a, 10) for a in ain),

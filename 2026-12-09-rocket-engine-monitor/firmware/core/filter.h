@@ -23,9 +23,9 @@ float med3_push(med3_t *m, float x);
 float med3_of(float a, float b, float c);
 
 /* ---------------------------------------------- first order IIR (EMA)
- * y += a (x - y) with a = 1 - exp(-2 pi fc / fs): the step invariant
+ * y += a (x-y) with a = 1-exp(-2 pi fc / fs): the step invariant
  * discretisation of an RC low pass, so after fs / (2 pi fc) samples a step
- * has reached 1 - 1/e (63.2 %). The first sample initialises y. */
+ * has reached 1-1/e (63.2 %). The first sample initialises y. */
 typedef struct {
     float a;
     float y;

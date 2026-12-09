@@ -245,23 +245,44 @@ static void test_parser_rejects(void)
     TST_EQ(feed(&rx, wire, w, &p), 0);
     TST_EQ(rx.err_crc, 2);
 
-    /* bad length per id, correct CRC */
+    /* bad length per id, correct CRC: the packet is intact, so it is
+     * delivered flagged (the app answers ACK BAD_LEN or UNKNOWN) and is not
+     * a receive error (rems_icd.h, ICD section 2) */
+    uint32_t err0 = rx.rx_errors;
     w = raw_frame(wire, REMS_CMD_SET_MODE, pl, 2, 0);
-    TST_EQ(feed(&rx, wire, w, &p), 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_EQ(p.msg_id, REMS_CMD_SET_MODE);
+    TST_EQ(p.len, 2);
+    TST_ASSERT(!p.len_ok);
+    w = raw_frame(wire, REMS_CMD_SET_MODE, pl, 0, 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(!p.len_ok);
     w = raw_frame(wire, REMS_CMD_PING, pl, 1, 0);
-    TST_EQ(feed(&rx, wire, w, &p), 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(!p.len_ok);
     w = raw_frame(wire, REMS_CMD_SET_LIMITS, pl, 16, 0);
-    TST_EQ(feed(&rx, wire, w, &p), 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(!p.len_ok);
     w = raw_frame(wire, REMS_MSG_TLM, pl, REMS_TLM_PAYLOAD_LEN - 1u, 0);
-    TST_EQ(feed(&rx, wire, w, &p), 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(!p.len_ok);
     pl[4] = 2; /* LOG_DATA count byte says 2, body holds 1 record */
     w = raw_frame(wire, REMS_MSG_LOG_DATA, pl, 5 + 32, 0);
-    TST_EQ(feed(&rx, wire, w, &p), 0);
-    TST_EQ(rx.err_len, 5);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(!p.len_ok);
+    TST_EQ(rx.len_mismatch, 6);
+    TST_EQ(rx.rx_errors, err0);
+    TST_EQ(proto_parse_packet(rx.cobs.buf, rx.cobs.len, &p), PROTO_E_LEN);
+    /* the same command with the right length */
+    w = raw_frame(wire, REMS_CMD_SET_MODE, pl, 1, 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_EQ(p.msg_id, REMS_CMD_SET_MODE);
+    TST_ASSERT(p.len_ok);
     /* LOG_DATA consistent: accepted */
     pl[4] = 1;
     w = raw_frame(wire, REMS_MSG_LOG_DATA, pl, 5 + 32, 0);
     TST_EQ(feed(&rx, wire, w, &p), 1);
+    TST_ASSERT(p.len_ok);
     /* payload above 256 bytes is rejected even for an unknown id */
     w = raw_frame(wire, 0x3E, pl, 257, 0);
     TST_EQ(feed(&rx, wire, w, &p), 0);
@@ -295,7 +316,7 @@ static void test_parser_rejects(void)
     TST_EQ(feed(&rx, noise, sizeof noise, &p), 0);
     TST_EQ(feed(&rx, wire, w, &p), 1);
     /* every rejection was counted exactly once */
-    TST_EQ(rx.rx_errors, rx.err_cobs + rx.err_short + rx.err_crc + rx.err_len);
+    TST_EQ(rx.rx_errors, rx.err_cobs + rx.err_short + rx.err_crc);
     TST_ASSERT(rx.err_cobs >= 2u); /* oversize unknown id + junk frame */
 }
 
@@ -321,7 +342,7 @@ static void test_receiver_fuzz(void)
         got += feed(&rx, wire, w, &p) == 1 && p.msg_id == REMS_CMD_RUN_BIT;
     }
     TST_EQ(got, sent);
-    TST_EQ(rx.rx_errors, rx.err_cobs + rx.err_short + rx.err_crc + rx.err_len);
+    TST_EQ(rx.rx_errors, rx.err_cobs + rx.err_short + rx.err_crc);
 }
 
 static void test_builder_limits(void)
