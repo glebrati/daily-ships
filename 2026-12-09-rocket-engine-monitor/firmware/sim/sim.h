@@ -18,7 +18,7 @@
  *   own loop exactly as it would on the board.
  *
  * Nothing in this header depends on the application, so the driver tests
- * link it without app/*.c.
+ * link it without the application sources.
  */
 #ifndef REMS_SIM_H
 #define REMS_SIM_H

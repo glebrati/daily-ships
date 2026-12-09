@@ -109,7 +109,7 @@ def selection_reason(parts, entry) -> str:
     if len(by_why) == 1 and not base:
         (w, refs), = by_why.items()
         return w if len(refs) == len(parts) else f"{', '.join(refs)}: {w}"
-    notes = "; ".join(f"{', '.join(refs)}: {w}" for w, refs in by_why.items())
+    notes = "; ".join(f"{', '.join(refs)}: {w.rstrip('.')}" for w, refs in by_why.items()) + "."
     return f"{base} Design notes: {notes}" if base else f"Design notes: {notes}"
 
 
@@ -407,7 +407,8 @@ def write_md(path, data):
             "",
             f"* Key specs: {ln['key_specs']}",
             f"* Selection reason: {ln['why']}",
-            f"* Price: qty 10 USD {ln['p10']:.4f} ({ln['p10_src']}); qty 100 USD {ln['p100']:.4f} ({ln['p100_src']})",
+            f"* Price qty 10: USD {ln['p10']:.4f}; source: {ln['p10_src']}",
+            f"* Price qty 100: USD {ln['p100']:.4f}; source: {ln['p100_src']}",
             f"* Lifecycle: {ln['lifecycle']}",
         ]
         if ln["alternates"]:
@@ -447,7 +448,7 @@ def write_kit_md(path, data):
             "",
             f"* Description: {k['description']}",
             f"* Key specs: {k['key_specs']}",
-            f"* Price: USD {k['unit']:.2f} each ({k['price_src']})",
+            f"* Price: USD {k['unit']:.2f} each; source: {k['price_src']}",
             f"* Verified: {k['verified']}. Note: {k['note']}",
             "",
         ]

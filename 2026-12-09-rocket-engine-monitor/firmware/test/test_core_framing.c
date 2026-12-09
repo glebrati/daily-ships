@@ -241,7 +241,7 @@ static void test_parser_rejects(void)
     TST_EQ(rx.err_crc, 1);
     /* a single flipped wire byte (non zero, non code) */
     w = raw_frame(wire, REMS_CMD_PING, pl, 0, 0);
-    wire[2] ^= 0x40;
+    wire[3] ^= 0x40; /* a data byte (0x4D, low byte of seq) */
     TST_EQ(feed(&rx, wire, w, &p), 0);
     TST_EQ(rx.err_crc, 2);
 

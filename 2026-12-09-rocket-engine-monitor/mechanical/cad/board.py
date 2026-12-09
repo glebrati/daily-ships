@@ -213,8 +213,8 @@ def read_kicad_pcb(path: Path):
                     if p:
                         pts.append((float(p[1]), float(p[2])))
                 if kind == "fp_circle":
-                    c, e = pts[-1], pts[0]
-                    c = _first(g, "center"); e = _first(g, "end")
+                    c = _first(g, "center")
+                    e = _first(g, "end")
                     cx, cy, ex, ey = float(c[1]), float(c[2]), float(e[1]), float(e[2])
                     r = math.hypot(ex - cx, ey - cy)
                     pts = [(cx - r, cy - r), (cx + r, cy + r)]
@@ -374,14 +374,12 @@ class Board:
 
     def _build_placeholder(self):
         W, H, T, R = BRIEF["W"], BRIEF["H"], BRIEF["T"], BRIEF["R"]
-        pcb = (cq.Workplane("XY").box(W, H, T, centered=False)
+        # board frame (y toward rear) on STEP axes means Y = -y: X 0..W, Y -H..0
+        pcb = (cq.Workplane("XY").box(W, H, T, centered=False).translate((0, -H, 0))
                .edges("|Z").fillet(R))
         for x, y in BRIEF["holes"]:
-            pcb = pcb.cut(cq.Workplane("XY").cylinder(T * 3, 1.6).translate((x, y, 0)))
-        # board frame (y toward rear) on STEP axes means Y = -y
-        pcb = pcb.val().mirror("XZ") if False else pcb.val().translate((0, -H, 0))
-        # pcb now spans X 0..W, Y -H..0: same as a KiCad STEP of the board
-        self.pcb = pcb.moved(self.world_loc())
+            pcb = pcb.cut(cq.Workplane("XY").cylinder(T * 3, 1.6).translate((x, -y, 0)))
+        self.pcb = pcb.val().moved(self.world_loc())
         for ref, (name, x, y, rot) in BRIEF["fp"].items():
             self.fp.setdefault(ref, Footprint(ref, "", name, x, y, rot, "F.Cu"))
             mdl = None

@@ -1,7 +1,7 @@
 /*
  * hal_sim.c : host implementation of hal.h for the SIL.
  *
- * Routes every bus access to a register level model (sim/*_model.c) on a
+ * Routes every bus access to a register level model (sim/xxx_model.c) on a
  * simulated clock; see sim.h for the time model. Board behaviour that is
  * not a chip of its own lives here:
  *

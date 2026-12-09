@@ -18,7 +18,8 @@ void *_sbrk(ptrdiff_t incr)
 {
     static uint8_t *brk = &_heap_start;
     uint8_t *prev = brk;
-    if (incr < 0 || (size_t)incr > (size_t)(&_heap_limit - brk)) {
+    if ((incr > 0 && incr > (&_heap_limit - brk)) ||
+        (incr < 0 && -incr > (brk - &_heap_start))) {
         errno = ENOMEM;
         return (void *)-1;
     }

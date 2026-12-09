@@ -17,7 +17,7 @@
  * Text uses a built in 5 x 7 ASCII font (32..126) in a 6 x 8 cell, scaled
  * by an integer factor. Characters outside the range draw as '?'.
  */
-#include "st7789.h"
+#include "st7789_shim.h"
 #include "hal.h"
 
 #ifndef ST7789_INVERT

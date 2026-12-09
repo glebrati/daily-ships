@@ -1,7 +1,7 @@
 /* st7789.h : Sitronix ST7789V display, 240 x 320, RGB565, write only
  * (SPI2, mode 0). Off board module on J6 (2.0 inch IPS class). */
-#ifndef ST7789_H
-#define ST7789_H
+#ifndef ST7789_DRV_H
+#define ST7789_DRV_H
 #include <stdint.h>
 
 #define ST7789_W 240u
