@@ -307,8 +307,11 @@ def fix_starved_thermals(board):
     by the router, so the outer pour connection is made solid for them instead."""
     rpt = os.path.join(WORK, "thermal-check.rpt")
     pcbnew.WriteDRCReport(board, rpt, pcbnew.EDA_UNITS_MILLIMETRES, False)
-    hits = re.findall(r"\[starved_thermal\][^\[]*?(?:PTH pad|Pad) (\S+) \[[^\]]*\] of (\S+)",
-                      open(rpt).read())
+    # Each violation is a block of lines; the zone and the pad can come in either order.
+    hits = []
+    for block in re.split(r"\n(?=\[)", open(rpt).read()):
+        if block.startswith("[starved_thermal]"):
+            hits += re.findall(r"(?:PTH pad|Pad) (\S+) \[[^\]]*\] of (\S+)", block)
     for num, ref in sorted(set(hits)):
         pad(board, ref, num).SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     return sorted(set(f"{r}.{n}" for n, r in hits))
@@ -419,8 +422,10 @@ def run(board_file):
     print("stitching vias", n)
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
-    fixed = fix_starved_thermals(board)
-    if fixed:
+    for _ in range(3):  # a refill can starve a neighbour, so repeat until clean
+        fixed = fix_starved_thermals(board)
+        if not fixed:
+            break
         print("solid pour connection (starved thermal):", ", ".join(fixed))
         filler.Fill(board.Zones())
     moved, hidden = place_silk(board)

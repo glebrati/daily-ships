@@ -132,7 +132,7 @@ HINTS = {
 # TVS straight under the pin, 1M pull down beside it, then 4.7k and the
 # BAT54S clamp in a column flowing toward the ADC.
 AIN_TEMPLATE = [  # (part offset in the channel list, dx, dy, rot)
-    ("tvs", 0.0, 4.6, 90), ("r1m", -2.3, 4.6, 90), ("r47k", 0.0, 8.4, 90), ("clamp", 0.3, 12.6, 0),
+    ("tvs", 0.0, 4.6, 90), ("r1m", -2.3, 4.6, 90), ("r47k", 0.0, 8.75, 90), ("clamp", 0.3, 13.1, 0),
 ]
 AIN_CHANNELS = {  # channel -> (connector, r1m, tvs, r4k7, clamp)
     1: ("J10", "R31", "D11", "R32", "D21"),

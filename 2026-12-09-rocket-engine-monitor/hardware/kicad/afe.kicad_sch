@@ -3176,7 +3176,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 167.64 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -3190,7 +3190,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-074K7L"
+    (property "MPN" "RC1206FR-074K7L"
       (at 167.64 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -3204,7 +3204,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 4.7k 1% 0603"
+    (property "Description" "Resistor 4.7k 1% 1206"
       (at 167.64 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -3987,7 +3987,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 285.75 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -4001,7 +4001,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-074K7L"
+    (property "MPN" "RC1206FR-074K7L"
       (at 285.75 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -4015,7 +4015,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 4.7k 1% 0603"
+    (property "Description" "Resistor 4.7k 1% 1206"
       (at 285.75 43.18 90)
       (effects
         (font (size 1.27 1.27))
@@ -4798,7 +4798,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 133.35 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -4812,7 +4812,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-074K7L"
+    (property "MPN" "RC1206FR-074K7L"
       (at 133.35 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -4826,7 +4826,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 4.7k 1% 0603"
+    (property "Description" "Resistor 4.7k 1% 1206"
       (at 133.35 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -5609,7 +5609,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 250.19 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -5623,7 +5623,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-074K7L"
+    (property "MPN" "RC1206FR-074K7L"
       (at 250.19 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -5637,7 +5637,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 4.7k 1% 0603"
+    (property "Description" "Resistor 4.7k 1% 1206"
       (at 250.19 113.03 90)
       (effects
         (font (size 1.27 1.27))

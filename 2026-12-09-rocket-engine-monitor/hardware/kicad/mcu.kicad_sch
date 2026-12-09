@@ -8618,14 +8618,14 @@
         hide
       )
     )
-    (property "MPN" "1206B472K202CT"
+    (property "MPN" "1206B472K202NT"
       (at 140.97 138.43 90)
       (effects
         (font (size 1.27 1.27))
         hide
       )
     )
-    (property "Manufacturer" "Walsin"
+    (property "Manufacturer" "Fenghua"
       (at 140.97 138.43 90)
       (effects
         (font (size 1.27 1.27))

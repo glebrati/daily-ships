@@ -25,10 +25,10 @@ placement change.
 | Stackup | 4 layers, 1.6 mm FR4: F.Cu signal + GND pour, In1.Cu solid GND plane, In2.Cu signal, B.Cu signal + GND pour |
 | Finish | ENIG recommended (0.5 mm pitch LQFP64 and MSOP-10), green mask, white silk |
 | Design rules | track 0.15 mm min (0.20 default, 0.30 supply, 0.50 power), clearance 0.15 mm (0.20 for power nets), copper to edge 0.3 mm |
-| Vias | 0.6/0.3 mm (296), 0.8/0.4 mm on power nets (10), all through, tented |
+| Vias | 293 in total: 0.6/0.3 mm (286, of which 25 GND stitching), 0.8/0.4 mm on power nets (7), all through, tented |
 | Drill sizes | PTH 0.3, 0.4, 0.5, 0.6, 1.0, 1.2, 1.4, 3.2 mm; NPTH 0.65 mm (USB-C pegs) |
 | Parts | 184 footprints, 580 pads: 170 SMD (3 of them fiducials), 10 through hole, 4 mounting holes; single sided assembly |
-| Copper | 1547 track segments, 3.57 m of track (F.Cu 1.37 m, In2.Cu 1.51 m, B.Cu 0.68 m) |
+| Copper | 1493 track segments, 3.62 m of track (F.Cu 1.35 m, In2.Cu 1.61 m, B.Cu 0.66 m) |
 
 All these numbers are read back from the routed board, not estimated.
 
@@ -60,12 +60,13 @@ analytics off) on a Specctra export, then read back by a small session parser in
 * Freerouting necked a few traces down to 0.10 mm at pin entries; the importer
   never writes anything thinner than the 0.15 mm fab rule.
 
-After routing: GND pours on F.Cu and B.Cu, 36 stitching vias on a 5 mm grid where
+After routing: GND pours on F.Cu and B.Cu, 25 stitching vias on a 5 mm grid where
 they fit, zone fill. Pads whose thermal relief could only place one spoke get a
 solid connection instead (they are already tied to In1 by the router). A silk pass
 then moves every visible reference to the first spot that clears pads, vias, other
-silk and the board edge. Y1, Q2, TP2 and TP8 have no legal spot and are hidden on
-silk; all 184 references remain on the assembly drawing.
+silk and the board edge. Q2, TP2 and TP8 have no legal spot and are hidden on
+silk. References of small passives are not printed on silk by design; all 184
+references remain on the assembly drawing (F.Fab).
 
 **What an autorouter does not know.** The router met every rule, but it does not
 reason about analog quality. Reviewed by eye on the layer renders: thermocouple

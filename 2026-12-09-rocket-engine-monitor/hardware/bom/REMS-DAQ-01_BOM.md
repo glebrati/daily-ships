@@ -19,7 +19,7 @@ PCB fab: 4 layer FR4, 1.6 mm, 100 x 76 mm, standard finish and colour. Prototype
 
 Price basis of the per board cost (qty 10): lead snapshot USD 57.12, estimate USD 18.26, seen listing USD 6.29, not purchased USD 0.00.
 
-Verified (lines): Y = 47, partial = 28, N = 9; purchased lines only: Y = 47, partial = 28, N = 7; placed items: Y = 115, partial = 54, N = 15.
+Verified (lines): Y = 47, partial = 28, N = 9; purchased lines only: Y = 47, partial = 28, N = 7; placed items: Y = 115, partial = 51, N = 18.
 
 ### Cost by sheet (per board)
 
@@ -90,7 +90,7 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 | 7 | 3 | C14, C26, C43 | 1uF | Samsung Electro-Mechanics | CL10B105KA8NNNC | 0603 | 0.0400 | 0.12 | Y |
 | 8 | 1 | C24 | 4.7uF | Samsung Electro-Mechanics | CL21A475KAQNNNE | 0805 | 0.0500 | 0.05 | Y |
 | 9 | 2 | C30, C31 | 27pF | Murata | GRM1885C1H270JA01D | 0603 | 0.0500 | 0.10 | N |
-| 10 | 1 | C32 | 4.7nF | Walsin | 1206B472K202CT | 1206 (per design.py) | 0.2500 | 0.25 | N |
+| 10 | 1 | C32 | 4.7nF | Fenghua | 1206B472K202NT | 1206 | 0.2500 | 0.25 | partial |
 | 11 | 1 | C34 | 100pF | Murata | GRM1885C1H101JA01D | 0603 | 0.0500 | 0.05 | N |
 | 12 | 8 | C45, C46, C47, C48, C57, C58, C59, C60 | 10nF | Murata | GRM1885C1H103JA01D | 0603 | 0.1000 | 0.80 | Y |
 | 13 | 1 | C62 | 4.7nF | Murata | GRM1885C1H472JA01D | 0603 | 0.0500 | 0.05 | N |
@@ -138,7 +138,7 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 | 55 | 5 | R17, R31, R35, R39, R43 | 1M | Yageo | RC0603FR-071ML | 0603 | 0.0300 | 0.15 | partial |
 | 56 | 1 | R19 | 33k | Yageo | RC0603FR-0733KL | 0603 | 0.0300 | 0.03 | partial |
 | 57 | 7 | R24, R25, R28, R33, R37, R41, R45 | 1k | Yageo | RC0603FR-071KL | 0603 | 0.0300 | 0.21 | partial |
-| 58 | 4 | R32, R36, R40, R44 | 4.7k | Yageo | RC0603FR-074K7L | 0603 | 0.0300 | 0.12 | partial |
+| 58 | 4 | R32, R36, R40, R44 | 4.7k | Yageo | RC1206FR-074K7L | 1206 | 0.0300 | 0.12 | N |
 | 59 | 2 | R51, R52 | 60.4 | Yageo | RC0603FR-0760R4L | 0603 | 0.0300 | 0.06 | partial |
 | 60 | 2 | R56, R57 | 33 | Yageo | RC0603FR-0733RL | 0603 | 0.0300 | 0.06 | partial |
 | 61 | 2 | R59, R60 | 2.2k | Yageo | RC0603FR-072K2L | 0603 | 0.0300 | 0.06 | partial |
@@ -171,7 +171,7 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 | MPN | Manufacturer | Qty | References |
 |---|---|---|---|
-| 1206B472K202CT | Walsin | 1 | C32 |
+| 1206B472K202NT | Fenghua | 1 | C32 |
 | 150060BS75000 | Wurth Elektronik | 1 | D9 |
 | 150060GS75000 | Wurth Elektronik | 2 | D5, D6 |
 | 150060RS75000 | Wurth Elektronik | 1 | D8 |
@@ -223,9 +223,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 | RC0603FR-0733KL | Yageo | 1 | R19 |
 | RC0603FR-0733RL | Yageo | 2 | R56, R57 |
 | RC0603FR-0747KL | Yageo | 1 | R1 |
-| RC0603FR-074K7L | Yageo | 4 | R32, R36, R40, R44 |
 | RC0603FR-075K1L | Yageo | 2 | R15, R16 |
 | RC0603FR-0760R4L | Yageo | 2 | R51, R52 |
+| RC1206FR-074K7L | Yageo | 4 | R32, R36, R40, R44 |
 | SM04B-SRSS-TB(LF)(SN) | JST | 1 | J7 |
 | SMBJ24CA | Littelfuse | 1 | D1 |
 | STM32G474RET6 | STMicroelectronics | 1 | U5 |
@@ -332,15 +332,16 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py and MPN decode.
 
-**Line 10: 1206B472K202CT** (C32)
+**Line 10: 1206B472K202NT** (C32)
 
-* Key specs: 4.7 nF, 2 kV, X7R, 1206 (per design.py; exact MPN not found)
+* Key specs: 4.7 nF, 2 kV, X7R, +/-10 %, 1206 (LCSC listing)
 * Selection reason: High voltage RC shield termination for the USB-C shell (ESD path without a DC ground loop).
 * Price qty 10: USD 0.2500; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.1000; source: model: qty 10 price x 0.40 (assumed price break, not seen)
-* Lifecycle: MPN not found
-* Alternates: Fenghua 1206B472K202NT (LCSC C41017: 2 kV 4.7 nF X7R +/-10 % 1206, seen); Walsin 1210B472K202CT (1210, footprint change).
-* Verified: N. Source/note: FLAGGED: search 2026-12-09 found no listing for this exact Walsin MPN. Walsin lists 4.7 nF 2 kV X7R as 1210B472K202CT and 1812B472K202CT, and 4.7 nF 1206 as 1206B472K102CT (1 kV).
+* Lifecycle: Listed at LCSC (seen)
+* Alternates: Walsin 1210B472K202CT (1210, footprint change).
+* LCSC: C41017 (verified listing)
+* Verified: partial. Source/note: LCSC C41017 listing (Fenghua 1206B472K202NT: 2 kV, 4.7 nF, X7R, +/-10 %, 1206), seen 2026-12-09. Replaces Walsin 1206B472K202CT, which has no listing (I-06). Manufacturer datasheet not opened.
 
 **Line 11: GRM1885C1H101JA01D** (C34)
 
@@ -814,15 +815,15 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
 
-**Line 58: RC0603FR-074K7L** (R32, R36, R40, R44)
+**Line 58: RC1206FR-074K7L** (R32, R36, R40, R44)
 
-* Key specs: 4K7 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
-* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R32, R36, R40, R44: Limits miswire current to ~4 mA at 24 V into the clamp.
+* Key specs: 4.7 kOhm, 1 %, 1206, thick film, 0.25 W series rating (Yageo RC series, not opened in this session)
+* Selection reason: AIN miswire current limiter. A -24 V miswire dissipates about 0.12 W here (analysis F-01), so 1206 at 0.25 W replaces the 0603. Design notes: R32, R36, R40, R44: Limits miswire current to ~4 mA at 24 V into the clamp. 1206 (0.25 W): a -24 V miswire puts about 0.12 W in it, above a 0603 rating (analysis F-01).
 * Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
-* Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
-* Alternates: Any 1 % 0603 thick film resistor of the same value.
-* Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
+* Lifecycle: not checked in this session
+* Alternates: Any 1 % 1206 thick film resistor rated 0.25 W or more.
+* Verified: N. Source/note: Not checked in this session. 0.25 W is the usual Yageo RC 1206 rating; confirm on the Yageo RC_L datasheet before ordering.
 
 **Line 59: RC0603FR-0760R4L** (R51, R52)
 

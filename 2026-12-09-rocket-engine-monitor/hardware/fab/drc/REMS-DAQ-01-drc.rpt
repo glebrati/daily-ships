@@ -1,19 +1,7 @@
 ** Drc report for /home/user/daily-ships/2026-12-09-rocket-engine-monitor/hardware/kicad/REMS-DAQ-01.kicad_pcb **
-** Created on 2026-12-09 22:21:12 **
+** Created on 2026-12-09 22:36:33 **
 
 ** Found 28 DRC violations **
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(75.7500 mm, 50.6000 mm): Line on F.Silkscreen
-    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(75.4500 mm, 50.0000 mm): Line on F.Silkscreen
-    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; Severity: warning
-    @(75.1500 mm, 50.6000 mm): Line on F.Silkscreen
-    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(64.7500 mm, 50.6000 mm): Line on F.Silkscreen
@@ -26,6 +14,34 @@
     Rule: board setup constraints silk; Severity: warning
     @(64.1500 mm, 50.6000 mm): Line on F.Silkscreen
     @(65.3000 mm, 50.6900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
+    @(75.1500 mm, 50.6000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
+    @(75.7500 mm, 50.6000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(76.3000 mm, 50.6900 mm): Line on F.Silkscreen
+    @(75.4500 mm, 50.0000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(78.0100 mm, 49.3100 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(69.3900 mm, 39.8900 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
+    @(58.4400 mm, 106.6900 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
+    @(70.5600 mm, 116.1100 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
@@ -37,14 +53,6 @@
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(78.0100 mm, 49.3100 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(69.3900 mm, 39.8900 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
     @(67.0100 mm, 49.3100 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
@@ -52,12 +60,20 @@
     @(58.3900 mm, 39.8900 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
-    @(58.4400 mm, 106.6900 mm): Line on F.Silkscreen
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(93.0100 mm, 49.3100 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
-    @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
-    @(70.5600 mm, 116.1100 mm): Line on F.Silkscreen
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(80.8900 mm, 39.8900 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(136.5100 mm, 49.3100 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
+    @(124.3900 mm, 39.8900 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
@@ -90,22 +106,6 @@
     Rule: board setup constraints silk; Severity: warning
     @(148.0000 mm, 116.0000 mm): Line on Edge.Cuts
     @(81.2000 mm, 114.3500 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(136.5100 mm, 49.3100 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(124.3900 mm, 39.8900 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(93.0100 mm, 49.3100 mm): Line on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; Severity: warning
-    @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts
-    @(80.8900 mm, 39.8900 mm): Line on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; Severity: warning
     @(52.0000 mm, 40.0000 mm): Line on Edge.Cuts

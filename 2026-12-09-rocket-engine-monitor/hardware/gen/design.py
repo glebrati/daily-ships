@@ -49,6 +49,7 @@ SHEETS = {
 _YAGEO = {
     "0603": "RC0603FR-07{code}L",
     "0805": "RC0805FR-07{code}L",
+    "1206": "RC1206FR-07{code}L",
 }
 
 
@@ -82,7 +83,7 @@ _CAPS = {
     "4.7nF C0G": ("0603", "GRM1885C1H472JA01D", "Murata", "4.7 nF 50 V C0G 0603"),
     "27pF C0G": ("0603", "GRM1885C1H270JA01D", "Murata", "27 pF 50 V C0G 0603"),
     "100pF C0G": ("0603", "GRM1885C1H101JA01D", "Murata", "100 pF 50 V C0G 0603"),
-    "4.7nF/2kV": ("1206", "1206B472K202CT", "Walsin", "4.7 nF 2 kV X7R 1206 (shield RC)"),
+    "4.7nF/2kV": ("1206", "1206B472K202NT", "Fenghua", "4.7 nF 2 kV X7R 1206 (shield RC)"),
 }
 
 
@@ -358,7 +359,8 @@ for n in range(1, 5):
     TWO(f"D{10 + n}", "Device:D_TVS", "24V bidir", "Diode_SMD:D_SOD-323", sig, "GND", S, g,
         mpn="CDSOD323-T24C", mfr="Bourns", desc="ESD/TVS bidirectional 24 V standoff, SOD-323",
         why="ESD clamp at the connector that stays off for a +-24 V miswire (a 5 V TVS would be destroyed).")
-    R(f"R{30 + 4 * n - 2}", "4.7k", sig, clamp, S, g, why="Limits miswire current to ~4 mA at 24 V into the clamp.")
+    R(f"R{30 + 4 * n - 2}", "4.7k", sig, clamp, S, g, size="1206",
+      why="Limits miswire current to ~4 mA at 24 V into the clamp. 1206 (0.25 W): a -24 V miswire puts about 0.12 W in it, above a 0603 rating (analysis F-01).")
     IC(f"D{20 + n}", "Diode:BAT54S", "BAT54S", S, g, {"A": "GND", "K": "5V_A", "COM": clamp},
        mpn="BAT54S,215", mfr="Nexperia", desc="Dual Schottky series, SOT-23",
        why="Schottky clamps (~0.3 V) hold the node inside the ADC's AVSS-0.3 / AVDD+0.3 V absolute limits.")
