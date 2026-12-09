@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "REMS")(type "KiCad")(uri "${KIPRJMOD}/REMS.kicad_sym")(options "")(descr "REMS project power rails"))
+)

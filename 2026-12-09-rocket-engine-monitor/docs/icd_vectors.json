@@ -1,0 +1,256 @@
+{
+ "icd_version": 1,
+ "crc_check": {
+  "input": "123456789",
+  "crc16": 10673
+ },
+ "vectors": [
+  {
+   "name": "tlm_normal",
+   "msg_id": 16,
+   "seq": 1,
+   "t_ms": 1000,
+   "payload_hex": "020000000000ff3f000000000000bc410020ce43000034420000000000004842cdccc742e17a4041f6285c3e06812540ec51a040295c9f40cdccc0416666c24100001842",
+   "wire_hex": "0210020103e8030102020101010103ff3f010101010103bc410420ce43010334420101010101234842cdccc742e17a4041f6285c3e06812540ec51a040295c9f40cdccc0416666c24101051842f7b600",
+   "fields": {
+    "mode": 2,
+    "master": 0,
+    "caution_mask": 0,
+    "warning_mask": 0,
+    "valid_mask": 16383,
+    "fault_mask": 0,
+    "values": [
+     23.5,
+     412.25,
+     45.0,
+     0.0,
+     50.0,
+     99.9000015258789,
+     12.029999732971191,
+     0.2150000035762787,
+     2.5859999656677246,
+     5.010000228881836,
+     4.980000019073486,
+     24.100000381469727,
+     24.299999237060547,
+     38.0
+    ]
+   }
+  },
+  {
+   "name": "tlm_warning_tc2_open_nan",
+   "msg_id": 16,
+   "seq": 65535,
+   "t_ms": 4294967280,
+   "payload_hex": "030204000100fd3f040040000000bc410000c07f000034420000000000004842cdccc742e17a4041f6285c3e06812540ec51a040295c9f40cdccc0416666c24100001842",
+   "wire_hex": "02100afffff0ffffff030204020104fd3f040240010103bc410103c07f010334420101010101234842cdccc742e17a4041f6285c3e06812540ec51a040295c9f40cdccc0416666c24101051842a26700",
+   "fields": {
+    "mode": 3,
+    "master": 2,
+    "caution_mask": 4,
+    "warning_mask": 1,
+    "valid_mask": 16381,
+    "fault_mask": 4194308,
+    "values": [
+     23.5,
+     null,
+     45.0,
+     0.0,
+     50.0,
+     99.9000015258789,
+     12.029999732971191,
+     0.2150000035762787,
+     2.5859999656677246,
+     5.010000228881836,
+     4.980000019073486,
+     24.100000381469727,
+     24.299999237060547,
+     38.0
+    ]
+   }
+  },
+  {
+   "name": "health",
+   "msg_id": 17,
+   "seq": 7,
+   "t_ms": 3600000,
+   "payload_hex": "100e0000e70000000200000001000000407e0500b10201000000400096435340c800640011000000",
+   "wire_hex": "021102070480ee3603100e0102e70101020201010201010104407e0504b10201010102400696435340c8026402110101032bd800",
+   "fields": {
+    "uptime_s": 3600,
+    "cpu_load_permille": 231,
+    "loop_overruns": 0,
+    "tx_dropped": 2,
+    "rx_errors": 1,
+    "log_records": 360000,
+    "log_fill_permille": 689,
+    "reset_cause": 1,
+    "bit_result": 0,
+    "fault_sticky": 4194304,
+    "vdda_v": 3.3010001182556152,
+    "ads_rate_hz": 200,
+    "tc_rate_hz_x10": 100,
+    "boot_count": 17,
+    "reserved": 0
+   }
+  },
+  {
+   "name": "event_warning_set_tc1",
+   "msg_id": 18,
+   "seq": 8,
+   "t_ms": 5000,
+   "payload_hex": "0005020000804943",
+   "wire_hex": "0212020803881301010305020106804943827800",
+   "fields": {
+    "code": 1280,
+    "severity": 2,
+    "channel": 0,
+    "value": 201.5
+   }
+  },
+  {
+   "name": "info",
+   "msg_id": 1,
+   "seq": 0,
+   "t_ms": 0,
+   "payload_hex": "010100000002110078563412f0debc9a0df0ad0b323032362d31322d3039000000000000",
+   "wire_hex": "020101010101010103010101010302111778563412f0debc9a0df0ad0b323032362d31322d3039010101010103ee3e00",
+   "fields": {
+    "icd_version": 1,
+    "fw": [
+     1,
+     0,
+     0
+    ],
+    "hw_rev": 0,
+    "reset_cause": 2,
+    "boot_count": 17,
+    "uid": [
+     305419896,
+     2596069104,
+     195948557
+    ],
+    "build": "2026-12-09"
+   }
+  },
+  {
+   "name": "config_p1",
+   "msg_id": 32,
+   "seq": 9,
+   "t_ms": 100,
+   "payload_hex": "020350310000000000006b5061000000e438de42e4388ec00000c07f0000a0420000c07f0000be420000803f050032000000",
+   "wire_hex": "022002090264010105020350310101010101046b5061010109e438de42e4388ec00103c07f0103a0420103c07f0103be420104803f0502320101034f0e00",
+   "fields": {
+    "ch": 2,
+    "flags": 3,
+    "name": "P1",
+    "unit": "kPa",
+    "gain": 111.11111450195312,
+    "offset": -4.44444465637207,
+    "caution_lo": null,
+    "caution_hi": 80.0,
+    "warning_lo": null,
+    "warning_hi": 95.0,
+    "hysteresis": 1.0,
+    "persist": 5,
+    "stale_ms": 50
+   }
+  },
+  {
+   "name": "ack_ok",
+   "msg_id": 127,
+   "seq": 10,
+   "t_ms": 200,
+   "payload_hex": "82002900",
+   "wire_hex": "027f020a02c801010282022903ce1e00",
+   "fields": {
+    "cmd_id": 130,
+    "status": 0,
+    "cmd_seq": 41
+   }
+  },
+  {
+   "name": "log_data_two",
+   "msg_id": 48,
+   "seq": 11,
+   "t_ms": 300,
+   "payload_hex": "0000000002e80300001100030000000000eb000080c2010000f401e703fe2ed700f10022f4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "wire_hex": "0230020b032c0101010101010402e80301021102030101010102eb010480c2010108f401e703fe2ed702f12522f4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff763b00",
+   "fields": {
+    "first_index": 0,
+    "records": [
+     {
+      "t_ms": 1000,
+      "session": 17,
+      "mode": 3,
+      "master": 0,
+      "fault_mask": 0,
+      "tc1": 23.5,
+      "tc2": null,
+      "ain": [
+       45.0,
+       0.0,
+       50.0,
+       99.9
+      ],
+      "vbus": 12.03,
+      "ibus": 0.215,
+      "cj1": 24.1,
+      "crc_ok": true
+     },
+     {
+      "erased": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "cmd_set_mode_record",
+   "msg_id": 130,
+   "seq": 41,
+   "t_ms": 0,
+   "payload_hex": "03",
+   "wire_hex": "02820229010101010403fe1400",
+   "fields": {
+    "mode": 3
+   }
+  },
+  {
+   "name": "cmd_log_erase",
+   "msg_id": 136,
+   "seq": 42,
+   "t_ms": 0,
+   "payload_hex": "53415245",
+   "wire_hex": "0288022a010101010753415245fa2c00",
+   "fields": {
+    "magic": 1163018579
+   }
+  },
+  {
+   "name": "cmd_set_limits_tc1",
+   "msg_id": 132,
+   "seq": 43,
+   "t_ms": 0,
+   "payload_hex": "000000c07f000016430000c07f00004843",
+   "wire_hex": "0284022b0101010101010103c07f010316430103c07f010548437cfa00",
+   "fields": {
+    "ch": 0,
+    "caution_lo": null,
+    "caution_hi": 150.0,
+    "warning_lo": null,
+    "warning_hi": 200.0
+   }
+  },
+  {
+   "name": "cobs_long_run",
+   "msg_id": 63,
+   "seq": 12,
+   "t_ms": 400,
+   "payload_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff00",
+   "wire_hex": "023f020c03900101ff0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe02ff03aa6100",
+   "fields": {
+    "note": "framing only"
+   }
+  }
+ ]
+}

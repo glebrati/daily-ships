@@ -1,0 +1,13 @@
+# build outputs
+firmware/build/
+firmware/bsp/stm32g474/build/
+# KiCad local state
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+# python / node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
