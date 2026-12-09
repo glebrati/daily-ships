@@ -29,6 +29,12 @@ void bsp_init(void);
  * selection, CAN bus off recovery. Non blocking. */
 void bsp_service(void);
 
+/* Interrupt handlers defined by the BSP (weak defaults in the startup). */
+void SysTick_Handler(void);
+void USART2_IRQHandler(void);
+void USB_HP_IRQHandler(void);
+void USB_LP_IRQHandler(void);
+
 /* Diagnostics readable with a debugger. */
 extern volatile uint16_t bsp_flash_kib;      /* factory flash size word  */
 extern volatile uint32_t bsp_uart_rx_dropped; /* RX ring overflow bytes  */

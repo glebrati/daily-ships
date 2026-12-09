@@ -562,8 +562,7 @@ def write_xlsx(path, data):
     last = ws.max_row
     ws.auto_filter.ref = f"A1:{get_column_letter(len(BOM_COLUMNS))}{last}"
     ws.freeze_panes = "D2"
-    ws.append([])
-    tr = ws.max_row
+    tr = last + 2  # one blank row, then totals (an empty append does not move max_row)
     ws.cell(row=tr, column=col["Qty"], value=s["parts"])
     ws.cell(row=tr, column=col["References"], value="TOTAL per board (computed by gen_bom.py)")
     ws.cell(row=tr, column=col["Ext price"], value=s["per_board_q10"]).number_format = money2

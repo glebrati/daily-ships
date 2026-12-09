@@ -1071,9 +1071,19 @@ uint32_t tusb_time_millis_api(void)
 _Static_assert(BRD_PLLQ_HZ / CAN_PRESC / (1u + CAN_TSEG1 + CAN_TSEG2) == CAN_BITRATE,
                "CAN bit timing does not give 500 kbit/s");
 
-#define SRAMCAN_INSTANCE_BYTES 0x350u
-#define SRAMCAN_TFQ_OFFSET     0x278u
+/* element counts and sizes from stm32g4xx_hal_fdcan.c lines 211..223 */
+#define MRAM_FLS_BYTES         (28u * 4u)  /* 28 standard filters      */
+#define MRAM_FLE_BYTES         (8u * 8u)   /* 8 extended filters       */
+#define MRAM_RF0_BYTES         (3u * 72u)  /* RX FIFO 0, 3 elements    */
+#define MRAM_RF1_BYTES         (3u * 72u)  /* RX FIFO 1, 3 elements    */
+#define MRAM_TEF_BYTES         (3u * 8u)   /* TX event FIFO, 3         */
+#define MRAM_TFQ_BYTES         (3u * 72u)  /* TX FIFO, 3 elements      */
+#define SRAMCAN_TFQ_OFFSET     (MRAM_FLS_BYTES + MRAM_FLE_BYTES + MRAM_RF0_BYTES + \
+                                MRAM_RF1_BYTES + MRAM_TEF_BYTES)
+#define SRAMCAN_INSTANCE_BYTES (SRAMCAN_TFQ_OFFSET + MRAM_TFQ_BYTES)
 #define SRAMCAN_TFQ_ELEM_BYTES 72u
+_Static_assert(SRAMCAN_TFQ_OFFSET == 0x278u && SRAMCAN_INSTANCE_BYTES == 0x350u,
+               "FDCAN message RAM layout");
 #define FDCAN2_MRAM            (SRAMCAN_BASE + SRAMCAN_INSTANCE_BYTES)
 #define CAN_RECOVERY_MS        100u
 

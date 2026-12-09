@@ -249,7 +249,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Externally driven piezo transducer, 4 kHz, 65 dB at 3 V / 10 cm, 3 V rated, 25 V max (DigiKey), 5 mA, -30..70 degC
 * Selection reason: Audible master warning. Murata PKLCS1212E4001-R1 was rejected: last-time-buy 31 Mar 2027 announced.
-* Price: qty 10 USD 1.5000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 1.1250 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.5000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 1.1250; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (DigiKey, Future; seen)
 * Verified: partial. Source/note: DigiKey and Future Electronics listings (4 kHz, 65 dB at 3 V 10 cm, 25 V max), search 2026-12-09; vendor pages differ (3 Vp-p vs 25 Vp-p). Lead list marked specs unverified.
 
@@ -257,7 +258,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 47 uF, 50 V, aluminium electrolytic, 195 mA ripple, 2000 h at 105 degC, 6.3x7.7 mm
 * Selection reason: Bulk + damping of the input LC formed by supply leads and ceramics (prevents hot-plug overshoot).
-* Price: qty 10 USD 0.4500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.3375 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.3375; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active (Future Electronics, seen)
 * LCSC: C168842 (verified listing)
 * Verified: Y. Source/note: verified (lead research, datasheet extracts) (47 uF 50 V 195 mA); 6.3x7.7 mm on Future Electronics and RS; 2000 h at 105 degC on DigiKey title. LCSC lists 146 mA at 120 Hz (different test condition).
@@ -266,7 +268,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 10 uF, 50 V, X7R, 1210 (ratings from design.py and Murata code; not seen in a listing)
 * Selection reason: Buck input ceramic at VIN_BUS: 50 V X7R keeps useful capacitance at 24 V.
-* Price: qty 10 USD 0.1900 (LCSC 5+ about USD 0.17..0.19, search snippet seen 2026-12-09); qty 100 USD 0.1900 (LCSC 5+ tier used as upper bound, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.1900; source: LCSC 5+ about USD 0.17..0.19, search snippet seen 2026-12-09
+* Price qty 100: USD 0.1900; source: LCSC 5+ tier used as upper bound, search snippet seen 2026-12-09
 * Lifecycle: In production (Octopart, seen)
 * Alternates: Do not substitute GRM32ER71J106KA12L (63 V variant listed NRND).
 * LCSC: C77102 (verified listing)
@@ -275,8 +278,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 4: CL10B104KB8NNNC** (C3, C4, C8, C11, C13, C15, C16, C18, C19, C20, C21, C22, C23, C25, C27, C28, C29, C33, C40, C41, C42, C44, C51, C52, C53, C54, C55, C56, C61, C63, C64)
 
 * Key specs: 100 nF, 50 V, X7R, +/-10 %, 0603
-* Selection reason: General purpose 0603 X7R decoupling: 50 V rating gives margin on every rail including VIN_BUS (24 V nominal). Design notes: C3: HF decoupling at U1 VIN pin.; C4: Bootstrap capacitor.; C20, C21, C22, C23: One per VDD pin, placed at the pin.; C25: VBAT decoupling (VBAT tied to 3V3, no RTC battery).; C28: VREF+ decoupling.; C33: RC debounce (1 ms) and ESD shunt on the panel button line.; C44: Excitation decoupling at the connector bank.; C55, C56: Differential filter, 100 nF across T+/T- per MAX31856 datasheet application guidance.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0066 (LCSC 100+ USD 0.0066, search snippet seen 2026-12-09)
+* Selection reason: General purpose 0603 X7R decoupling: 50 V rating gives margin on every rail including VIN_BUS (24 V nominal). Design notes: C3: HF decoupling at U1 VIN pin; C4: Bootstrap capacitor; C20, C21, C22, C23: One per VDD pin, placed at the pin; C25: VBAT decoupling (VBAT tied to 3V3, no RTC battery); C28: VREF+ decoupling; C33: RC debounce (1 ms) and ESD shunt on the panel button line; C44: Excitation decoupling at the connector bank; C55, C56: Differential filter, 100 nF across T+/T- per MAX31856 datasheet application guidance.
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0066; source: LCSC 100+ USD 0.0066, search snippet seen 2026-12-09
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: Any 100 nF 50 V X7R 0603 (cross references in listings not verified).
 * LCSC: C1591 (verified listing)
@@ -286,7 +290,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 22 uF, 25 V, X5R, +/-20 %, 0805
 * Selection reason: Buck output and V5_SYS bulk: low ESR X5R in 0805.
-* Price: qty 10 USD 0.1000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0318 (LCSC 20+ tier USD 0.0318 (upper bound for 100), search snippet seen 2026-12-09)
+* Price qty 10: USD 0.1000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0318; source: LCSC 20+ tier USD 0.0318 (upper bound for 100), search snippet seen 2026-12-09
 * Lifecycle: Possibly obsolete per DigiKey forum post; still listed at LCSC/JLCPCB (seen)
 * Alternates: Yageo CC0805MKX5R8BB226 (DigiKey forum suggestion; voltage rating unverified).
 * LCSC: C45783 (verified listing)
@@ -296,7 +301,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 10 uF, 25 V, X5R, +/-10 %, 0805
 * Selection reason: LDO input/output and rail bulk capacitance; 25 V rating gives DC bias margin on 5 V rails (effective capacitance at 5 V unverified).
-* Price: qty 10 USD 0.0600 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0310 (LCSC 20+ tier USD 0.031 (upper bound for 100), search snippet seen 2026-12-09)
+* Price qty 10: USD 0.0600; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0310; source: LCSC 20+ tier USD 0.031 (upper bound for 100), search snippet seen 2026-12-09
 * Lifecycle: Listed (JLCPCB basic part, seen)
 * LCSC: C15850 (verified listing)
 * Verified: Y. Source/note: LCSC C15850 / JLCPCB listing (10 uF, 25 V, +/-10 %, X5R, 0805), search 2026-12-09.
@@ -305,7 +311,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 1 uF, 25 V, X7R, +/-10 %, 0603
 * Selection reason: X7R bulk next to analog supplies and the ADC reference RC; 25 V on rails of 5 V or less.
-* Price: qty 10 USD 0.0400 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0160 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0400; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0160; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * LCSC: C29936 (verified listing)
 * Verified: Y. Source/note: LCSC C29936 listing (1 uF, X7R, +/-10 %, 25 V, 0603), search 2026-12-09.
@@ -314,7 +321,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 4.7 uF, 25 V, X5R, +/-10 %, 0805
 * Selection reason: MCU bulk decoupling on +3V3.
-* Price: qty 10 USD 0.0500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0200 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0200; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * LCSC: C1779 (verified listing)
 * Verified: Y. Source/note: LCSC C1779 / JLCPCB listing (4.7 uF, 25 V, +/-10 %, X5R, 0805), search 2026-12-09.
@@ -323,7 +331,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 27 pF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)
 * Selection reason: C0G crystal load capacitors (stable over temperature). Design notes: C30: Load cap: C = 2 x (CL minus Cstray); value set from crystal CL.
-* Price: qty 10 USD 0.0500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0200 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0200; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py and MPN decode.
 
@@ -331,7 +340,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 4.7 nF, 2 kV, X7R, 1206 (per design.py; exact MPN not found)
 * Selection reason: High voltage RC shield termination for the USB-C shell (ESD path without a DC ground loop).
-* Price: qty 10 USD 0.2500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1000 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.2500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1000; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: MPN not found
 * Alternates: Fenghua 1206B472K202NT (LCSC C41017: 2 kV 4.7 nF X7R +/-10 % 1206, seen); Walsin 1210B472K202CT (1210, footprint change).
 * Verified: N. Source/note: FLAGGED: search 2026-12-09 found no listing for this exact Walsin MPN. Walsin lists 4.7 nF 2 kV X7R as 1210B472K202CT and 1812B472K202CT, and 4.7 nF 1206 as 1206B472K102CT (1 kV).
@@ -340,15 +350,17 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 100 pF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)
 * Selection reason: C0G feed forward capacitor for the buck feedback divider. Design notes: C34: Feed-forward capacitor as in the AP63200 EVM (improves transient response).
-* Price: qty 10 USD 0.0500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0200 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0200; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; only a distributor URL containing the MPN was seen.
 
 **Line 12: GRM1885C1H103JA01D** (C45, C46, C47, C48, C57, C58, C59, C60)
 
 * Key specs: 10 nF, 50 V, C0G, +/-5 %, 0603
-* Selection reason: C0G for filters: no DC bias or piezo effects on thermocouple and AIN anti-alias filters. Design notes: C45, C46, C47, C48: Anti-alias (fc ~2.8 kHz with 5.7k) and charge reservoir for the sampling cap.; C57, C59: Common-mode filter, 10 nF from each input to GND per datasheet.; C58, C60: Common-mode filter.
-* Price: qty 10 USD 0.1000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0400 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Selection reason: C0G for filters: no DC bias or piezo effects on thermocouple and AIN anti-alias filters. Design notes: C45, C46, C47, C48: Anti-alias (fc ~2.8 kHz with 5.7k) and charge reservoir for the sampling cap; C57, C59: Common-mode filter, 10 nF from each input to GND per datasheet; C58, C60: Common-mode filter.
+* Price qty 10: USD 0.1000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0400; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: Active (Arrow, seen)
 * Alternates: GRM1885C1H103JA01J (other reel size, LCSC C2215227 seen).
 * Verified: Y. Source/note: Arrow listing ('0.01uF 50V C0G 5% 0603', Active) and RS listing, search 2026-12-09.
@@ -357,7 +369,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 4.7 nF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)
 * Selection reason: C0G common mode filter for the split CAN termination. Design notes: C62: Common-mode filter of split termination.
-* Price: qty 10 USD 0.0500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0200 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0200; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py and MPN decode.
 
@@ -365,7 +378,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 600 W bidirectional TVS, Vrwm 24 V, Vbr 26.7..29.5 V, Vc 38.9 V at Ipp 15.5 A, SMB
 * Selection reason: Bidirectional so a reverse-connected 24 V supply does not forward-bias it (the FET handles reverse polarity); clamps hot-plug ringing.
-* Price: qty 10 USD 0.3800 (DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.35..0.38, upper used); LCSC 5+ USD 0.087..0.098 seen 2026-12-09); qty 100 USD 0.2850 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3800; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.35..0.38, upper used); LCSC 5+ USD 0.087..0.098 seen 2026-12-09
+* Price qty 100: USD 0.2850; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: SMBJ24CA from other makers exists (for example LRC, JLCPCB C2932919 seen); confirm ratings per maker.
 * LCSC: C83268 (verified listing)
@@ -375,7 +389,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Zener 10 V, SOD-123, 500 mW (DigiKey) or 370 mW (LCSC): listings conflict
 * Selection reason: Clamps Q1 gate-source to -10 V so inputs above the 12 V Vgs rating cannot rupture the gate.
-* Price: qty 10 USD 0.0431 (LCSC 10+ tier USD 0.0431, search snippet seen 2026-12-09); qty 100 USD 0.0431 (LCSC 10+ tier used as upper bound, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.0431; source: LCSC 10+ tier USD 0.0431, search snippet seen 2026-12-09
+* Price qty 100: USD 0.0431; source: LCSC 10+ tier used as upper bound, search snippet seen 2026-12-09
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: Any 10 V SOD-123 Zener of at least 300 mW (unverified examples not listed).
 * LCSC: C155227 (verified listing)
@@ -384,8 +399,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 16: PMEG4030ER** (D3, D4)
 
 * Key specs: Schottky 40 V, 3 A, Vf 380 mV at 1 A, SOD123W
-* Selection reason: Design notes: D3: OR-ing: blocks USB back-feeding the buck output (sync buck high-side body diode would back-power VIN).; D4: USB OR-ing diode; the buck path (5.28 V minus Vf) wins whenever VIN is present.
-* Price: qty 10 USD 0.3500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.2625 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Selection reason: Design notes: D3: OR-ing: blocks USB back-feeding the buck output (sync buck high-side body diode would back-power VIN); D4: USB OR-ing diode; the buck path (5.28 V minus Vf) wins whenever VIN is present.
+* Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active as PMEG4030ER,115 (Nexperia page, seen); PMEG4030ER/8X discontinued
 * Alternates: PMEG4030ER-QX (LCSC C5709679 seen, AEC-Q variant assumed from suffix, unverified). PMEG40T30ER (Nexperia page seen, specs unverified).
 * LCSC: C389355 (verified listing)
@@ -395,7 +411,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Green 0603 LED, 520 nm dominant, Vf 3.5 V typ, 30 mA max, 430 mcd, 140 deg (RS listing)
 * Selection reason: Hard-wired power-good indicator.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed by RS (seen)
 * Alternates: 150060VS75000 (Wurth green 0603 listed at 2.4 V on RS; other specs unverified) if a lower Vf green is wanted.
 * Verified: Y. Source/note: RS listings for Wurth WL-SMCW 150060GS75000 (520 nm, 3.5 V, 30 mA, 0603), search 2026-12-09. NOTE: Vf 3.5 V is above the 3.3 V drive rail (see ISSUES.md).
@@ -404,7 +421,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Green 0603 LED, 520 nm dominant, Vf 3.5 V typ, 30 mA max, 430 mcd, 140 deg (RS listing)
 * Selection reason: Annunciator colours follow cockpit convention: red warning, amber caution, green normal.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed by RS (seen)
 * Alternates: 150060VS75000 (Wurth green 0603 listed at 2.4 V on RS; other specs unverified) if a lower Vf green is wanted.
 * Verified: Y. Source/note: RS listings for Wurth WL-SMCW 150060GS75000 (520 nm, 3.5 V, 30 mA, 0603), search 2026-12-09. NOTE: Vf 3.5 V is above the 3.3 V drive rail (see ISSUES.md).
@@ -413,7 +431,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Yellow 0603 LED, 590 nm dominant (595 nm peak), Vf 2 V, 30 mA max, 120 mcd, 140 deg
 * Selection reason: Annunciator colours follow cockpit convention: red warning, amber caution, green normal.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed by RS and DigiKey (seen)
 * Alternates: An amber or orange 0603 from the same series if amber is required (not verified here).
 * Verified: partial. Source/note: RS, element14 and DigiKey listings (yellow, 590 nm, 2 V, 120 mcd), search 2026-12-09. OPEN: design.py value calls it 'amber'; the listed colour is yellow.
@@ -422,7 +441,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Red 0603 LED (colour from design.py and MPN; electrical specs unverified)
 * Selection reason: Annunciator colours follow cockpit convention: red warning, amber caution, green normal.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py description.
 
@@ -430,15 +450,17 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Blue 0603 LED (colour from design.py and MPN; Vf unverified, typically near 3 V for blue parts)
 * Selection reason: Annunciator colours follow cockpit convention: red warning, amber caution, green normal.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py description.
 
 **Line 22: CDSOD323-T24C** (D11, D12, D13, D14, D31, D32, D33, D34)
 
 * Key specs: Bidirectional TVS, 24 V standoff, 3 pF (lead) / 1 pF (Ciiva listing), clamp 56 V (LCSC), 350 W, SOD-323
-* Selection reason: Design notes: D11, D12, D13, D14: ESD clamp at the connector that stays off for a +-24 V miswire (a 5 V TVS would be destroyed).; D31, D33: IEC ESD clamp; leakage at thermocouple-level voltage (mV) is negligible.; D32, D34: As above.
-* Price: qty 10 USD 0.1500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1125 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Selection reason: Design notes: D11, D12, D13, D14: ESD clamp at the connector that stays off for a +-24 V miswire (a 5 V TVS would be destroyed); D31, D33: IEC ESD clamp; leakage at thermocouple-level voltage (mV) is negligible; D32, D34: As above.
+* Price qty 10: USD 0.1500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1125; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed at LCSC and JLCPCB (seen)
 * Alternates: CDSOD323-T24C-DSL (LCSC C911385 seen); CDSOD323-T24C-DSLQ (AEC-Q101, about 3 pF, Mouser datasheet seen).
 * LCSC: C913279 (verified listing)
@@ -448,7 +470,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Dual Schottky, series pair, 30 V, 200 mA, Vf 800 mV at 100 mA, SOT-23
 * Selection reason: Schottky clamps (~0.3 V) hold the node inside the ADC's AVSS-0.3 / AVDD+0.3 V absolute limits.
-* Price: qty 10 USD 0.1000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0750 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0750; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed at LCSC and RS (seen)
 * Alternates: BAT54S from other makers (unverified). Do not confuse with BAT54,215 (single diode, LCSC C85084).
 * LCSC: C47546 (verified listing)
@@ -458,7 +481,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Dual line bidirectional CAN bus protector, SOT-23, clamp 44 V (LCSC), 30 pF (Future Electronics)
 * Selection reason: Purpose-built CAN bus protector.
-* Price: qty 10 USD 0.2700 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 5+ USD 0.10..0.14 seen 2026-12-09); qty 100 USD 0.2025 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.2700; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 5+ USD 0.10..0.14 seen 2026-12-09
+* Price qty 100: USD 0.2025; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: SZNUP2105LT1G (automotive grade, LCSC C233494 seen).
 * LCSC: C14486 (verified listing)
@@ -468,7 +492,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: PTC resettable, Ihold 0.5 A, Itrip 1.0 A, 60 V, 10 A max interrupt, 1812
 * Selection reason: Resettable over-current protection: bench wiring faults recover without rework.
-* Price: qty 10 USD 0.4500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.3375 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.3375; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed by DigiKey with 19 week standard lead time (seen)
 * Alternates: Order as MF-MSMF050/60X-2. Do not substitute MF-MSMF050-2 (15 V) or MF-SM050/60-2 (2920 package).
 * Verified: partial. Source/note: verified (lead research, datasheet extracts) (0.5 A hold, 60 V); Bourns MF-MSMF datasheet row (60 V, 0.50 A, 1.00 A) and DigiKey listing for MF-MSMF050/60X-2 ('1812 resettable SMD PPTC 0.5/60V', 19 week lead time), search 2026-12-09. OPEN: orderable code is MF-MSMF050/60X-2.
@@ -477,7 +502,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: PTC resettable, Ihold 0.5 A, Itrip 1.0 A, 13.2 V, 1206
 * Selection reason: Keeps a board fault from pulling more than the USB 2.0 port budget.
-* Price: qty 10 USD 0.2500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.1875 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.2500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.1875; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed at DigiKey, Arrow, LCSC (seen)
 * Alternates: Order as MF-NSMF050-2 (LCSC C75464).
 * Verified: partial. Source/note: Bourns datasheet table via Arrow and DigiKey listing for MF-NSMF050-2 (13.2 V, 0.5 A hold, 1.0 A trip, 1206), search 2026-12-09. OPEN: orderable code is MF-NSMF050-2. LCSC: LCSC C75464 is MF-NSMF050-2 (orderable code); left blank until design.py MPN is updated.
@@ -485,8 +511,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 27: BLM18PG221SN1D** (FB1, FB2)
 
 * Key specs: 220 Ohm at 100 MHz, 1.4 A, DCR 100 mOhm max, 0603
-* Selection reason: Design notes: FB1: Isolates ADC analog supply from switching/digital noise on V5_SYS.; FB2: Filtered 3.3 V for MCU VDDA/VREF+ and MAX31856 AVDD.
-* Price: qty 10 USD 0.0500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0127 (LCSC 100+ USD 0.0127, search snippet seen 2026-12-09)
+* Selection reason: Design notes: FB1: Isolates ADC analog supply from switching/digital noise on V5_SYS; FB2: Filtered 3.3 V for MCU VDDA/VREF+ and MAX31856 AVDD.
+* Price qty 10: USD 0.0500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0127; source: LCSC 100+ USD 0.0127, search snippet seen 2026-12-09
 * Lifecycle: Listed in stock at LCSC (seen)
 * LCSC: C80165 (verified listing)
 * Verified: Y. Source/note: verified (lead research, datasheet extracts) (220 Ohm, 1.4 A); LCSC C80165 listing adds 100 mOhm max DCR.
@@ -495,7 +522,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: No component: plated hole or fiducial made by the PCB fab
 * Selection reason: Pick-and-place vision alignment.
-* Price: qty 10 USD 0.0000 (not purchased (PCB feature)); qty 100 USD 0.0000 (not purchased (PCB feature))
+* Price qty 10: USD 0.0000; source: not purchased (PCB feature)
+* Price qty 100: USD 0.0000; source: not purchased (PCB feature)
 * Lifecycle: n/a
 * Verified: N. Source/note: FLAGGED: empty MPN by design (PCB feature, not purchased, nothing to verify). Excluded from the assembly BOM and from costs.
 
@@ -503,7 +531,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: No component: plated hole or fiducial made by the PCB fab
 * Selection reason: Mounts to enclosure bosses; plated to GND for ESD discharge path.
-* Price: qty 10 USD 0.0000 (not purchased (PCB feature)); qty 100 USD 0.0000 (not purchased (PCB feature))
+* Price qty 10: USD 0.0000; source: not purchased (PCB feature)
+* Price qty 100: USD 0.0000; source: not purchased (PCB feature)
 * Lifecycle: n/a
 * Verified: N. Source/note: FLAGGED: empty MPN by design (PCB feature, not purchased, nothing to verify). Excluded from the assembly BOM and from costs.
 
@@ -511,7 +540,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MSTBA 2,5/2-G-5,08 pluggable header, 2 pos, 5.08 mm, 12 A, 320 V (RS), mates with MSTB 2,5/2-ST-5,08 (1757019)
 * Selection reason: Pluggable, polarised, rated well above 24 V / 1 A; standard on GSE and industrial bench equipment.
-* Price: qty 10 USD 0.4600 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.3450 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4600; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.3450; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Distrelec; seen)
 * Verified: Y. Source/note: Phoenix Contact product PDF and RS listing (2 pos, 5.08 mm, right angle header, 12 A, 320 V), search 2026-12-09.
 
@@ -519,7 +549,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 2x5 pin header, 1.27 mm, SMD, 10 positions, 3.4 A (LCSC); '-K' option = keying shroud per DigiKey listing of a related -K part
 * Selection reason: Industry-standard SWD+SWO pinout: any ST-LINK/J-Link/CMSIS-DAP.
-* Price: qty 10 USD 3.0000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 2.2500 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 3.0000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 2.2500; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (LCSC, RS; seen)
 * Alternates: FTSH-105-01-F-DV (no shroud, DigiKey listing seen) accepts the STLINK-V3 14 pin cable more easily (see ISSUES.md).
 * LCSC: C5382952 (verified listing)
@@ -529,7 +560,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 1x3 pin header, 2.54 mm, THT, gold (decoded from MPN; unverified)
 * Selection reason: 3.3 V debug console for a USB-UART cable.
-* Price: qty 10 USD 0.4000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.3000 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.3000; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: not checked in this session
 * Verified: N. Source/note: Not checked in this session; values from design.py.
 
@@ -537,7 +569,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: USB Type-C receptacle, 16 positions (USB 2.0 pin set), 5 A, -30..80 degC
 * Selection reason: Telemetry (CDC), firmware update (DFU) and bus power from one connector.
-* Price: qty 10 USD 0.1800 (LCSC, lead snapshot 2026-12 (range 0.10..0.18, upper used), indicative); qty 100 USD 0.1350 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1800; source: LCSC, lead snapshot 2026-12 (range 0.10..0.18, upper used), indicative
+* Price qty 100: USD 0.1350; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: Not TYPE-C-31-M-12A (separate 6 A part, LCSC C5337088). No drop-in alternate verified.
 * LCSC: C165948 (verified listing)
@@ -547,7 +580,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/3-G-3,5 pluggable header, 3 pos, 3.5 mm, horizontal; 8 A, 160 V taken from the 2 pos sibling 1844210 datasheet (same series); mates with MC 1,5/3-ST-3,5 (1840379)
 * Selection reason: CAN_H / CAN_L / CAN_GND.
-* Price: qty 10 USD 1.0100 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Buerklin; seen)
 * Alternates: MCV 1,5/3-G-3,5 (1843619, vertical entry, RS listing seen) if a vertical header suits the enclosure better (footprint change).
 * Verified: Y. Source/note: RS and Buerklin listings for 1844223 (3 pos, 3.5 mm header; Buerklin 'angled'), Phoenix datasheet extracts; ratings from the 1844210 sibling datasheet, search 2026-12-09.
@@ -556,7 +590,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 1x8 pin header, 2.54 mm, THT, unshrouded
 * Selection reason: Cable to lid-mounted 2.0 in 240x320 ST7789 SPI module.
-* Price: qty 10 USD 0.8600 (ChipsFind 1 pc USD 0.86, search snippet seen 2026-12-09 (spread 0.44 Octopart to 3.98 DigiKey)); qty 100 USD 0.6450 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.8600; source: ChipsFind 1 pc USD 0.86, search snippet seen 2026-12-09 (spread 0.44 Octopart to 3.98 DigiKey)
+* Price qty 100: USD 0.6450; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed, 6 week lead time (element14, seen)
 * LCSC: C3335496 (verified listing)
 * Verified: Y. Source/note: RS listing (Samtec TSW straight through hole, 8 contacts, 2.54 mm, 1 row) and LCSC datasheet C3335496, search 2026-12-09.
@@ -565,7 +600,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: JST SH 4 pos header, 1.0 mm pitch, SMD right angle, shrouded
 * Selection reason: Expansion: e.g. IMU for vibration, barometer, extra INA226.
-* Price: qty 10 USD 0.4500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.3375 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.3375; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * LCSC: C160404 (verified listing)
 * Verified: Y. Source/note: LCSC C160404 listing and RS listing (SH series, 4 contacts, 1 mm, right angle, shrouded), search 2026-12-09.
@@ -574,7 +610,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/2-G-3,5 pluggable header, 2 pos, 3.5 mm, 8 A, 160 V, plug-in direction parallel to PCB, mates with MC 1,5/2-ST-3,5 (1840366)
 * Selection reason: Copper terminals adjacent to the MAX31856 so the cold junction is at chip temperature.
-* Price: qty 10 USD 1.0100 (estimate: same price as the 3 pos 1844223 lead snapshot (no price seen for 1844210)); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: estimate: same price as the 3 pos 1844223 lead snapshot (no price seen for 1844210)
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Farnell; seen)
 * Verified: Y. Source/note: Phoenix datasheet (8 A, 160 V) and Farnell listing (parallel plug-in direction), search 2026-12-09.
 
@@ -582,7 +619,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/2-G-3,5 pluggable header, 2 pos, 3.5 mm, 8 A, 160 V, plug-in direction parallel to PCB, mates with MC 1,5/2-ST-3,5 (1840366)
 * Selection reason: Copper terminals adjacent to the MAX31856 so the cold junction is at chip temperature.
-* Price: qty 10 USD 1.0100 (estimate: same price as the 3 pos 1844223 lead snapshot (no price seen for 1844210)); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: estimate: same price as the 3 pos 1844223 lead snapshot (no price seen for 1844210)
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Farnell; seen)
 * Verified: Y. Source/note: Phoenix datasheet (8 A, 160 V) and Farnell listing (parallel plug-in direction), search 2026-12-09.
 
@@ -590,7 +628,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/3-G-3,5 pluggable header, 3 pos, 3.5 mm, horizontal; 8 A, 160 V taken from the 2 pos sibling 1844210 datasheet (same series); mates with MC 1,5/3-ST-3,5 (1840379)
 * Selection reason: EXC / SIG / GND per channel: 3-wire ratiometric transducer or potentiometer simulator.
-* Price: qty 10 USD 1.0100 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Buerklin; seen)
 * Alternates: MCV 1,5/3-G-3,5 (1843619, vertical entry, RS listing seen) if a vertical header suits the enclosure better (footprint change).
 * Verified: Y. Source/note: RS and Buerklin listings for 1844223 (3 pos, 3.5 mm header; Buerklin 'angled'), Phoenix datasheet extracts; ratings from the 1844210 sibling datasheet, search 2026-12-09.
@@ -599,7 +638,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/3-G-3,5 pluggable header, 3 pos, 3.5 mm, horizontal; 8 A, 160 V taken from the 2 pos sibling 1844210 datasheet (same series); mates with MC 1,5/3-ST-3,5 (1840379)
 * Selection reason: EXC / SIG / GND per channel: 3-wire ratiometric transducer or potentiometer simulator.
-* Price: qty 10 USD 1.0100 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Buerklin; seen)
 * Alternates: MCV 1,5/3-G-3,5 (1843619, vertical entry, RS listing seen) if a vertical header suits the enclosure better (footprint change).
 * Verified: Y. Source/note: RS and Buerklin listings for 1844223 (3 pos, 3.5 mm header; Buerklin 'angled'), Phoenix datasheet extracts; ratings from the 1844210 sibling datasheet, search 2026-12-09.
@@ -608,7 +648,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/3-G-3,5 pluggable header, 3 pos, 3.5 mm, horizontal; 8 A, 160 V taken from the 2 pos sibling 1844210 datasheet (same series); mates with MC 1,5/3-ST-3,5 (1840379)
 * Selection reason: EXC / SIG / GND per channel: 3-wire ratiometric transducer or potentiometer simulator.
-* Price: qty 10 USD 1.0100 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Buerklin; seen)
 * Alternates: MCV 1,5/3-G-3,5 (1843619, vertical entry, RS listing seen) if a vertical header suits the enclosure better (footprint change).
 * Verified: Y. Source/note: RS and Buerklin listings for 1844223 (3 pos, 3.5 mm header; Buerklin 'angled'), Phoenix datasheet extracts; ratings from the 1844210 sibling datasheet, search 2026-12-09.
@@ -617,7 +658,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: MC 1,5/3-G-3,5 pluggable header, 3 pos, 3.5 mm, horizontal; 8 A, 160 V taken from the 2 pos sibling 1844210 datasheet (same series); mates with MC 1,5/3-ST-3,5 (1840379)
 * Selection reason: EXC / SIG / GND per channel: 3-wire ratiometric transducer or potentiometer simulator.
-* Price: qty 10 USD 1.0100 (DigiKey qty 10, lead snapshot 2026-12, indicative); qty 100 USD 0.7575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0100; source: DigiKey qty 10, lead snapshot 2026-12, indicative
+* Price qty 100: USD 0.7575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (RS, Buerklin; seen)
 * Alternates: MCV 1,5/3-G-3,5 (1843619, vertical entry, RS listing seen) if a vertical header suits the enclosure better (footprint change).
 * Verified: Y. Source/note: RS and Buerklin listings for 1844223 (3 pos, 3.5 mm header; Buerklin 'angled'), Phoenix datasheet extracts; ratings from the 1844210 sibling datasheet, search 2026-12-09.
@@ -626,7 +668,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 6.8 uH, Isat 3.6 A, DCR 67.4 mOhm, shielded molded
 * Selection reason: Verified Isat 3.6 A / DCR 67 mOhm. At 500 kHz ripple is 1.2 A p-p at 24 V in, peak 0.9 A at 0.3 A load (calc. in report); shielded to keep flux away from the AFE.
-* Price: qty 10 USD 1.2370 (LCSC 1+ USD 1.237 for the -MEC suffix, search snippet seen 2026-12-09); qty 100 USD 0.8294 (LCSC 100+ USD 0.8294 for the -MEC suffix, search snippet seen 2026-12-09)
+* Price qty 10: USD 1.2370; source: LCSC 1+ USD 1.237 for the -MEC suffix, search snippet seen 2026-12-09
+* Price qty 100: USD 0.8294; source: LCSC 100+ USD 0.8294 for the -MEC suffix, search snippet seen 2026-12-09
 * Lifecycle: MEB suffix listed Obsolete on Octopart (seen); MEC suffix listed
 * Alternates: XAL4030-682MEC (LCSC C3040663; suffix meaning to confirm with Coilcraft). XGL4030 series 6.8 uH (DigiKey forum suggestion; value availability and Isat unverified).
 * Verified: partial. Source/note: verified (lead research, datasheet extracts) for 6.8 uH / 3.6 A / 67.4 mOhm. OPEN: Octopart lists XAL4030-682MEB as Obsolete with no authorised stock; the -MEC suffix is listed (LCSC C3040663, DigiKey out of stock); DigiKey forum points to the XGL4030 series (all seen 2026-12-09). LCSC: LCSC C3040663 is the -MEC suffix, not the MPN in design.py; left blank on purpose.
@@ -634,8 +677,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 44: AO3401A** (Q1, Q3)
 
 * Key specs: P-MOSFET -30 V, Vgs +/-12 V, RDS(on) < 60 mOhm at Vgs -4.5 V, about 4 A, SOT-23
-* Selection reason: Design notes: Q1: Reverse-polarity protection with ~mV drop instead of ~0.4 V for a Schottky; body diode conducts first, channel then enhances.; Q3: High-side PWM backlight switch.
-* Price: qty 10 USD 0.0600 (LCSC, about USD 0.03..0.06, MOQ 10, search snippet seen 2026-12-09); qty 100 USD 0.0450 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Selection reason: Design notes: Q1: Reverse-polarity protection with ~mV drop instead of ~0.4 V for a Schottky; body diode conducts first, channel then enhances; Q3: High-side PWM backlight switch.
+* Price qty 10: USD 0.0600; source: LCSC, about USD 0.03..0.06, MOQ 10, search snippet seen 2026-12-09
+* Price qty 100: USD 0.0450; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: One cached LCSC page says 'not recommended for new designs' (seen 2026-12-09); confirm with AOS
 * Alternates: Same MPN from second-source makers on LCSC (for example UMW C347476); specs differ slightly, check Vgs(th) and RDS(on) before use.
 * LCSC: C15127 (verified listing)
@@ -645,7 +689,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: N-MOSFET 50 V, 220 mA, logic level, SOT-23
 * Selection reason: Low-side driver for piezo.
-* Price: qty 10 USD 0.1200 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0900 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.1200; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0900; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active family per onsemi page; BSS138-T suffix shown obsolete there
 * Alternates: BSS138-G (onsemi, LCSC C890264 seen). Do not substitute BSS138K without checking (different RDS(on) and Vgs(th)).
 * LCSC: C52895 (verified listing)
@@ -655,7 +700,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 47K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R1: Gate pull-down for Q1; with D2 sets 0.3 mA Zener bias at 24 V.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -664,7 +710,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 50 mOhm, 1 %, 0.25 W, metal strip, +/-75 ppm/degC, 1206
 * Selection reason: Full-scale 1.64 A on INA226 (81.92 mV), 50 uA/LSB; 8 mW dissipation at 0.4 A. Kelvin-routed on PCB.
-* Price: qty 10 USD 0.5100 (DigiKey qty 10, lead snapshot 2026-12, indicative; Octopart 1000 pcs about USD 0.371 seen 2026-12-09); qty 100 USD 0.2040 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.5100; source: DigiKey qty 10, lead snapshot 2026-12, indicative; Octopart 1000 pcs about USD 0.371 seen 2026-12-09
+* Price qty 100: USD 0.2040; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: Listed by six authorised distributors (Octopart, seen)
 * Alternates: WSL1206R0500FEA18 is the 0.5 W version (different suffix, do not mix up).
 * Verified: Y. Source/note: DigiKey and RS listings (50 mOhm, 1 %, 0.25 W, 1206, 75 ppm), search 2026-12-09.
@@ -672,8 +719,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 48: RC0603FR-07100KL** (R3, R8, R27)
 
 * Key specs: 100K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
-* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R3: EN divider: input undervoltage lockout (see analysis).; R8: Excitation defaults OFF until firmware has validated rails.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R3: EN divider: input undervoltage lockout (see analysis); R8: Excitation defaults OFF until firmware has validated rails.
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -682,7 +730,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 22K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R18: VBUS sense: 5.25 V -> 3.15 V (USB self-powered device requirement).
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -691,7 +740,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 169K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R5: Vout = 0.8 V x (1 + 169k/30k) = 5.31 V; divider impedance matches the vendor EVM.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -700,7 +750,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 30K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -708,8 +759,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 52: RC0603FR-0710KL** (R7, R9, R10, R11, R12, R14, R20, R21, R22, R50, R53, R54, R55, R58)
 
 * Key specs: 10 kOhm, 1 %, 0.1 W, thick film, +/-100 ppm/degC, 0603
-* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R7: Open-drain fault pull-up.; R14: BOOT0 low = boot from flash.; R21: Hardware revision ID divider: rev A = 1.65 V.; R53: Deselect during reset.; R58: Backlight off by default.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R7: Open-drain fault pull-up; R14: BOOT0 low = boot from flash; R21: Hardware revision ID divider: rev A = 1.65 V; R53: Deselect during reset; R58: Backlight off by default.
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: Production (Octopart, seen)
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * LCSC: C98220 (verified listing)
@@ -719,7 +771,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 1K5 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -728,7 +781,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 5K1 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R15: Rd: identifies the board as a USB-C sink (default USB power).
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -736,8 +790,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 55: RC0603FR-071ML** (R17, R31, R35, R39, R43)
 
 * Key specs: 1M Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
-* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R17: Shield bleed; with C32 gives an RF path without a DC ground loop.; R31, R35, R39, R43: Open-input pull-down: open circuit reads ~0 -> OPEN fault (live-zero 0.5-4.5 V sensors).
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R17: Shield bleed; with C32 gives an RF path without a DC ground loop; R31, R35, R39, R43: Open-input pull-down: open circuit reads ~0 -> OPEN fault (live-zero 0.5-4.5 V sensors).
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -746,7 +801,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 33K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -754,8 +810,9 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 **Line 57: RC0603FR-071KL** (R23, R24, R25, R28, R33, R37, R41, R45)
 
 * Key specs: 1K Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
-* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R28: Pull-up/discharge path for capacitive piezo element.; R33, R37, R41, R45: Second stage limits current into ADC internal ESD diodes.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R28: Pull-up/discharge path for capacitive piezo element; R33, R37, R41, R45: Second stage limits current into ADC internal ESD diodes.
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -764,7 +821,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 330R Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -773,7 +831,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 100R Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R30: Reference RC filter, fc = 1.6 kHz.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -782,7 +841,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 4K7 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R32, R36, R40, R44: Limits miswire current to ~4 mA at 24 V into the clamp.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -791,7 +851,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 60R4 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R51: Split termination 2 x 60.4 Ohm = 120.8 Ohm.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -800,7 +861,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 33R Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R56: Source termination for the off-board cable (edge-rate control).
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -809,7 +871,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 2K2 Ohm code, 1 %, 0.1 W, thick film, 0603 (series ratings)
 * Selection reason: Yageo RC 1 % 0603 is the generic resistor of the design: 1 % for dividers and ID straps, 0603 for hand rework. Design notes: R59: I2C pull-ups sized for 400 kHz with ~100 pF bus.
-* Price: qty 10 USD 0.0300 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.0120 (model: qty 10 price x 0.40 (assumed price break, not seen))
+* Price qty 10: USD 0.0300; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.0120; source: model: qty 10 price x 0.40 (assumed price break, not seen)
 * Lifecycle: RC0603FR-0710KL listed as Production (Octopart, seen); other values not checked
 * Alternates: Any 1 % 0603 thick film resistor of the same value.
 * Verified: partial. Source/note: Series ratings (1 %, 100 mW, 0603, thick film, 100 ppm) seen on the LCSC C98220 listing and Octopart for RC0603FR-0710KL, search 2026-12-09; this value's own listing not checked.
@@ -818,7 +881,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
 * Selection reason: Hardware reset (internal, reachable through a pinhole).
-* Price: qty 10 USD 0.3500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.2625 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
@@ -828,7 +892,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
 * Selection reason: Hold while pressing RESET to enter the ROM USB DFU bootloader (no debugger required).
-* Price: qty 10 USD 0.3500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.2625 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
@@ -838,7 +903,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
 * Selection reason: Front-panel alarm acknowledge (master caution/warning reset).
-* Price: qty 10 USD 0.3500 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.2625 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
@@ -848,7 +914,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: DIP switch SPST x2, raised slide, 2.54 mm, gull wing SMD, 0.1 A, 20 VDC (DigiKey 219-2MSTR) or 50 VDC (element14); body 6.55x6.7 mm (Avnet)
 * Selection reason: Both poles switch the split terminator, so the bus stays symmetric when off.
-* Price: qty 10 USD 1.0000 (estimate for the part class (no price seen for this MPN)); qty 100 USD 0.7500 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.0000; source: estimate for the part class (no price seen for this MPN)
+* Price qty 100: USD 0.7500; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (Future, element14, Newark; seen)
 * Alternates: 219-2MSTR (tape and reel, LCSC C2961978 seen).
 * Verified: partial. Source/note: Future Electronics, element14, Avnet and DigiKey (219-2MSTR) listings, search 2026-12-09. OPEN: KiCad footprint name SW_DIP_SPSTx02_Slide_9.78x7.26mm does not match the 6.55 mm body length listed.
@@ -857,7 +924,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -865,7 +933,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -873,7 +942,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -881,7 +951,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -889,7 +960,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -897,7 +969,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -905,7 +978,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -913,7 +987,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: SMD test point, miniature, phosphor bronze, silver plated
 * Selection reason: Probe point for validation procedures (TP list in test plan).
-* Price: qty 10 USD 0.4800 (DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09); qty 100 USD 0.2000 (Octopart USD 0.202, search snippet seen 2026-12-09)
+* Price qty 10: USD 0.4800; source: DigiKey USD 0.48 (quantity tier not stated), search snippet seen 2026-12-09
+* Price qty 100: USD 0.2000; source: Octopart USD 0.202, search snippet seen 2026-12-09
 * Lifecycle: DigiKey about 1.2 M in stock; one Farnell JP page says no longer manufactured (conflict, seen)
 * Verified: Y. Source/note: DigiKey listing for Keystone 5015 (miniature, phosphor bronze, silver plating, SMT), search 2026-12-09.
 
@@ -921,7 +996,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Synchronous buck, VIN 3.8..32 V (abs max 35 V), VFB 0.8 V, 500 kHz, 2 A, TSOT-23-6
 * Selection reason: Small, integrated FETs, adjustable output lets V5 be set above 5 V to cancel the OR-ing diode drop.
-* Price: qty 10 USD 0.7600 (DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.61..0.76, upper used); LCSC from USD 0.318 seen 2026-12-09); qty 100 USD 0.5700 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.7600; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.61..0.76, upper used); LCSC from USD 0.318 seen 2026-12-09
+* Price qty 100: USD 0.5700; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: AP63300WU-7 (3 A sibling, LCSC C2158012 seen; pin and compensation equivalence unverified). AP63200QWU-7 (automotive, DigiKey listing seen, specs unverified).
 * LCSC: C2071868 (verified listing)
@@ -931,7 +1007,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 1 A LDO, 3.3 V fixed, dropout 360 mV at 1 A, Cout >= 2.2 uF, theta JA 110 degC/W (package specific), VIN 2.2..6 V (distributor), SOT-223
 * Selection reason: Low dropout keeps 3.3 V in regulation from USB-only supply (~4.4 V); SOT-223 tab spreads 0.2 W.
-* Price: qty 10 USD 0.3700 (DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.33..0.37, upper used); LCSC 5+ USD 0.3758 seen 2026-12-09); qty 100 USD 0.2775 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3700; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.33..0.37, upper used); LCSC 5+ USD 0.3758 seen 2026-12-09
+* Price qty 100: USD 0.2775; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed; Future Electronics showed 0 stock and 44 week lead time (seen), LCSC had stock
 * Alternates: AP7361-33E-13 (older non-C version, RS listing seen, specs unverified). AP7361C-33ER-13 exists on DigiKey (seen); pinout of the R variant unverified, do not assume drop-in.
 * LCSC: C500795 (verified listing)
@@ -941,7 +1018,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Current limited power switch, VIN 4.5..5.5 V, 0.5 A continuous, current limit 0.65..1.05 A, about 97 mOhm, fault flag, SOT-23-5
 * Selection reason: Sensor excitation is the most exposed rail (field wiring). A short on any transducer cable is current-limited and reported to the MCU instead of collapsing V5_SYS.
-* Price: qty 10 USD 0.4500 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC from USD 0.2206 seen 2026-12-09); qty 100 USD 0.3375 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.4500; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC from USD 0.2206 seen 2026-12-09
+* Price qty 100: USD 0.3375; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen)
 * Alternates: TPS2051CDBVT (small reel of the same part, LCSC C544398 seen). TPS2051BDBVR (older B version, LCSC C24593 seen; limit and timing differences unverified).
 * LCSC: C129581 (verified listing)
@@ -951,7 +1029,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 36 V bus, 16 bit, I2C current/voltage/power monitor with alert, VSSOP-10
 * Selection reason: Measures input bus voltage, current and power with one part; 36 V common mode covers the whole input range.
-* Price: qty 10 USD 2.3900 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 0.60..0.96 seen 2026-12-09); qty 100 USD 1.7925 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 2.3900; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 0.60..0.96 seen 2026-12-09
+* Price qty 100: USD 1.7925; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active (TI part details page, seen)
 * Alternates: INA226AQDGSRQ1 (automotive grade, LCSC C2653835 seen, drop-in assumed from family, unverified).
 * LCSC: C49851 (verified listing)
@@ -961,7 +1040,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Arm Cortex-M4 with FPU, 170 MHz, 512 KB flash, 128 KB SRAM, LQFP-64 10x10 mm
 * Selection reason: FPU for filtering/calibration, 3 independent SPI buses, FDCAN, crystal-less USB FS, USB DFU bootloader; LQFP-64 leaves spare I/O (LQFP-48 budget was 30/30 used).
-* Price: qty 10 USD 8.3100 (DigiKey qty 10, lead snapshot 2026-12, indicative (range 7.03..8.31, upper value used); LCSC 1+ USD 5.57..6.08 seen 2026-12-09); qty 100 USD 6.2325 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 8.3100; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 7.03..8.31, upper value used); LCSC 1+ USD 5.57..6.08 seen 2026-12-09
+* Price qty 100: USD 6.2325; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active (ST product page, seen 2026-12-09)
 * Alternates: STM32G474RCT6 (256 KB flash, same LQFP-64 family; RS listing seen, firmware size fit unverified); STM32G474RET3 (extended temperature, ST e-store listing seen, specs unverified).
 * LCSC: C521608 (verified listing)
@@ -971,7 +1051,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 2 line USB ESD array plus VBUS, 5.25 V standoff, 17 V clamp, IEC 61000-4-2 level 4 (15 kV air, 8 kV contact), SOT-23-6
 * Selection reason: Low capacitance ESD clamp for full-speed USB data lines.
-* Price: qty 10 USD 0.3300 (DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.24..0.33, upper used); LCSC 5+ USD 0.10..0.11 seen 2026-12-09); qty 100 USD 0.2475 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.3300; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 0.24..0.33, upper used); LCSC 5+ USD 0.10..0.11 seen 2026-12-09
+* Price qty 100: USD 0.2475; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active (ST product page, seen)
 * Alternates: USBLC6-2SC6Y (automotive grade, ST page seen).
 * LCSC: C7519 (verified listing)
@@ -981,7 +1062,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 24 bit delta-sigma, 4 single ended inputs, PGA, external reference 0.75 V..AVDD, 20..1000 SPS normal mode (2 kSPS turbo per TI title), TSSOP-16
 * Selection reason: Ratiometric reference input (REFP0) lets the sensor excitation itself be the reference, cancelling excitation drift; digital filter with 50/60 Hz rejection; internal supply/reference monitors used for BIT.
-* Price: qty 10 USD 7.2000 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.90..2.03 seen 2026-12-09 (large spread, recheck)); qty 100 USD 5.4000 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 7.2000; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.90..2.03 seen 2026-12-09 (large spread, recheck)
+* Price qty 100: USD 5.4000; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Active per TI product page title and distributor stock (seen)
 * Alternates: ADS1220IPW (tube packaging; LCSC C1542855 per third-party page, unverified). ADS122C04 (I2C variant, unverified, needs bus change).
 * LCSC: C48263 (verified listing)
@@ -991,7 +1073,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: Any type thermocouple to digital, CJ accuracy +/-0.7 degC (-20..85 degC), 0.0078125 degC resolution, +/-45 V input protection, BIAS to T- typical, supply 3.0..3.6 V, TSSOP-14
 * Selection reason: Integrated cold-junction compensation, linearisation for K/J/N/R/S/T/E/B, open-thermocouple and over/under-voltage fault detection, input protection on T+/T-.
-* Price: qty 10 USD 11.4900 (DigiKey qty 10, lead snapshot 2026-12, indicative; aggregator qty 1 USD 5.56 seen 2026-12-09 (not authorised, ignored)); qty 100 USD 8.6175 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 11.4900; source: DigiKey qty 10, lead snapshot 2026-12, indicative; aggregator qty 1 USD 5.56 seen 2026-12-09 (not authorised, ignored)
+* Price qty 100: USD 8.6175; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed by ADI product page and distributors (seen); no EOL notice seen
 * Alternates: MAX31856MUD+T (tape and reel of the same part, LCSC C2653162 seen). Functional fallback MAX31855 family is K-only/fixed type (unverified, needs firmware and pinout change).
 * LCSC: C116632 (verified listing)
@@ -1001,7 +1084,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: CAN FD transceiver, VDD 4.5..5.5 V, VIO 1.8..5.5 V, +/-58 V bus fault, SOIC-8
 * Selection reason: 5 V bus drive with 3.3 V logic via VIO; CAN FD capable; STBY pulled high so the node is silent until firmware runs.
-* Price: qty 10 USD 1.2900 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.12..1.71 seen 2026-12-09); qty 100 USD 0.9675 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 1.2900; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.12..1.71 seen 2026-12-09
+* Price qty 100: USD 0.9675; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: In Production (Microchip product page, seen)
 * Alternates: MCP2562FDT-E/SN (tape and reel, LCSC C511335 seen). Do not substitute MCP2562-E/SN (classic CAN, 1 Mbps, LCSC C53609).
 * LCSC: C124016 (verified listing)
@@ -1011,7 +1095,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 128 Mbit SPI NOR, 2.7..3.6 V, 100k program/erase cycles, SOIC-8 208 mil, up to 133 MHz (LCSC)
 * Selection reason: Soldered NOR (no connector to fret under vibration), deterministic page-program timing, 16 MB = ~90 min of 100 Hz records.
-* Price: qty 10 USD 5.5800 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.66 seen 2026-12-09); qty 100 USD 4.1850 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 5.5800; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1 pc USD 1.66 seen 2026-12-09
+* Price qty 100: USD 4.1850; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed in stock at LCSC (seen); no EOL notice seen
 * Alternates: Same MPN tube listing LCSC C113767. Second source 128 Mbit SOIC-8 208 mil parts exist (for example ISSI IS25LP128); unverified, check command set.
 * LCSC: C97521 (verified listing)
@@ -1021,7 +1106,8 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 * Key specs: 16 MHz, CL 18 pF, ESR 70 Ohm max, +/-20 ppm, 3225 4 pad
 * Selection reason: Accurate clock for FDCAN bit timing (HSI is +-1 %); PLL to 160 MHz SYSCLK / 80 MHz FDCAN.
-* Price: qty 10 USD 0.6100 (DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1+ USD 0.43..0.47 seen 2026-12-09); qty 100 USD 0.4575 (model: qty 10 price x 0.75 (assumed price break, not seen))
+* Price qty 10: USD 0.6100; source: DigiKey qty 10, lead snapshot 2026-12, indicative; LCSC 1+ USD 0.43..0.47 seen 2026-12-09
+* Price qty 100: USD 0.4575; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (DigiKey, LCSC, Future Electronics; seen)
 * Alternates: ABM8-16.000MHZ-10-1-U-T (JLCPCB C1986553 seen; CL and stability unverified, recompute C30/C31).
 * LCSC: C179641 (verified listing)

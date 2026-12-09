@@ -274,17 +274,26 @@ static void test_parser_rejects(void)
     TST_EQ(feed(&rx, enc, e, &p), 0);
     TST_EQ(rx.err_short, 1);
 
-    /* garbage then a good frame: resync on the delimiter */
+    /* Garbage with no delimiter merges with the next frame, which is
+     * therefore lost (counted); the receiver is in sync again after that
+     * frame's 0x00 and the following frame is received. */
     uint32_t before_ok = rx.rx_ok;
+    uint32_t before_err = rx.rx_errors;
     uint8_t junk[500];
     for (unsigned i = 0; i < sizeof junk; i++) {
         junk[i] = (uint8_t)(1u + rng() % 255u);
     }
     TST_EQ(feed(&rx, junk, sizeof junk, &p), 0);
     w = raw_frame(wire, REMS_CMD_GET_INFO, pl, 0, 0);
+    TST_EQ(feed(&rx, wire, w, &p), 0);
+    TST_EQ(rx.rx_errors, before_err + 1u);
     TST_EQ(feed(&rx, wire, w, &p), 1);
     TST_EQ(p.msg_id, REMS_CMD_GET_INFO);
     TST_EQ(rx.rx_ok, before_ok + 1u);
+    /* short garbage then a delimiter (line noise): next frame is clean */
+    const uint8_t noise[] = {0x13, 0x37, 0x42, 0x00};
+    TST_EQ(feed(&rx, noise, sizeof noise, &p), 0);
+    TST_EQ(feed(&rx, wire, w, &p), 1);
     /* every rejection was counted exactly once */
     TST_EQ(rx.rx_errors, rx.err_cobs + rx.err_short + rx.err_crc + rx.err_len);
     TST_ASSERT(rx.err_cobs >= 2u); /* oversize unknown id + junk frame */

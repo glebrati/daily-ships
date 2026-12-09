@@ -15,7 +15,7 @@ Required items total USD 143.27; optional items USD 49.60 (indicative; estimates
 | 5 | Luer to barb adapter | 1 | (generic) | 1.50 | 1.50 | Syringe to silicone tube | N | N |
 | 6 | Potentiometer, 10 kOhm linear | 2 | (generic) | 1.50 | 3.00 | AIN connectors J10..J13 via MC 1,5/3-ST-3,5 plug | N | N |
 | 7 | Knob for 6 mm shaft | 2 | (generic) | 0.80 | 1.60 | Potentiometers | N | N |
-| 8 | Display module, 2.0 in 240x320 ST7789V SPI | 1 | Waveshare 2inch LCD Module (SKU 17344) | 14.28 | 14.28 | J6 (GND, 3V3, SCK, MOSI, CS, DC, RST, BL) via 8 way jumper cable | N | partial |
+| 8 | Display module, 2.0 in 240x320 ST7789V SPI | 1 | Waveshare 2inch LCD Module | 14.28 | 14.28 | J6 (GND, 3V3, SCK, MOSI, CS, DC, RST, BL) via 8 way jumper cable | N | partial |
 | 9 | Jumper cable, 8 way female/female 2.54 mm | 1 | (generic) | 2.00 | 2.00 | J6 to display module | N | N |
 | 10 | Mating plug for J1 (power) | 1 | 1757019 | 2.26 | 2.26 | J1 (1757242 MSTBA 2,5/2-G-5,08) | N | Y |
 | 11 | Mating plug for J8, J9 (thermocouples) | 2 | 1840366 | 2.56 | 5.12 | J8, J9 (1844210 MC 1,5/2-G-3,5) | N | Y |
@@ -40,175 +40,175 @@ Required items total USD 143.27; optional items USD 49.60 (indicative; estimates
 
 * Description: Type K thermocouple, glass fibre insulated, exposed welded bead, bare leads, about 1 m
 * Key specs: Type K, glass braid insulation, about 1 m (36 in), rated 480 degC (Farnell/element14 titles); 24 AWG from model code (unverified)
-* Price: USD 12.41 each (Farnell UK GBP 48.85 per pack of 5 ex VAT, search snippet seen 2026-12-09; converted at assumed 1.27 USD/GBP; sold in packs of 5 (minimum outlay one pack))
+* Price: USD 12.41 each; source: Farnell UK GBP 48.85 per pack of 5 ex VAT, search snippet seen 2026-12-09; converted at assumed 1.27 USD/GBP; sold in packs of 5 (minimum outlay one pack)
 * Verified: partial. Note: Use safe heat sources only (hand, ice water, warm water, hair dryer). Observe polarity: ANSI colour code has red = negative for type K (convention, check the supplier marking). Board terminals are copper; cold junction is sensed by the MAX31856 (design.py).
 
 **2. Pressure sensor, 0..100 kPa gauge, 5 V ratiometric analog**
 
 * Description: Integrated silicon pressure sensor, gauge, 0..100 kPa, 6 pin SIP, single port
 * Key specs: 0..100 kPa gauge, 4.75..5.25 V supply, 45 mV/kPa (Octopart); Vout = Vs (0.009 P + 0.04) per lead brief, consistent with 45 mV/kPa at 5 V; port 4.93 mm (DigiKey title). Pinout not verified here.
-* Price: USD 22.34 each (Farnell US 1+ USD 22.338 (100+ USD 17.701), search snippet seen 2026-12-09; LCSC C3243092 1+ USD 26.11 seen)
+* Price: USD 22.34 each; source: Farnell US 1+ USD 22.338 (100+ USD 17.701), search snippet seen 2026-12-09; LCSC C3243092 1+ USD 26.11 seen
 * Verified: partial. Note: Lifecycle: Octopart shows Production (seen). NXP PCN 202009013DN withdrew many MPX parts (2021); the excerpt seen did not list MPX5100GP, so not proven either way. One DigiKey storefront showed a 99 week manufacturer lead time. Proposed alternates: (1) CFSensor XGZP6847A100KPG, 0..100 kPa gauge, 5 V, 0.5..4.5 V out, +/-2 %, 6-DIP, 3 mm port, about USD 6.60 at 5 pcs on DigiKey marketplace plus USD 39 flat shipping (seen; ratiometric behaviour unconfirmed); (2) NXP MPXV5100GP, SOP-8 SMD version, 45 mV/kPa, 4.75..5.25 V, Octopart about USD 11.76, 52 week lead time on DigiKey (seen; needs an SOP-8 adapter for bench wiring); (3) Honeywell ABPDANV015PGAA5, 0..15 psi gauge, 5 V analog DIP (listing seen; ratiometric not confirmed).
 
 **3. Silicone tube**
 
 * Description: Silicone tube, about 4 mm ID x 6 mm OD, 1 m (stretch fit on the 4.93 mm sensor port; use about 2.5 mm ID for a 3 mm port)
 * Key specs: Food or lab grade silicone; sizes chosen from the port diameter seen on the DigiKey title (unverified fit)
-* Price: USD 4.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 4.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item, no MPN asserted.
 
 **4. Syringe, 20 ml, Luer**
 
 * Description: 20 ml plastic syringe with Luer slip or Luer lock tip
 * Key specs: 20 ml
-* Price: USD 1.50 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 1.50 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Hand driven, closed air volume only; no gas bottle, compressor or vessel. Halving the trapped air volume raises pressure by about 101 kPa (Boyle law at sea level), which is the sensor full scale: push slowly and keep compression below half the trapped volume. Sensor proof and burst ratings not verified.
 
 **5. Luer to barb adapter**
 
 * Description: Female Luer to hose barb adapter sized for the tube ID
 * Key specs: Luer female to about 4 mm barb (unverified fit)
-* Price: USD 1.50 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 1.50 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item, no MPN asserted.
 
 **6. Potentiometer, 10 kOhm linear**
 
 * Description: Panel potentiometer 10 kOhm linear (B10K), 6 mm shaft
 * Key specs: 10 kOhm linear; ends to EXC and GND, wiper to SIG (about 0.5 mA from 5V_EXC each)
-* Price: USD 1.50 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 1.50 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item, no MPN asserted. Any value from about 5 k to 50 k works with the 0.5 A excitation switch.
 
 **7. Knob for 6 mm shaft**
 
 * Description: Knob for 6 mm shaft (match shaft type: D or knurled)
 * Key specs: 6 mm shaft
-* Price: USD 0.80 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.80 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item.
 
 **8. Display module, 2.0 in 240x320 ST7789V SPI**
 
 * Description: 2.0 inch IPS LCD, 240x320, ST7789VW controller, 4 wire SPI
 * Key specs: 240x320, IPS, ST7789VW, 4 wire SPI (Waveshare product page title, seen). Supply and pin order not verified here.
-* Price: USD 14.28 each (RobotShop USD 14.28 incl. US tariffs, search snippet seen 2026-12-09; The Pi Hut GBP 11.60 ex VAT seen)
+* Price: USD 14.28 each; source: RobotShop USD 14.28 incl. US tariffs, search snippet seen 2026-12-09; The Pi Hut GBP 11.60 ex VAT (their SKU WAV-17344) seen
 * Verified: partial. Note: Build the cable to match J6 pin order; the module pin order was not verified. Do not buy the 2inch Capacitive Touch LCD by mistake (different controller ST7789T3 plus CST816D).
 
 **9. Jumper cable, 8 way female/female 2.54 mm**
 
 * Description: 8 way 2.54 mm female/female jumper wires, about 20 cm
 * Key specs: 2.54 mm, 8 ways
-* Price: USD 2.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 2.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item.
 
 **10. Mating plug for J1 (power)**
 
 * Description: MSTB 2,5/2-ST-5,08 pluggable screw plug, 2 pos, 5.08 mm
 * Key specs: 2 pos, 5.08 mm, 12 A, 320 V (Farnell datasheet), 0.2..2.5 mm2 wire (Phoenix FR listing); mates with MSTB/MSTBA 2,5/2-G-5,08 headers
-* Price: USD 2.26 each (DigiKey qty 10, lead snapshot 2026-12, indicative (range 1.49..2.26, upper used); element14 NZ 1 pc USD 3.27 seen)
+* Price: USD 2.26 each; source: DigiKey qty 10, lead snapshot 2026-12, indicative (range 1.49..2.26, upper used); element14 NZ 1 pc 3.27 in local currency seen
 * Verified: Y. Note: Phoenix product PDF identifies 1757019 as MSTB 2,5/ 2-ST-5,08 PCB connector (seen 2026-12-09).
 
 **11. Mating plug for J8, J9 (thermocouples)**
 
 * Description: MC 1,5/2-ST-3,5 pluggable screw plug, 2 pos, 3.5 mm
-* Key specs: 2 pos, 3.5 mm, 8 A, 0.08..1.5 mm2 (Phoenix datasheet); voltage 160 V or 320 V depending on listing
-* Price: USD 2.56 each (Electro Sonic 10+ USD 2.56, search snippet seen 2026-12-09; aggregator DigiKey line USD 4.16, LCSC reference USD 0.666 seen)
+* Key specs: 2 pos, 3.5 mm, 8 A (Octopart, TME), 0.08..1.5 mm2 rigid conductor (Phoenix datasheet); voltage 160 V or 320 V depending on listing
+* Price: USD 2.56 each; source: Electro Sonic 10+ USD 2.56, search snippet seen 2026-12-09; aggregator DigiKey line USD 4.16, LCSC reference USD 0.666 seen
 * Verified: Y. Note: Pitch is 3.5 mm (MC ...-3,5). A 3.81 mm plug (MC ...-3,81) would NOT mate with the 3.5 mm header.
 
 **12. Mating plug for J5, J10..J13 (CAN and AIN)**
 
 * Description: MC 1,5/3-ST-3,5 pluggable screw plug, 3 pos, 3.5 mm
 * Key specs: 3 pos, 3.5 mm, 8 A, 1.5 mm2 (Rapid listing); voltage 160 V or 320 V depending on listing
-* Price: USD 2.86 each (DigiKey qty 10, lead snapshot 2026-12, indicative)
+* Price: USD 2.86 each; source: DigiKey qty 10, lead snapshot 2026-12, indicative
 * Verified: Y. Note: 1840379 is the cable PLUG (Rapid, RS listings), not the header; the board header is 1844223.
 
 **13. 3 core flexible cable**
 
 * Description: 3 core flexible cable about 0.25 mm2, length in metres, for sensor and potentiometer leads
 * Key specs: 3 cores, about 0.25 mm2
-* Price: USD 1.50 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 1.50 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item; quantity is metres.
 
 **14. Supply, 12 V 1 A**
 
 * Description: 12 V DC 1 A wall adapter with barrel to screw terminal pigtail, or a current limited bench supply set to 12 V / 0.3 A
 * Key specs: 12 V, 1 A; J1 input range 9..24 V per design.py label
-* Price: USD 11.00 each (estimate for the part class (no price seen for this MPN) (adapter about 9 plus pigtail about 2))
+* Price: USD 11.00 each; source: estimate for the part class (no price seen for this MPN) (adapter about 9 plus pigtail about 2)
 * Verified: N. Note: Use the bench supply current limit for first power up. Generic item, no MPN asserted.
 
 **15. USB-C cable, data capable**
 
 * Description: USB-A to USB-C or USB-C to USB-C cable with data lines, 1 m
 * Key specs: USB 2.0 data
-* Price: USD 5.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 5.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Charge only cables will not enumerate.
 
 **16. SWD probe**
 
 * Description: STLINK-V3MINIE debugger/programmer for STM32, STDC14 connector
 * Key specs: STDC14 2x7 1.27 mm connector; ships with an STDC14 to STDC14 flat cable only (ST UM2910 extract seen)
-* Price: USD 11.55 each (Future Electronics 1 pc USD 11.55, search snippet seen 2026-12-09; LCSC 1+ USD 19.83, TME USD 26.88 seen)
+* Price: USD 11.55 each; source: Future Electronics 1 pc USD 11.55, search snippet seen 2026-12-09; LCSC 1+ USD 19.83, TME USD 26.88 seen
 * Verified: partial. Note: Pricing spread is wide between distributors.
 
 **17. STDC14 to ARM 10 pin 1.27 mm cable**
 
 * Description: Cable or adapter from STDC14 (14 pin 1.27 mm) to ARM Cortex 10 pin 1.27 mm
 * Key specs: STDC14 pins 3..12 map to 10 pin header pins 1..10 (Tag-Connect page and a third-party guide, seen; confirm in ST UM2910)
-* Price: USD 10.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 10.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: J2 is FTSH-105-01-F-DV-K; a keying shroud may stop the 14 pin IDC plug from seating (community report seen), hence the adapter.
 
 **18. USB to CAN adapter**
 
 * Description: USB to CAN (FD capable preferred) adapter for bus monitoring
 * Key specs: Classic CAN 500 kbit/s needed per docs/ICD.md
-* Price: USD 40.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 40.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Optional. Check whether the adapter has its own switchable 120 Ohm termination.
 
 **19. CAN termination resistor 120 Ohm**
 
 * Description: 120 Ohm 1 % 0.25 W axial resistor, fitted across CANH/CANL at the far end of the bus
 * Key specs: 120 Ohm, 0.25 W
-* Price: USD 0.10 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.10 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Only needed if the far node has no termination.
 
 **20. USB to UART cable, 3.3 V**
 
 * Description: USB to 3.3 V TTL UART cable or adapter
 * Key specs: 3.3 V logic; 921600 baud per docs/ICD.md
-* Price: USD 8.00 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 8.00 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Optional fallback console. Cross TX/RX.
 
 **21. Qwiic / STEMMA QT cable**
 
 * Description: JST SH 4 pin cable, 100 mm, Qwiic pinout
 * Key specs: JST SH 1.0 mm, 4 pin
-* Price: USD 1.50 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 1.50 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Optional, for I2C expansion boards.
 
 **22. Light pipe**
 
 * Description: Round PCB light pipe about 3 mm, length to suit the enclosure, one per LED D5..D9
 * Key specs: Length set by the enclosure design (not in this package)
-* Price: USD 0.60 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.60 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Pick the part once enclosure height is known.
 
 **23. M3 heat set insert**
 
 * Description: M3 brass heat set insert for 3D printed or plastic enclosure (4 for PCB, 4 for lid)
 * Key specs: M3
-* Price: USD 0.15 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.15 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item.
 
 **24. M3 x 6 mm screw**
 
 * Description: M3 x 6 mm pan or button head screw, steel
 * Key specs: M3 x 6
-* Price: USD 0.10 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.10 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item.
 
 **25. Rubber feet**
 
 * Description: Self adhesive rubber feet about 10 mm
 * Key specs: about 10 mm
-* Price: USD 0.25 each (estimate for the part class (no price seen for this MPN))
+* Price: USD 0.25 each; source: estimate for the part class (no price seen for this MPN)
 * Verified: N. Note: Generic item.
 
 ## Mating connector check

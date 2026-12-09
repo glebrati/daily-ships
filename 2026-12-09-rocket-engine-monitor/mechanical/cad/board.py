@@ -91,9 +91,9 @@ LIB_DIR = {
 ENVELOPES = {
     # HRO TYPE-C-31-M-12: shell 8.94 x 7.30, height 3.26 (datasheet), mouth at +y.
     "USB_C_Receptacle_HRO_TYPE-C-31-M-12": ((-4.47, 4.47, -3.65, 3.65), (0.0, 3.26)),
-    # JST SM04B-SRSS-TB: 6.0 wide body, 4.25 deep, 2.95 high (datasheet). Mouth
-    # at local -y (the fab outline places the body at y -2.5..1.75 roughly).
-    "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal": ((-3.0, 3.0, -2.5, 2.2), (0.0, 2.95)),
+    # JST SM04B-SRSS-TB: body from the footprint fab layer (6.0 x 4.25), 2.95
+    # high (datasheet). Mouth at local +y.
+    "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal": ((-3.0, 3.0, -1.675, 2.575), (0.0, 2.95)),
     # CUI CPT-9019S-SMT: 9.0 x 9.0 x 1.9 (assumed from the series datasheet).
     "Buzzer_CUI_CPT-9019S-SMT": ((-4.5, 4.5, -4.5, 4.5), (0.0, 1.9)),
 }
@@ -361,16 +361,19 @@ class Board:
     def _load_step(self, step: Path):
         pcb, comps, self.doc = read_step_components(step)
         bb = pcb.BoundingBox()
-        # STEP frame -> board-on-STEP-axes frame: x = X - xmin, -y = Y - ymax
-        to_local = cq.Location(cq.Vector(-bb.xmin, -bb.ymax, -bb.zmin))
+        if not KICAD_PCB.exists():
+            # outline drawn with a 0.1 mm line: the STEP bbox is 0.1 larger
+            self.W, self.H = round(bb.xlen - 0.1, 2), round(bb.ylen - 0.1, 2)
+        # STEP frame -> board on STEP axes (X = x, Y = -y, bottom at z = 0).
+        # Centre based, so the outline line width does not shift anything.
+        cx, cy = (bb.xmin + bb.xmax) / 2, (bb.ymin + bb.ymax) / 2
+        to_local = cq.Location(cq.Vector(self.W / 2 - cx, -self.H / 2 - cy, -bb.zmin))
         self.step_to_world = self.world_loc() * to_local
         self.step_bb = bb
         self.pcb = pcb.moved(self.step_to_world)
         for ref, s in comps.items():
             self.comps[ref] = s.moved(self.step_to_world)
         self.notes.append(f"board geometry from {step}")
-        self.W = round(bb.xlen, 3)
-        self.H = round(bb.ylen, 3)
 
     def _build_placeholder(self):
         W, H, T, R = BRIEF["W"], BRIEF["H"], BRIEF["T"], BRIEF["R"]

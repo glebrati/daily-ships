@@ -167,7 +167,8 @@ def kelvin_finish(board, made):
 def freeroute(dsn, ses, passes=40):
     cmd = [JAVA, "-Djava.awt.headless=true", "-jar", FREEROUTING, "-de", dsn, "-do", ses,
            "-mp", str(passes), "-mt", "3", "--gui.enabled=false",
-           "--usage_and_diagnostic_data.disable_analytics=true", "--api_server.enabled=false"]
+           "--usage_and_diagnostic_data.disable_analytics=true", "--api_server.enabled=false",
+           "--router.optimizer.enabled=" + ("true" if os.environ.get("FR_OPTIMIZE") == "1" else "false")]
     log = open(os.path.join(WORK, "freerouting.log"), "w")
     t0 = time.time()
     rc = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=3000)
