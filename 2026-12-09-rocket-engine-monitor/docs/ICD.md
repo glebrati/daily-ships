@@ -24,7 +24,7 @@ Authority order when two sources disagree: `firmware/include/rems_icd.h` (byte l
 | 2 | seq | u16 | per direction, +1 per packet, wraps |
 | 4 | t_ms | u32 | sender time since boot; host sends 0 |
 
-CRC is CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF, no reflection, xorout 0) over header and payload, appended little endian. Check value: `crc16("123456789") = 0x29B1`. A frame with bad COBS, bad CRC, or a length that does not match the message is dropped and counted (`HEALTH.rx_errors`). Receivers resynchronise on the next 0x00.
+CRC is CRC-16/CCITT-FALSE (poly 0x1021, init 0xFFFF, no reflection, xorout 0) over header and payload, appended little endian. Check value: `crc16("123456789") = 0x29B1`. Transport errors are dropped silently and counted in `HEALTH.rx_errors`: bad COBS, bad CRC, or a decoded frame shorter than the 8 byte header. Receivers resynchronise on the next 0x00. A frame that passes COBS and CRC is intact, so the device answers it: a command whose payload length does not match its `cmd_id` gets `ACK` with status `BAD_LEN`, an unknown `cmd_id` gets `UNKNOWN`. Neither is counted in `rx_errors`. On the host side, an intact device message with an unexpected length is dropped and counted by the host decoder (the host never ACKs).
 
 Link budget: TLM is 78 bytes before COBS, about 80 on the wire. 100 Hz gives 8 kB/s, 9 % of 921600 baud and far below USB FS.
 
@@ -42,7 +42,7 @@ Device to host
 | 0x30 | LOG_DATA | on request | u32 first_index, u8 n (<= 7), n x 32 B records |
 | 0x7F | ACK | per command | u8 cmd_id, u8 status, u16 cmd_seq |
 
-Host to device: see `rems_icd.h` (`REMS_CMD_*`). Every command gets exactly one ACK. Commands that are not allowed in the current mode get `BAD_STATE`. `LOG_DUMP` sends its LOG_DATA packets after the ACK, paced so TLM is never starved (at most 4 LOG_DATA per 10 ms tick).
+Host to device: see `rems_icd.h` (`REMS_CMD_*`). Every command gets exactly one ACK. Commands that are not allowed in the current mode get `BAD_STATE`. `LOG_DUMP` sends its LOG_DATA packets after the ACK, paced so TLM is never starved: at most 4 LOG_DATA per 10 ms tick, and each one only when the link buffer still has room for two TLM frames after it. Over USB the ceiling applies; over the 921600 baud UART fallback the link sets the rate (about 3 per tick, see analysis F-06).
 
 Byte layouts of every payload are in `rems_icd.h`.
 
@@ -57,8 +57,9 @@ BOOT -> BIT -> MONITOR <-> RECORD
 
 * MONITOR: acquisition, filtering, faults, alarms, TLM, CAN, display.
 * RECORD: MONITOR plus 100 Hz log records to NOR. LED_LOG on.
-* CAL: MONITOR plus `SET_CAL` accepted; alarm evaluation inhibited (master stays NORMAL), faults still active.
-* SAFE: excitation off, streaming continues, only GET_INFO, GET_CONFIG, PING, RUN_BIT, LOG_DUMP accepted.
+* CAL: MONITOR plus `SET_CAL` accepted; channel alarm evaluation inhibited, faults still active and still drive the master state (a fault during calibration is never hidden).
+* SAFE: excitation off, streaming continues, only GET_INFO, GET_CONFIG, PING, RUN_BIT, LOG_DUMP and ACK_ALARMS accepted (the ACK button works in every mode).
+* First boot of a blank board: no valid config slot, so defaults are used and `CFG_DEFAULT` (caution) stays set until a `SAVE_CONFIG`. This is intended: it tells the operator the channels run on default calibration.
 
 ## 5. Channels, calibration and default limits
 
@@ -72,7 +73,7 @@ BOOT -> BIT -> MONITOR <-> RECORD
 | 3 | P2 | kPa | 111.111 | -4.444 | off / 80 | off / 95 | 1.0 | 50 |
 | 4 | AIN3 | % | 100 | 0 | off / 80 | off / 95 | 1.0 | 50 |
 | 5 | AIN4 | % | 100 | 0 | off / 80 | off / 95 | 1.0 | 50 |
-| 6 | VBUS | V | 1 | 0 | 10.0 / 25.0 | 9.0 / 26.5 | 0.2 | 100 |
+| 6 | VBUS | V | 1 | 0 | 10.0 / 25.0 | 9.0 / 25.5 | 0.2 | 100 |
 | 7 | IBUS | A | 1 | 0 | off / 0.40 | off / 0.45 | 0.01 | 100 |
 | 8 | PBUS | W | 1 | 0 | off / 5.0 | off / 6.0 | 0.1 | 100 |
 | 9 | V5 | V | 2 | 0 | 4.75 / 5.25 | 4.60 / 5.40 | 0.03 | 200 |
@@ -102,7 +103,7 @@ Alarm rules (per channel, evaluated at 100 Hz on the filtered value):
 | 9 | VEXC_LOW | caution | VEXC < 4.5 V with EXC_EN on | 100 ms / 100 ms |
 | 10 | V5_TOL | warning | V5 outside 4.5 to 5.5 V | 100 ms / 100 ms |
 | 11 | VBUS_UV | caution | VBUS < 8.0 V | 100 ms / 100 ms |
-| 12 | VBUS_OV | warning | VBUS > 28.0 V | 100 ms / 100 ms |
+| 12 | VBUS_OV | warning | VBUS > 26.0 V (below the 26.7 V minimum breakdown of the SMBJ24CA input TVS, analysis F-03) | 100 ms / 100 ms |
 | 13 | IBUS_OC | warning | IBUS > 0.60 A | 100 ms / 100 ms |
 | 14..17 | *_COMM | warning | readback mismatch, NACK, missing DRDY | 3 consecutive errors / 10 good |
 | 18 | FLASH_COMM | caution | JEDEC or program verify | immediate / on erase |
@@ -131,7 +132,7 @@ Every set and clear produces an EVENT.
 
 ## 8. Log
 
-32 byte records, layout in `rems_icd.h`, written at 100 Hz in RECORD mode, linear fill of 0x010000 to 0xFFFFFF (522240 records, 87.0 min). The write pointer is found at boot by binary search for the first erased record. Writes are buffered in RAM (8 records per 256 byte page); the next 4 KiB sector is pre-erased while the current one is half full, so no program ever waits for an erase. Config is stored in two 4 KiB slots (A/B) with a sequence number and CRC; the newer valid slot wins.
+32 byte records, layout in `rems_icd.h`, written at 100 Hz in RECORD mode, linear fill of 0x010000 to 0xFFFFFF (522240 records, 87.0 min). The write pointer is found at boot by binary search for the first erased record. Writes are buffered in RAM (8 records per 256 byte page); the next 4 KiB sector is pre-erased while the current one is half full, so no record ever waits for the erase of its own sector. The chip cannot program while it erases (no erase suspend), so during a pre-erase records queue in the RAM ring: worst case 400 ms of sector erase is 40 records, the ring holds 128. Config is stored in two 4 KiB slots (A/B) with a sequence number and CRC; the newer valid slot wins.
 
 ## 9. CAN broadcast
 
@@ -140,3 +141,20 @@ See `rems_icd.h`. 10 Hz each, ids 0x101 to 0x104, little endian, same scaling as
 ## 10. Golden vectors
 
 `docs/icd_vectors.json`: `vectors[]` with `name, msg_id, seq, t_ms, payload_hex, wire_hex, fields`. `wire_hex` includes the trailing 0x00. NaN floats appear as `null` in `fields`. The `cobs_long_run` vector checks COBS with a 254 byte non zero run and a zero.
+
+## 11. Conventions fixed during integration
+
+These cases were not covered by the first issue of this document. The firmware
+behaves as follows, and the simulator tests check it.
+
+* EVENT messages for a fault or alarm that clears carry severity 0. Fault events
+  carry channel 0xFF (a fault belongs to the board, not to a channel).
+* The packet sequence number advances even when a TLM or HEALTH packet is dropped
+  because the link buffer is full, so the host sees the gap.
+* An open thermocouple sets `TCx_OPEN` and the channel also goes STALE (no valid
+  temperature arrives). Both are reported; the open fault is the root cause.
+* When excitation is switched off (`EXC_ENABLE 0` or SAFE), firmware forces
+  `AIN1_RANGE` to `AIN4_RANGE` clear and marks AIN1 to AIN4 not valid: a ratio
+  without excitation is meaningless, so it is neither a measurement nor a fault.
+* Log records are scaled with round half away from zero (C `lroundf`);
+  `tools/icd_ref.py` does the same.

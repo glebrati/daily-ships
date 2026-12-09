@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>REMS firmware architecture</title>
+<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3e4c59"/></marker><marker id="as-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3e4c59"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="as-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker><marker id="as-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="as-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker><marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b21b6"/></marker><marker id="as-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b21b6"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334e68"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334e68"/></marker><marker id="ah-magenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d174d"/></marker><marker id="as-magenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d174d"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker></defs>
+<rect width="1500" height="1060" fill="#ffffff"/>
+<text x="40" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2933" text-anchor="start">REMS firmware architecture: layers and the 100 Hz data flow</text>
+<text x="40" y="78" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#52606d" text-anchor="start">Portable C11 above hal.h runs unchanged on the STM32G474 and in the SIL simulator.</text>
+<text x="1460" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">Left: static structure. Right: one 10 ms tick.</text>
+<line x1="40" y1="94" x2="1460" y2="94" stroke="#cbd2d9" stroke-width="1.2"/>
+<rect x="40" y="112" width="860" height="74" rx="9" fill="#ffffff" stroke="#334e68" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="56" y="136" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#334e68" text-anchor="start">Ground segment</text>
+<rect x="90" y="146" width="190" height="30" rx="6" fill="#edf1f5" stroke="#334e68" stroke-width="1.2"/>
+<text x="185.0" y="166" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle">Dashboard (browser)</text>
+<rect x="330" y="146" width="230" height="30" rx="6" fill="#edf1f5" stroke="#334e68" stroke-width="1.2"/>
+<text x="445.0" y="166" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle">bridge.py: SSE, POST /cmd</text>
+<rect x="610" y="146" width="200" height="30" rx="6" fill="#edf1f5" stroke="#334e68" stroke-width="1.2"/>
+<text x="710.0" y="166" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle">serial, SIL or replay</text>
+<path d="M 284.0 161.0 L 326.0 161.0" fill="none" stroke="#334e68" stroke-width="1.6" marker-end="url(#ah-slate)" marker-start="url(#as-slate)" stroke-linejoin="round"/>
+<path d="M 564.0 161.0 L 606.0 161.0" fill="none" stroke="#334e68" stroke-width="1.6" marker-end="url(#ah-slate)" marker-start="url(#as-slate)" stroke-linejoin="round"/>
+<rect x="40" y="206" width="860" height="156" rx="10" fill="#efeaff" stroke="#5b21b6" stroke-width="1.6"/>
+<text x="56" y="230" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="start">APP</text>
+<text x="884" y="230" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">app/app.c, app_acq.c, ui.c</text>
+<rect x="56.0" y="244" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="155.75" y="264" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Super loop scheduler</text>
+<text x="155.75" y="282" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">100 Hz tick, overrun count</text>
+<rect x="265.5" y="244" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="365.25" y="264" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Mode manager</text>
+<text x="365.25" y="282" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">6 modes, SAFE on BIT fail</text>
+<rect x="475.0" y="244" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="574.75" y="264" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Command handler</text>
+<text x="574.75" y="282" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">one ACK per command</text>
+<rect x="684.5" y="244" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="784.25" y="264" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Built in test</text>
+<text x="784.25" y="282" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">ADS, TC, INA, flash, rails</text>
+<rect x="56.0" y="302" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="155.75" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Logger policy</text>
+<text x="155.75" y="340" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">RECORD, pre erase, dump</text>
+<rect x="265.5" y="302" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="365.25" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Annunciation</text>
+<text x="365.25" y="340" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">LEDs, buzzer, ACK button</text>
+<rect x="475.0" y="302" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="574.75" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">UI 5 Hz</text>
+<text x="574.75" y="340" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">dirty regions only (F-12)</text>
+<rect x="684.5" y="302" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#5b21b6" stroke-width="1.0"/>
+<text x="784.25" y="322" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Health 1 Hz</text>
+<text x="784.25" y="340" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">load, errors, rates</text>
+<rect x="40" y="376" width="860" height="156" rx="10" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="56" y="400" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#1d4ed8" text-anchor="start">CORE (no HAL, no driver dependencies)</text>
+<text x="884" y="400" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">core/</text>
+<rect x="56.0" y="414" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="155.75" y="434" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Framing</text>
+<text x="155.75" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">COBS, CRC-16/CCITT-FALSE</text>
+<rect x="265.5" y="414" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="365.25" y="434" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">ICD codec</text>
+<text x="365.25" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">rems_icd.h, LE explicit</text>
+<rect x="475.0" y="414" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="574.75" y="434" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Filters</text>
+<text x="574.75" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">median 3, IIR 10 Hz, MA 4</text>
+<rect x="684.5" y="414" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="784.25" y="434" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Calibration</text>
+<text x="784.25" y="452" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">eng = gain*raw+offset</text>
+<rect x="56.0" y="472" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="155.75" y="492" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Alarms</text>
+<text x="155.75" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">limits, persist, hysteresis</text>
+<rect x="265.5" y="472" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="365.25" y="492" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Faults</text>
+<text x="365.25" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">debounce, EVENT on change</text>
+<rect x="475.0" y="472" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="574.75" y="492" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Config store</text>
+<text x="574.75" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">A/B slots, seq, CRC</text>
+<rect x="684.5" y="472" width="199.5" height="50" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.0"/>
+<text x="784.25" y="492" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">Log codec</text>
+<text x="784.25" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">32 B record, CRC</text>
+<rect x="40" y="546" width="860" height="98" rx="10" fill="#fff3e0" stroke="#b45309" stroke-width="1.6"/>
+<text x="56" y="570" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#b45309" text-anchor="start">DRIVERS</text>
+<text x="884" y="570" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">drivers/</text>
+<rect x="56.0" y="584" width="157.6" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.0"/>
+<text x="134.8" y="604" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">ads1220</text>
+<text x="134.8" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">ratiometric, single shot</text>
+<rect x="223.6" y="584" width="157.6" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.0"/>
+<text x="302.4" y="604" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">max31856</text>
+<text x="302.4" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">type K, auto conv</text>
+<rect x="391.2" y="584" width="157.6" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.0"/>
+<text x="470.0" y="604" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">ina226</text>
+<text x="470.0" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">CAL 2048, AVG 4</text>
+<rect x="558.8" y="584" width="157.6" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.0"/>
+<text x="637.5999999999999" y="604" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">w25q</text>
+<text x="637.5999999999999" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">start + poll, no block</text>
+<rect x="726.4" y="584" width="157.6" height="50" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.0"/>
+<text x="805.1999999999999" y="604" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2933" text-anchor="middle">st7789</text>
+<text x="805.1999999999999" y="622" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#52606d" text-anchor="middle">240 x 320, write only</text>
+<rect x="40" y="658" width="860" height="92" rx="10" fill="#e3f6f3" stroke="#0f766e" stroke-width="1.6"/>
+<text x="56" y="682" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#0f766e" text-anchor="start">HAL contract</text>
+<text x="884" y="682" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">include/hal.h</text>
+<text x="56" y="706" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">time (ms, us); SPI x3 (begin, xfer, end); I2C2; GPIO in/out (logical polarity); MCU ADC;</text>
+<text x="56" y="726" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">host link (non blocking, tx_free); CAN (classic, 500 kbit/s); watchdog, reset cause, UID, HW rev</text>
+<rect x="40" y="770" width="420" height="120" rx="9" fill="#efeaff" stroke="#5b21b6" stroke-width="1.6"/>
+<rect x="40" y="778" width="5" height="104" rx="2.5" fill="#5b21b6"/>
+<text x="56" y="794" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#5b21b6" text-anchor="start">BSP: STM32G474</text>
+<text x="56" y="814.925" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">bsp/stm32g474/hal_stm32.c, TinyUSB CDC</text>
+<text x="56" y="832.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">HSE 16 MHz, PLL 160 MHz, FDCAN 80 MHz</text>
+<text x="56" y="849.425" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">USB CDC (HSI48 + CRS) or USART2 921600</text>
+<text x="56" y="866.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">IWDG 250 ms</text>
+<rect x="480" y="770" width="420" height="120" rx="9" fill="#edf1f5" stroke="#334e68" stroke-width="1.6"/>
+<rect x="480" y="778" width="5" height="104" rx="2.5" fill="#334e68"/>
+<text x="496" y="794" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#334e68" text-anchor="start">SIL: host process</text>
+<text x="496" y="814.925" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">sim/hal_sim.c, sim/*_model.c device models</text>
+<text x="496" y="832.175" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">sim/sil_main.c, stdin and stdout byte stream</text>
+<text x="496" y="849.425" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">scenario profiles (faults, ramps)</text>
+<text x="496" y="866.675" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">same core, app, drivers</text>
+<path d="M 250.0 769.0 L 250.0 752.0" fill="none" stroke="#5b21b6" stroke-width="1.8" marker-end="url(#ah-violet)" stroke-linejoin="round"/>
+<path d="M 690.0 769.0 L 690.0 752.0" fill="none" stroke="#334e68" stroke-width="1.8" marker-end="url(#ah-slate)" stroke-linejoin="round"/>
+<text x="262" y="764" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#52606d" text-anchor="start">implements hal.h</text>
+<text x="702" y="764" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#52606d" text-anchor="start">implements hal.h</text>
+<rect x="40" y="906" width="860" height="70" rx="9" fill="#f8fafc" stroke="#cbd2d9" stroke-width="1.2"/>
+<text x="56" y="930" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start">One ICD for every implementation</text>
+<text x="56" y="952" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start">firmware/include/rems_icd.h (layouts), docs/ICD.md (behaviour), tools/icd_ref.py and docs/icd_vectors.json (golden vectors)</text>
+<path d="M 914.0 374.0 L 914.0 354.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<path d="M 914.0 544.0 L 914.0 524.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<path d="M 914.0 656.0 L 914.0 636.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<text x="922" y="470" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="start">calls</text>
+<rect x="960" y="112" width="500" height="864" rx="10" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.4"/>
+<text x="980" y="140" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2933" text-anchor="start">One 10 ms tick (100 Hz)</text>
+<text x="980" y="160" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="start">CPU estimate: 8 % average, 40 % worst case tick (AN-23)</text>
+<rect x="980" y="178" width="460" height="66" rx="8" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="994" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="start">1  Acquire</text>
+<text x="994" y="219" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">ADS1220 about 2 samples per channel, MAX31856 on DRDY,</text>
+<text x="994" y="236" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">INA226 113 Hz, MCU ADC every 10th tick</text>
+<path d="M 1210.0 244.0 L 1210.0 254.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="256" width="460" height="66" rx="8" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="994" y="278" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="start">2  Filter and calibrate</text>
+<text x="994" y="297" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">median 3, IIR fc 10 Hz (AIN), MA 4 (MCU ADC),</text>
+<text x="994" y="314" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">eng = gain*raw+offset, ratiometric AIN</text>
+<path d="M 1210.0 322.0 L 1210.0 332.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="334" width="460" height="66" rx="8" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="994" y="356" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="start">3  Validity</text>
+<text x="994" y="375" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">valid_mask, stale_ms per channel,</text>
+<text x="994" y="392" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">NaN until first valid sample</text>
+<path d="M 1210.0 400.0 L 1210.0 410.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="412" width="460" height="66" rx="8" fill="#fff3e0" stroke="#b45309" stroke-width="1.3"/>
+<text x="994" y="434" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#b45309" text-anchor="start">4  Faults</text>
+<text x="994" y="453" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">26 fault bits, debounce set/clear,</text>
+<text x="994" y="470" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">EVENT for every change</text>
+<path d="M 1210.0 478.0 L 1210.0 488.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="490" width="460" height="66" rx="8" fill="#fff3e0" stroke="#b45309" stroke-width="1.3"/>
+<text x="994" y="512" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#b45309" text-anchor="start">5  Alarms and master</text>
+<text x="994" y="531" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">persist 5, hysteresis, warning latch,</text>
+<text x="994" y="548" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">master NORMAL, CAUTION, WARNING</text>
+<path d="M 1210.0 556.0 L 1210.0 566.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="568" width="460" height="66" rx="8" fill="#fbeaf2" stroke="#9d174d" stroke-width="1.3"/>
+<text x="994" y="590" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#9d174d" text-anchor="start">6  Annunciate</text>
+<text x="994" y="609" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">LED RUN, CAUTION, WARNING, LOG,</text>
+<text x="994" y="626" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">buzzer on WARNING, ACK button</text>
+<path d="M 1210.0 634.0 L 1210.0 644.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="646" width="460" height="66" rx="8" fill="#e6f6ea" stroke="#15803d" stroke-width="1.3"/>
+<text x="994" y="668" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d" text-anchor="start">7  Telemetry</text>
+<text x="994" y="687" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">TLM 68 B payload, 80 B on the wire,</text>
+<text x="994" y="704" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">USB CDC or UART, never blocking</text>
+<path d="M 1210.0 712.0 L 1210.0 722.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="724" width="460" height="66" rx="8" fill="#fbeaf2" stroke="#9d174d" stroke-width="1.3"/>
+<text x="994" y="746" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#9d174d" text-anchor="start">8  Record (RECORD mode)</text>
+<text x="994" y="765" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">32 B record to RAM page buffer,</text>
+<text x="994" y="782" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">page program every 8 ticks, pre erase</text>
+<path d="M 1210.0 790.0 L 1210.0 800.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="802" width="460" height="66" rx="8" fill="#e6f6ea" stroke="#15803d" stroke-width="1.3"/>
+<text x="994" y="824" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d" text-anchor="start">9  Slow outputs</text>
+<text x="994" y="843" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">CAN 4 frames every 10th tick, display every</text>
+<text x="994" y="860" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">20th, HEALTH every 100th</text>
+<path d="M 1210.0 868.0 L 1210.0 878.0" fill="none" stroke="#3e4c59" stroke-width="1.4" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="980" y="880" width="460" height="66" rx="8" fill="#efeaff" stroke="#5b21b6" stroke-width="1.3"/>
+<text x="994" y="902" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="start">10  Kick watchdog</text>
+<text x="994" y="921" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1f2933" text-anchor="start">IWDG 250 ms; overruns counted in HEALTH</text>
+<line x1="40" y1="1020" x2="1460" y2="1020" stroke="#cbd2d9" stroke-width="1"/>
+<text x="40" y="1042" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Sources: firmware/include/hal.h, firmware/include/rems_icd.h, firmware/app/app.h, docs/ICD.md sections 4 to 8</text>
+<text x="1460" y="1042" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#52606d" text-anchor="end">REMS-DAQ-01 rev A, docs/architecture</text>
+</svg>
