@@ -4,6 +4,15 @@ import * as icd from './icd.js';
 
 export const ACK_TIMEOUT_MS = 1500;
 
+/** Operator wording for a rejecting ACK status (ICD section 3, ACK). */
+export const ACK_REASON = Object.freeze({
+  [icd.ACK_STATUS.BAD_LEN]: 'payload length does not match the command',
+  [icd.ACK_STATUS.BAD_ARG]: 'argument out of range',
+  [icd.ACK_STATUS.BAD_STATE]: 'not accepted in the current mode',
+  [icd.ACK_STATUS.BUSY]: 'device busy',
+  [icd.ACK_STATUS.UNKNOWN]: 'unknown command id',
+});
+
 export class Link {
   /** @param {import('./store.js').TelemetryStore} store */
   constructor(store) {
@@ -152,14 +161,23 @@ export class Link {
 
   _onAck(f, hostMs) {
     const p = this.pending.get(f.cmd_seq);
-    if (!p || p.entry.cmdId !== f.cmd_id) return;
+    const statusName = icd.ACK_STATUS_NAME[f.status] ?? 'STATUS ' + f.status;
+    if (!p || p.entry.cmdId !== f.cmd_id) {
+      // an ACK that answers nothing pending: late (after TIMEOUT), from another host, or garbled
+      const what = icd.CMD_NAME[f.cmd_id] ?? '0x' + icd.hex(f.cmd_id, 2);
+      this.store.hostEvent(1, 'ACK', `Unmatched ACK for ${what} seq ${f.cmd_seq}: ${statusName}`, hostMs);
+      return;
+    }
     clearTimeout(p.timer);
     this.pending.delete(f.cmd_seq);
     const e = p.entry;
     e.status = f.status;
-    e.statusName = icd.ACK_STATUS_NAME[f.status] ?? 'STATUS ' + f.status;
+    e.statusName = statusName;
     e.rttMs = hostMs - e.sentMs;
-    this.store.hostEvent(f.status === 0 ? 0 : 1, 'ACK', `${e.name} seq ${e.seq}: ${e.statusName} (${e.rttMs} ms)`, hostMs);
+    const text = f.status === icd.ACK_STATUS.OK
+      ? `${e.name} seq ${e.seq}: OK (${e.rttMs} ms)`
+      : `${e.name} seq ${e.seq} rejected by the device: ${statusName}${ACK_REASON[f.status] ? ', ' + ACK_REASON[f.status] : ''} (${e.rttMs} ms)`;
+    this.store.hostEvent(f.status === 0 ? 0 : 1, 'ACK', text, hostMs);
     this._changed();
     p.resolve(e);
   }

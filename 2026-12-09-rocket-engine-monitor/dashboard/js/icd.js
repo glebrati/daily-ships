@@ -70,7 +70,7 @@ const DEF = [
   ['P2', 'kPa', P_GAIN, P_OFF, N, 80, N, 95, 1.0, 50],
   ['AIN3', '%', 100, 0, N, 80, N, 95, 1.0, 50],
   ['AIN4', '%', 100, 0, N, 80, N, 95, 1.0, 50],
-  ['VBUS', 'V', 1, 0, 10.0, 25.0, 9.0, 26.5, 0.2, 100],
+  ['VBUS', 'V', 1, 0, 10.0, 25.0, 9.0, 25.5, 0.2, 100],
   ['IBUS', 'A', 1, 0, N, 0.40, N, 0.45, 0.01, 100],
   ['PBUS', 'W', 1, 0, N, 5.0, N, 6.0, 0.1, 100],
   ['V5', 'V', 2, 0, 4.75, 5.25, 4.60, 5.40, 0.03, 200],
@@ -117,7 +117,7 @@ export const FAULT_DESC = Object.freeze([
   'VEXC below 4.5 V with excitation on',
   'V5 rail outside 4.5 to 5.5 V',
   'VBUS below 8.0 V',
-  'VBUS above 28.0 V',
+  'VBUS above 26.0 V',
   'IBUS above 0.60 A',
   'ADS1220 readback or DRDY error',
   'MAX31856 #1 communication error',
@@ -135,15 +135,15 @@ export const FAULT_DESC = Object.freeze([
 const FB = FAULT;
 /** Faults that invalidate a channel, used to explain "----" on a tile. */
 export const CH_FAULTS = Object.freeze([
-  [FB.TC1_OPEN, FB.TC1_RANGE, FB.TC1_COMM],
-  [FB.TC2_OPEN, FB.TC2_RANGE, FB.TC2_COMM],
-  [FB.AIN1_RANGE, FB.EXC_OC, FB.ADS_COMM],
-  [FB.AIN2_RANGE, FB.EXC_OC, FB.ADS_COMM],
-  [FB.AIN3_RANGE, FB.EXC_OC, FB.ADS_COMM],
-  [FB.AIN4_RANGE, FB.EXC_OC, FB.ADS_COMM],
+  [FB.TC1_COMM, FB.TC1_OPEN, FB.TC1_RANGE],
+  [FB.TC2_COMM, FB.TC2_OPEN, FB.TC2_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN1_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN2_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN3_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN4_RANGE],
   [FB.INA_COMM], [FB.INA_COMM], [FB.INA_COMM],
   [FB.V5_TOL], [FB.EXC_OC, FB.VEXC_LOW],
-  [FB.TC1_RANGE, FB.TC1_COMM], [FB.TC2_RANGE, FB.TC2_COMM],
+  [FB.TC1_COMM, FB.TC1_RANGE], [FB.TC2_COMM, FB.TC2_RANGE],
   [FB.MCU_OVERT],
 ]);
 

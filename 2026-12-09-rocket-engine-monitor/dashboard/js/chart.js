@@ -206,7 +206,7 @@ export class StripChart {
     ctx.fillStyle = COLORS.ink3;
     for (let s = 0; s <= windowSec; s += tStep) {
       const x = L + pw - (s / windowSec) * pw;
-      const label = s === 0 ? 'now' : '-' + (s >= 60 && s % 60 === 0 ? s / 60 + ' min' : s + ' s');
+      const label = s === 0 ? 'now' : '-' + (windowSec > 120 && s % 60 === 0 ? s / 60 + ' min' : s + ' s');
       ctx.textAlign = s === 0 ? 'right' : s === windowSec ? 'left' : 'center';
       ctx.fillText(label, x, T + ph + 4);
     }
@@ -331,6 +331,9 @@ export class StripChart {
       [cfg.warning_hi, COLORS.warning, 'W'], [cfg.caution_hi, COLORS.caution, 'C'],
       [cfg.caution_lo, COLORS.caution, 'C'], [cfg.warning_lo, COLORS.warning, 'W'],
     ];
+    const LH = 12; // label height in CSS px
+    const placed = []; // [top, bottom] of labels already drawn
+    const free = (a, b) => a >= T && b <= T + ph && placed.every(([p, q]) => b <= p || a >= q);
     ctx.save();
     ctx.setLineDash([2, 4]);
     ctx.font = FONT;
@@ -345,8 +348,12 @@ export class StripChart {
       ctx.moveTo(L, y);
       ctx.lineTo(L + pw, y);
       ctx.stroke();
+      // label above the line, else below it, else left out (the tile shows every limit)
+      const slot = free(y - 1 - LH, y - 1) ? [y - 1 - LH, y - 1] : free(y + 1, y + 1 + LH) ? [y + 1, y + 1 + LH] : null;
+      if (!slot) continue;
+      placed.push(slot);
       ctx.fillStyle = color;
-      ctx.fillText(`${tag} ${view.labels[this.opt.limitCh]} ${v}`, L + pw - 4, y - 1);
+      ctx.fillText(`${tag} ${view.labels[this.opt.limitCh]} ${v}`, L + pw - 4, slot[1]);
     }
     ctx.restore();
   }

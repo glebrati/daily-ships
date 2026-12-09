@@ -90,6 +90,10 @@ test('fault classes match the table in docs/ICD.md section 6', () => {
     }
     for (const b of bits) {
       assert.equal(icd.FAULT_CLASS[b], cls, `fault bit ${b} (${icd.FAULT_NAME[b]})`);
+      // every threshold quoted in the operator description must be the one in the ICD detection column
+      for (const n of icd.FAULT_DESC[b].match(/\d+\.\d+|\b\d{2,}\b/g) ?? []) {
+        assert.ok(cells[4].includes(n), `fault bit ${b} (${icd.FAULT_NAME[b]}): "${icd.FAULT_DESC[b]}" quotes ${n}, ICD.md says "${cells[4]}"`);
+      }
       seen.add(b);
     }
   }

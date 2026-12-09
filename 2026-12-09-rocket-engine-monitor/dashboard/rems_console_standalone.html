@@ -1,0 +1,4433 @@
+<!doctype html>
+<!-- Generated from index.html, css/ and js/ by tools/make_standalone.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>REMS Ground Console</title>
+<link rel="icon" href="data:,">
+<style>
+/* REMS ground console: dark control room theme, high contrast, tabular figures.
+   No external fonts: system UI and monospace stacks only. */
+:root {
+  color-scheme: dark;
+  --bg: #080c11;
+  --bar: #0b1118;
+  --panel: #0e141b;
+  --panel-2: #121a23;
+  --line: #1d2834;
+  --line-2: #2b3a4a;
+  --ink: #e6edf3;
+  --ink-2: #a9b8c8;
+  --ink-3: #74859a;
+  --accent: #5ab0ff;
+  --accent-2: #1b3a5c;
+  --ok: #0aac23;
+  --ok-ink: #4ade80;
+  --caution: #fbb315;
+  --caution-ink: #fcc541;
+  --warning: #dc3c3d;
+  --warning-ink: #ff7070;
+  --info-bg: #17304a;
+  --info-ink: #a8d1ff;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  height: 100vh;
+  overflow: hidden;
+}
+button, input { font: inherit; color: inherit; }
+kbd {
+  font: 600 10px var(--mono);
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 6px;
+  color: var(--ink-2);
+}
+.mono { font-family: var(--mono); }
+.small { font-size: 11px; }
+.muted { color: var(--ink-3); }
+.warn-text { color: var(--caution-ink) !important; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ------------------------------------------------------------ top bar */
+.topbar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; padding-right: 6px; border-right: 1px solid var(--line); }
+.brand-mark { font: 800 24px/1 var(--sans); letter-spacing: 0.14em; color: var(--ink); }
+.brand-sub { font: 700 10px/1.3 var(--sans); letter-spacing: 0.14em; color: var(--ink-2); display: flex; flex-direction: column; }
+.brand-sub span { font-weight: 500; color: var(--ink-3); letter-spacing: 0.08em; }
+.tb-block { display: flex; flex-direction: column; justify-content: center; min-width: 118px; padding: 0 4px; }
+.tb-label { font: 700 10px var(--sans); letter-spacing: 0.14em; color: var(--ink-3); }
+.tb-value { font: 700 15px var(--mono); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.tb-sub { font: 11px var(--mono); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.tb-link { min-width: 190px; }
+.tb-source { min-width: 170px; }
+.tb-source .tb-value.sim { color: var(--info-ink); }
+.tb-mode { min-width: 118px; }
+.mode-record { color: var(--accent); }
+.mode-cal { color: var(--caution-ink); }
+.mode-safe { color: var(--warning-ink); }
+.mode-bit, .mode-boot { color: var(--ink-2); }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: #2a3542; display: inline-block; box-shadow: inset 0 0 0 1px #0006; flex: none; }
+.lamp.ok { background: var(--ok); box-shadow: 0 0 6px #0aac2399; }
+.lamp.caution { background: var(--caution); }
+.lamp.off { background: #2a3542; }
+.lamp.rec.on { background: #ff4d4d; box-shadow: 0 0 6px #ff4d4daa; }
+.tb-rec { min-width: 140px; gap: 2px; }
+.rec-row { display: flex; align-items: center; gap: 7px; font: 600 11px var(--mono); color: var(--ink-2); }
+.tb-clock { margin-left: auto; min-width: 190px; gap: 2px; }
+.clock-row { display: flex; align-items: baseline; gap: 8px; justify-content: flex-end; }
+.clock { font: 700 17px var(--mono); letter-spacing: 0.02em; }
+
+.annunciator {
+  width: 232px;
+  border: 2px solid var(--line-2);
+  border-radius: 4px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  padding: 2px 6px 3px;
+  text-align: center;
+}
+.ann-label { font: 700 9.5px var(--sans); letter-spacing: 0.2em; opacity: 0.85; }
+.ann-text { font: 800 22px/1.05 var(--sans); letter-spacing: 0.12em; }
+.ann-sub { font: 600 10.5px var(--mono); opacity: 0.9; white-space: nowrap; }
+.annunciator.st-nodata { color: var(--ink-3); border-style: dashed; }
+.annunciator.st-normal { color: var(--ok-ink); border-color: var(--ok); background: #0aac2318; }
+.annunciator.st-caution { color: #111; border-color: var(--caution); background: var(--caution); }
+.annunciator.st-warning { color: #fff; border-color: #ff8a8a; background: var(--warning); }
+.annunciator.unack { animation: blink 1s steps(2, jump-none) infinite; }
+.annunciator.unack-static { outline: 3px solid #fff; outline-offset: -6px; }
+@keyframes blink { 0% { background: var(--warning); } 100% { background: #5a1616; } }
+
+.ack-btn {
+  min-width: 132px;
+  background: #19232e;
+  border: 2px solid var(--line-2);
+  border-radius: 4px;
+  font: 800 13px var(--sans);
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.ack-btn:hover { border-color: var(--accent); }
+.ack-btn.attention { border-color: var(--warning-ink); color: #fff; background: #3a1418; }
+
+/* ----------------------------------------------------------- page bar */
+.pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+  height: 36px;
+}
+.tabs { display: flex; height: 100%; }
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  font: 700 11.5px var(--sans);
+  letter-spacing: 0.08em;
+  padding: 0 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); border-bottom-color: var(--accent); background: #ffffff06; }
+.badge { font: 700 10px var(--mono); background: var(--caution); color: #111; border-radius: 8px; padding: 0 6px; margin-left: 6px; }
+.badge:empty { display: none; }
+.badge.warn { background: var(--warning); color: #fff; }
+.conn { display: flex; gap: 6px; align-items: center; }
+.cbtn {
+  background: #121a23;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font: 700 11px var(--sans);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cbtn:hover:not(:disabled) { border-color: var(--accent); }
+.cbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cbtn.ghost { background: transparent; }
+.file-btn { position: relative; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+
+/* ---------------------------------------------------------------- tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px 10px;
+}
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line-2);
+  border-radius: 3px;
+  padding: 5px 9px 4px 8px;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  min-width: 0;
+}
+.tile-head { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; }
+.tile-name { font: 700 13px var(--mono); color: var(--ink); }
+.tile-desc { font-size: 10.5px; color: var(--ink-3); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-chip { font: 800 9.5px var(--sans); letter-spacing: 0.08em; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+.tile-chip:empty { display: none; }
+.tile-main { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; height: 34px; }
+.tile-value { font: 600 27px/1.15 var(--mono); letter-spacing: -0.01em; }
+.tile-unit { font: 12px var(--mono); color: var(--ink-3); width: 34px; }
+.tile-bar { position: relative; height: 7px; margin: 2px 0 1px; background: #19222c; border-radius: 1px; }
+.bar-zones, .zone { position: absolute; top: 0; bottom: 0; }
+.bar-zones { left: 0; right: 0; }
+.zone.normal { background: #0aac2340; }
+.zone.caution { background: #fbb315b8; }
+.zone.warning { background: #dc3c3dd0; }
+.bar-marker { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px #000a; border-radius: 1px; }
+.bar-marker.hidden { display: none; }
+.tile-scale { display: flex; justify-content: space-between; font: 9.5px var(--mono); color: var(--ink-3); height: 13px; white-space: nowrap; overflow: hidden; }
+.tile.st-normal { border-left-color: var(--ok); }
+.tile.st-caution { border-left-color: var(--caution); background: #2a2108; }
+.tile.st-caution .tile-value { color: var(--caution-ink); }
+.tile.st-caution .tile-chip { background: var(--caution); color: #111; }
+.tile.st-warning { border-left-color: var(--warning); background: #2d0f12; border-color: #5c1f24; }
+.tile.st-warning .tile-value { color: var(--warning-ink); }
+.tile.st-warning .tile-chip { background: var(--warning); color: #fff; }
+.tile.st-latched { border-left-color: var(--warning); }
+.tile.st-latched .tile-chip { border: 1px solid var(--warning-ink); color: var(--warning-ink); }
+.tile.st-invalid { border-left-color: #56677a; }
+.tile.st-invalid .tile-value { color: var(--ink-3); letter-spacing: 0.1em; }
+.tile.st-invalid .tile-chip { border: 1px solid var(--caution); color: var(--caution-ink); }
+
+/* ---------------------------------------------------------------- pages */
+main { min-height: 0; padding: 0 10px 8px; }
+.page { display: none; height: 100%; min-height: 0; gap: 8px; }
+.page.active { display: grid; }
+.page-monitor { grid-template-columns: minmax(0, 1fr) 560px; }
+.page-faults { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.page-events, .page-system, .page-config { grid-template-columns: minmax(0, 1fr); }
+.page-command { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  min-height: 34px;
+  flex-wrap: wrap;
+}
+.panel-head h2 { margin: 0; font: 700 11px var(--sans); letter-spacing: 0.14em; color: var(--ink-2); }
+.panel.grow, .side .panel.grow { flex: 1; }
+.scroll { overflow: auto; min-height: 0; flex: 1; }
+.side { display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
+.empty { color: var(--ink-3); padding: 10px; font-size: 12px; }
+
+/* charts */
+.charts { display: grid; grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
+.chart-box { display: flex; flex-direction: column; min-height: 0; padding: 4px 8px 6px; border-bottom: 1px solid var(--line); }
+.chart-box:last-child { border-bottom: none; }
+.chart-box.lanes { flex: 1.2; }
+.chart-title { font: 700 10px var(--sans); letter-spacing: 0.14em; color: var(--ink-3); padding: 0 0 2px 2px; }
+.chart-title span { font-weight: 500; letter-spacing: 0.04em; margin-left: 6px; }
+.chart-box canvas { flex: 1; width: 100%; min-height: 0; display: block; cursor: crosshair; }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 3px; overflow: hidden; }
+.seg button { background: transparent; border: none; border-right: 1px solid var(--line-2); padding: 3px 11px; font: 700 11px var(--mono); color: var(--ink-2); cursor: pointer; }
+.seg button:last-child { border-right: none; }
+.seg button.active { background: var(--accent-2); color: #fff; }
+.seg.small button { padding: 1px 8px; }
+
+/* fault annunciator */
+.fault-matrix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 7px 8px 8px; }
+.flamp {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 10.5px var(--mono);
+  color: #4d5d6f;
+  background: #0b1016;
+  border: 1px solid #1a242f;
+  border-radius: 2px;
+  padding: 2px 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.fl-bit { color: #3c4a59; font-size: 9.5px; }
+.flamp.sticky.caution { border-color: #8a6a1a; color: #c9a347; }
+.flamp.sticky.warning { border-color: #7a2b2e; color: #d57b7d; }
+.flamp.on.caution { background: var(--caution); border-color: var(--caution); color: #111; }
+.flamp.on.warning { background: var(--warning); border-color: #ff8a8a; color: #fff; }
+.flamp.on .fl-bit { color: inherit; opacity: 0.7; }
+.legend-inline { font-size: 10.5px; color: var(--ink-3); display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.li { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
+.li.on-c { background: var(--caution); }
+.li.on-w { background: var(--warning); }
+.li.st { border: 1px solid #8a6a1a; }
+
+/* active alarms */
+.active-alarms { max-height: 156px; overflow: auto; padding: 4px 0; }
+.alarm-row { display: grid; grid-template-columns: 74px 92px 1fr 96px; gap: 8px; align-items: center; padding: 3px 10px; font: 12px var(--mono); border-bottom: 1px solid #141d26; }
+.alarm-row:last-child { border-bottom: none; }
+.al-src { font-weight: 700; }
+.al-val { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--sans); }
+.al-since { text-align: right; color: var(--ink-3); }
+
+/* chips */
+.chip { display: inline-block; font: 800 9.5px var(--sans); letter-spacing: 0.06em; padding: 1px 6px; border-radius: 2px; border: 1px solid transparent; white-space: nowrap; }
+.chip.sev-info { background: var(--info-bg); color: var(--info-ink); }
+.chip.sev-caution { background: var(--caution); color: #111; }
+.chip.sev-warning { background: var(--warning); color: #fff; }
+.chip.sev-ok { background: #0d3a1b; color: var(--ok-ink); border-color: #1a6a33; }
+.chip.outline { background: transparent; }
+.chip.outline.sev-caution { border-color: var(--caution); color: var(--caution-ink); }
+.chip.outline.sev-warning { border-color: var(--warning-ink); color: var(--warning-ink); }
+.chip.outline.sev-info { border-color: #35557a; color: var(--info-ink); }
+
+/* tables */
+.grid-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.grid-table th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-2);
+  color: var(--ink-3);
+  font: 700 10px var(--sans);
+  letter-spacing: 0.1em;
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-2);
+  white-space: nowrap;
+  z-index: 1;
+}
+.grid-table td { padding: 3px 8px; border-bottom: 1px solid #141d26; vertical-align: middle; }
+.grid-table td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+.grid-table td.mono { font-family: var(--mono); white-space: nowrap; }
+.grid-table td.desc { color: var(--ink-2); }
+.grid-table td.empty { text-align: center; padding: 18px; }
+.grid-table tr:hover td { background: #ffffff05; }
+.event-table td.ev-name { font-weight: 600; }
+.event-table.compact td { padding: 2px 8px; font-size: 11.5px; }
+.event-table.compact td.desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.event-table tr.sev-warning td.ev-name { color: var(--warning-ink); }
+.event-table tr.sev-caution td.ev-name { color: var(--caution-ink); }
+.fault-table td { padding: 1px 8px; }
+.fault-table td.state { font: 700 11px var(--mono); color: #6f8094; }
+.fault-table tr.active td { background: #2a2108; }
+.fault-table tr.active td.state { color: var(--caution-ink); }
+.fault-table tr.active.cls-warning td { background: #2d0f12; }
+.fault-table tr.active.cls-warning td.state { color: var(--warning-ink); }
+.fault-table tr.sticky td.state { color: #c9a347; }
+.fault-table td:nth-child(1), .fault-table td:nth-child(5) { width: 1%; }
+.alarm-table tr.open td { background: #ffffff07; }
+.cfg-table td, .cfg-table th { padding: 5px 8px; }
+.cfg-table tr { cursor: pointer; }
+.cfg-table tr.selected td { background: var(--accent-2); }
+.cfg-table td.lim-c { color: var(--caution-ink); }
+.cfg-table td.lim-w { color: var(--warning-ink); }
+
+/* filters */
+.filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chk { display: inline-flex; align-items: center; gap: 4px; font: 700 10.5px var(--sans); letter-spacing: 0.06em; padding: 2px 7px; border: 1px solid var(--line-2); border-radius: 3px; cursor: pointer; color: var(--ink-2); }
+.chk input { margin: 0; accent-color: var(--accent); }
+.chk.sev-caution { color: var(--caution-ink); }
+.chk.sev-warning { color: var(--warning-ink); }
+.chk.sev-info { color: var(--info-ink); }
+.sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 4px; }
+input[type=search], .num-in, #dlg-typed {
+  background: #0a0f15;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  padding: 4px 8px;
+  font: 12px var(--mono);
+  color: var(--ink);
+}
+input[type=search] { width: 190px; }
+
+/* cards, health */
+.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 9px 12px 10px; }
+.card h3 { margin: 0 0 8px; font: 700 10.5px var(--sans); letter-spacing: 0.14em; color: var(--ink-3); }
+.card p { margin: 6px 0 0; font-size: 12px; }
+.health-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid #18222d; font-size: 12.5px; }
+.kv:last-child { border-bottom: none; }
+.kv .k { color: var(--ink-2); }
+.kv .v { font: 600 12.5px var(--mono); text-align: right; }
+.kv .v.big { font-size: 18px; }
+.v.bad { color: var(--caution-ink); }
+.v.good { color: var(--ok-ink); }
+.meter { margin: 2px 0 8px; }
+.meter-head { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); }
+.meter-head .v { font: 700 14px var(--mono); color: var(--ink); }
+.meter-bar { height: 8px; background: #19222c; border-radius: 2px; overflow: hidden; margin-top: 4px; }
+.meter-fill { height: 100%; width: 0; background: var(--accent); }
+.meter-fill.hot { background: var(--caution); }
+.bit-list, .rst-list { display: grid; gap: 3px; margin-top: 6px; }
+.bit-item, .rst-item { display: grid; grid-template-columns: 14px 86px 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.bit-name { font: 700 11.5px var(--mono); }
+.bit-desc { color: var(--ink-3); }
+.bit-lamp { width: 10px; height: 10px; border-radius: 50%; background: #2a3542; }
+.bit-item.pass .bit-lamp { background: var(--ok); }
+.bit-item.fail .bit-lamp { background: var(--warning); }
+.bit-item.fail .bit-name { color: var(--warning-ink); }
+.rst-item.set .bit-lamp { background: var(--accent); }
+.rst-item.set .bit-name { color: var(--info-ink); }
+
+/* commands and config */
+.cmd-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+.card.safety { margin: 0 8px 8px; border-color: #24405f; }
+.cmd-note { margin: 0 8px 8px; font: 600 12px var(--mono); color: var(--caution-ink); }
+.card .cmd-note { margin: 8px 0 0; }
+.cmd-note.ok { color: var(--ink-2); font-weight: 400; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.btn-row.right { justify-content: flex-end; margin-top: 16px; }
+.cmd {
+  background: #16212c;
+  border: 1px solid #33465a;
+  border-radius: 3px;
+  padding: 6px 12px;
+  font: 700 11.5px var(--sans);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cmd:hover:not(:disabled) { border-color: var(--accent); background: #1a2836; }
+.cmd:disabled { opacity: 0.38; cursor: not-allowed; }
+.cmd.current { background: var(--accent-2); border-color: var(--accent); }
+.cmd.danger { border-color: #8a2d30; color: var(--warning-ink); }
+.cmd.danger:hover:not(:disabled) { background: #3a1418; border-color: var(--warning-ink); }
+.cmd.ghost { background: transparent; }
+.mini { background: transparent; border: 1px solid var(--line-2); border-radius: 3px; padding: 2px 8px; font: 700 10px var(--sans); letter-spacing: 0.08em; color: var(--ink-2); cursor: pointer; }
+.mini:hover { border-color: var(--accent); color: var(--ink); }
+.panel-head .mini { margin-left: auto; }
+.card-panel { padding: 10px 12px; }
+.card-panel h3 { margin: 0 0 8px; font: 700 10.5px var(--sans); letter-spacing: 0.14em; color: var(--ink-3); }
+.card-panel p { font-size: 12px; margin: 6px 0 0; }
+.msg { font: 12px var(--mono); color: var(--ink-2); min-height: 16px; }
+.cfg-scroll { display: grid; grid-template-rows: auto auto; align-content: start; }
+.cfg-table-wrap { overflow: auto; }
+.cfg-editor { display: grid; grid-template-columns: 1.3fr 1fr 0.9fr; gap: 8px; padding: 8px; }
+.lim-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.lim-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--ink-3); }
+.field .num-in { width: 100%; }
+
+/* status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  height: 30px;
+  background: var(--bar);
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.replay { display: flex; align-items: center; gap: 8px; }
+.rp-progress { width: 260px; height: 6px; background: #19222c; border-radius: 3px; overflow: hidden; }
+#rp-fill { height: 100%; width: 0; background: var(--accent); }
+.hint { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.counters { margin-left: auto; color: var(--ink-3); white-space: nowrap; }
+
+/* dialog, toasts */
+#dlg { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-2); border-radius: 4px; padding: 0; width: 480px; max-width: 92vw; }
+#dlg::backdrop { background: #000a; }
+.dlg-inner { padding: 16px 18px 14px; }
+#dlg h2 { margin: 0 0 10px; font: 700 15px var(--sans); letter-spacing: 0.04em; }
+#dlg p { margin: 6px 0; font-size: 13px; }
+#dlg .field { margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+#dlg-ok.danger { border-color: var(--warning-ink); background: #3a1418; color: #fff; }
+#toasts { position: fixed; right: 14px; bottom: 40px; display: flex; flex-direction: column; gap: 6px; z-index: 50; pointer-events: none; }
+.toast { background: #131c26; border: 1px solid var(--line-2); border-left: 4px solid var(--accent); padding: 8px 12px; font: 12px var(--mono); max-width: 440px; box-shadow: 0 4px 14px #0008; }
+.toast.sev-caution { border-left-color: var(--caution); }
+.toast.sev-warning { border-left-color: var(--warning); }
+.noscript { padding: 20px; }
+
+/* smaller screens: let the page scroll instead of squeezing */
+@media (max-width: 1280px), (max-height: 820px) {
+  body { height: auto; min-height: 100vh; overflow: auto; }
+  .page.active { height: auto; }
+  .page-monitor { grid-template-columns: minmax(0, 1fr); }
+  .charts { height: 680px; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .topbar { flex-wrap: wrap; }
+  .health-grid, .cmd-groups, .cfg-editor { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .annunciator, .tile, .flamp.on { forced-color-adjust: none; }
+}
+</style>
+<script type="module">
+// REMS ground console, single file build generated by tools/make_standalone.py.
+// Do not edit: edit dashboard/js/*.js and regenerate.
+
+// ---- js/icd.js
+const __rems_icd = {};
+{
+// icd.js : REMS ICD v1 for the ground console.
+//
+// Framing (COBS, CRC-16/CCITT-FALSE), a garbage tolerant streaming deframer,
+// decoders for every device to host message, encoders for every host command
+// and for every device message (used by the tests to prove byte exact round
+// trips against docs/icd_vectors.json), and the constant tables of
+// firmware/include/rems_icd.h.
+//
+// Pure module: no DOM, no Node APIs. Runs in the browser and under node:test.
+// Field names follow tools/icd_ref.py (snake_case) so decoded objects compare
+// directly with the golden vectors.
+
+const ICD_VERSION = 1;
+const HDR_LEN = 8;
+const CRC_LEN = 2;
+const MAX_PAYLOAD = 256;
+const MAX_PACKET = HDR_LEN + MAX_PAYLOAD + CRC_LEN;
+// COBS worst case for MAX_PACKET bytes, without the 0x00 delimiter.
+const MAX_COBS = MAX_PACKET + Math.ceil(MAX_PACKET / 254) + 1;
+const ERASE_MAGIC = 0x45524153; // "ERAS" as u32 LE
+
+// ------------------------------------------------------------------ ids
+const MSG = Object.freeze({
+  INFO: 0x01, TLM: 0x10, HEALTH: 0x11, EVENT: 0x12, CONFIG: 0x20, LOG_DATA: 0x30, ACK: 0x7f,
+});
+const CMD = Object.freeze({
+  PING: 0x80, GET_INFO: 0x81, SET_MODE: 0x82, ACK_ALARMS: 0x83, SET_LIMITS: 0x84,
+  SET_CAL: 0x85, GET_CONFIG: 0x86, LOG_DUMP: 0x87, LOG_ERASE: 0x88, EXC_ENABLE: 0x89,
+  RUN_BIT: 0x8a, SAVE_CONFIG: 0x8b,
+});
+const MSG_NAME = Object.freeze(Object.fromEntries([
+  ...Object.entries(MSG).map(([k, v]) => [v, k]),
+  ...Object.entries(CMD).map(([k, v]) => [v, 'CMD_' + k]),
+]));
+const CMD_NAME = Object.freeze(Object.fromEntries(Object.entries(CMD).map(([k, v]) => [v, k])));
+
+const ACK_STATUS = Object.freeze({ OK: 0, BAD_LEN: 1, BAD_ARG: 2, BAD_STATE: 3, BUSY: 4, UNKNOWN: 5 });
+const ACK_STATUS_NAME = Object.freeze(Object.fromEntries(Object.entries(ACK_STATUS).map(([k, v]) => [v, k])));
+
+const MODE = Object.freeze({ BOOT: 0, BIT: 1, MONITOR: 2, RECORD: 3, CAL: 4, SAFE: 5 });
+const MODE_NAME = Object.freeze(['BOOT', 'BIT', 'MONITOR', 'RECORD', 'CAL', 'SAFE']);
+/** Modes a host may request with SET_MODE. */
+const SETTABLE_MODES = Object.freeze([MODE.MONITOR, MODE.RECORD, MODE.CAL]);
+/** Commands accepted in SAFE mode (ICD section 4). */
+const SAFE_ALLOWED = Object.freeze([CMD.GET_INFO, CMD.GET_CONFIG, CMD.PING, CMD.RUN_BIT, CMD.LOG_DUMP]);
+
+const MASTER = Object.freeze({ NORMAL: 0, CAUTION: 1, WARNING: 2 });
+const MASTER_NAME = Object.freeze(['NORMAL', 'CAUTION', 'WARNING']);
+const SEVERITY_NAME = Object.freeze(['INFO', 'CAUTION', 'WARNING']);
+
+// ------------------------------------------------------------- channels
+/** enum rems_ch, names exactly as in rems_icd.h (without REMS_CH_). */
+const CH = Object.freeze({
+  TC1: 0, TC2: 1, AIN1: 2, AIN2: 3, AIN3: 4, AIN4: 5, VBUS: 6, IBUS: 7, PBUS: 8,
+  V5: 9, VEXC: 10, CJ1: 11, CJ2: 12, MCU: 13,
+});
+const CH_COUNT = 14;
+const CH_ENUM_NAME = Object.freeze(Object.keys(CH));
+
+// Default configuration, docs/ICD.md section 5. name/unit are the CONFIG
+// strings the firmware reports; a CONFIG message overrides them at run time.
+const N = NaN;
+const P_GAIN = Math.fround(1 / 0.009);
+const P_OFF = Math.fround(-0.04 / 0.009);
+//      name    unit   gain   offset  c_lo  c_hi   w_lo  w_hi   hyst  stale
+const DEF = [
+  ['TC1', 'degC', 1, 0, N, 150, N, 200, 2.0, 300],
+  ['TC2', 'degC', 1, 0, N, 150, N, 200, 2.0, 300],
+  ['P1', 'kPa', P_GAIN, P_OFF, N, 80, N, 95, 1.0, 50],
+  ['P2', 'kPa', P_GAIN, P_OFF, N, 80, N, 95, 1.0, 50],
+  ['AIN3', '%', 100, 0, N, 80, N, 95, 1.0, 50],
+  ['AIN4', '%', 100, 0, N, 80, N, 95, 1.0, 50],
+  ['VBUS', 'V', 1, 0, 10.0, 25.0, 9.0, 25.5, 0.2, 100],
+  ['IBUS', 'A', 1, 0, N, 0.40, N, 0.45, 0.01, 100],
+  ['PBUS', 'W', 1, 0, N, 5.0, N, 6.0, 0.1, 100],
+  ['V5', 'V', 2, 0, 4.75, 5.25, 4.60, 5.40, 0.03, 200],
+  ['VEXC', 'V', 2, 0, 4.75, 5.25, 4.60, 5.40, 0.03, 200],
+  ['CJ1', 'degC', 1, 0, 0, 50, -10, 60, 1.0, 300],
+  ['CJ2', 'degC', 1, 0, 0, 50, -10, 60, 1.0, 300],
+  ['MCU', 'degC', 1, 0, N, 85, N, 100, 2.0, 500],
+];
+/** Default CONFIG content per channel (same shape as decodeConfig output). */
+const DEFAULT_CONFIG = Object.freeze(DEF.map((d, ch) => Object.freeze({
+  ch, flags: 3, name: d[0], unit: d[1], gain: d[2], offset: d[3],
+  caution_lo: d[4], caution_hi: d[5], warning_lo: d[6], warning_hi: d[7],
+  hysteresis: d[8], persist: 5, stale_ms: d[9],
+})));
+const CH_LABEL = Object.freeze(DEF.map((d) => d[0]));
+
+// -------------------------------------------------------------- faults
+const FAULT = Object.freeze({
+  TC1_OPEN: 0, TC1_RANGE: 1, TC2_OPEN: 2, TC2_RANGE: 3, AIN1_RANGE: 4, AIN2_RANGE: 5,
+  AIN3_RANGE: 6, AIN4_RANGE: 7, EXC_OC: 8, VEXC_LOW: 9, V5_TOL: 10, VBUS_UV: 11,
+  VBUS_OV: 12, IBUS_OC: 13, ADS_COMM: 14, TC1_COMM: 15, TC2_COMM: 16, INA_COMM: 17,
+  FLASH_COMM: 18, LOG_FULL: 19, CAN_BUSOFF: 20, MCU_OVERT: 21, STALE: 22,
+  CFG_DEFAULT: 23, WDG_RESET: 24, VDDA_TOL: 25,
+});
+const FAULT_COUNT = 26;
+const FAULT_NAME = Object.freeze(Object.keys(FAULT));
+const W = 'WARNING';
+const C = 'CAUTION';
+/** Fault class per bit (docs/ICD.md section 6). */
+const FAULT_CLASS = Object.freeze([
+  C, C, C, C, C, C, C, C, W, C, W, C, W, W, W, W, W, W, C, C, C, W, C, C, C, W,
+]);
+/** Short operator description per bit. */
+const FAULT_DESC = Object.freeze([
+  'TC1 thermocouple open',
+  'TC1 converter fault (range, CJ)',
+  'TC2 thermocouple open',
+  'TC2 converter fault (range, CJ)',
+  'AIN1 ratio out of 0.02 to 0.98',
+  'AIN2 ratio out of 0.02 to 0.98',
+  'AIN3 ratio out of 0.02 to 0.98',
+  'AIN4 ratio out of 0.02 to 0.98',
+  'Excitation switch overcurrent, excitation off',
+  'VEXC below 4.5 V with excitation on',
+  'V5 rail outside 4.5 to 5.5 V',
+  'VBUS below 8.0 V',
+  'VBUS above 26.0 V',
+  'IBUS above 0.60 A',
+  'ADS1220 readback or DRDY error',
+  'MAX31856 #1 communication error',
+  'MAX31856 #2 communication error',
+  'INA226 NACK or bad ID',
+  'NOR flash JEDEC or verify error',
+  'Log region full',
+  'CAN bus off',
+  'MCU die above 100 degC',
+  'Enabled channel older than stale limit',
+  'Stored config CRC bad, defaults in use',
+  'Last reset was the watchdog',
+  'VDDA outside 3.20 to 3.40 V',
+]);
+const FB = FAULT;
+/** Faults that invalidate a channel, used to explain "----" on a tile. */
+const CH_FAULTS = Object.freeze([
+  [FB.TC1_COMM, FB.TC1_OPEN, FB.TC1_RANGE],
+  [FB.TC2_COMM, FB.TC2_OPEN, FB.TC2_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN1_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN2_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN3_RANGE],
+  [FB.EXC_OC, FB.ADS_COMM, FB.AIN4_RANGE],
+  [FB.INA_COMM], [FB.INA_COMM], [FB.INA_COMM],
+  [FB.V5_TOL], [FB.EXC_OC, FB.VEXC_LOW],
+  [FB.TC1_COMM, FB.TC1_RANGE], [FB.TC2_COMM, FB.TC2_RANGE],
+  [FB.MCU_OVERT],
+]);
+
+// ------------------------------------------------------------- events
+const EV = Object.freeze({
+  BOOT: 0x0001, MODE: 0x0002, BIT_PASS: 0x0003, BIT_FAIL: 0x0004, ALARM_ACK: 0x0005,
+  LOG_START: 0x0006, LOG_STOP: 0x0007, LOG_ERASED: 0x0008, CFG_SAVED: 0x0009,
+  FAULT_SET: 0x0100, FAULT_CLR: 0x0200, CAUTION_SET: 0x0300, CAUTION_CLR: 0x0400,
+  WARNING_SET: 0x0500, WARNING_CLR: 0x0600,
+});
+const EV_SIMPLE = Object.fromEntries(Object.entries(EV).filter(([, v]) => v < 0x100).map(([k, v]) => [v, k]));
+const EV_GROUP = Object.fromEntries(Object.entries(EV).filter(([, v]) => v >= 0x100).map(([k, v]) => [v, k]));
+
+/**
+ * Split an event code into its base name and argument.
+ * @returns {{base: string, arg: number|null, argName: string|null, text: string}}
+ */
+function eventName(code, chLabels = CH_LABEL) {
+  if (EV_SIMPLE[code]) return { base: EV_SIMPLE[code], arg: null, argName: null, text: EV_SIMPLE[code] };
+  const group = code & 0xff00;
+  const arg = code & 0xff;
+  const base = EV_GROUP[group];
+  if (!base) return { base: 'UNKNOWN', arg: null, argName: null, text: 'EV_0x' + hex(code, 4) };
+  const isFault = group === EV.FAULT_SET || group === EV.FAULT_CLR;
+  const argName = isFault ? (FAULT_NAME[arg] ?? 'BIT' + arg) : (chLabels[arg] ?? 'CH' + arg);
+  return { base, arg, argName, text: base + ' ' + argName };
+}
+
+// ---------------------------------------------------- reset cause, BIT
+const RST = Object.freeze({ POR: 0x01, PIN: 0x02, SW: 0x04, IWDG: 0x08, WWDG: 0x10, BOR: 0x20 });
+const BIT = Object.freeze({
+  ADS_REG: 0x01, ADS_AVDD: 0x02, TC1: 0x04, TC2: 0x08, INA: 0x10, FLASH: 0x20, CFG: 0x40, RAILS: 0x80,
+});
+const BIT_CRITICAL = BIT.ADS_REG | BIT.ADS_AVDD | BIT.RAILS;
+const BIT_DESC = Object.freeze({
+  ADS_REG: 'ADS1220 config readback', ADS_AVDD: 'ADS1220 AVDD monitor', TC1: 'MAX31856 #1 readback',
+  TC2: 'MAX31856 #2 readback', INA: 'INA226 identity', FLASH: 'W25Q JEDEC id', CFG: 'Stored config CRC',
+  RAILS: 'V5 and VDDA tolerance',
+});
+const RST_DESC = Object.freeze({
+  POR: 'Power on', PIN: 'Reset pin', SW: 'Software', IWDG: 'Independent watchdog',
+  WWDG: 'Window watchdog', BOR: 'Brown out',
+});
+
+/** Names of the set bits of a mask against a {NAME: bit} table. */
+function maskNames(mask, table) {
+  return Object.entries(table).filter(([, b]) => (mask & b) !== 0).map(([k]) => k);
+}
+
+// ------------------------------------------------------- payload sizes
+const PAYLOAD_LEN = Object.freeze({
+  TLM: 68, HEALTH: 40, EVENT: 8, INFO: 36, CONFIG: 50, ACK: 4, LOG_REC: 32, LOG_MAX_PER_MSG: 7,
+});
+const FIXED_LEN = {
+  [MSG.TLM]: 68, [MSG.HEALTH]: 40, [MSG.EVENT]: 8, [MSG.INFO]: 36, [MSG.CONFIG]: 50, [MSG.ACK]: 4,
+};
+const CMD_PAYLOAD_LEN = Object.freeze({
+  [CMD.PING]: 0, [CMD.GET_INFO]: 0, [CMD.SET_MODE]: 1, [CMD.ACK_ALARMS]: 0, [CMD.SET_LIMITS]: 17,
+  [CMD.SET_CAL]: 9, [CMD.GET_CONFIG]: 0, [CMD.LOG_DUMP]: 8, [CMD.LOG_ERASE]: 4, [CMD.EXC_ENABLE]: 1,
+  [CMD.RUN_BIT]: 0, [CMD.SAVE_CONFIG]: 0,
+});
+
+/** Expected payload length check. null = unknown message (accepted as is). */
+function payloadLengthOk(msgId, len) {
+  if (msgId in FIXED_LEN) return FIXED_LEN[msgId] === len;
+  if (msgId === MSG.LOG_DATA) {
+    if (len < 5) return false;
+    const body = len - 5;
+    return body % 32 === 0 && body / 32 <= PAYLOAD_LEN.LOG_MAX_PER_MSG;
+  }
+  if (msgId in CMD_PAYLOAD_LEN) return CMD_PAYLOAD_LEN[msgId] === len;
+  return null;
+}
+
+// ------------------------------------------------------------ helpers
+function hex(n, width = 2) {
+  return (n >>> 0).toString(16).toUpperCase().padStart(width, '0');
+}
+
+function bytesToHex(b) {
+  let s = '';
+  for (let i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16);
+  return s;
+}
+
+function hexToBytes(h) {
+  const out = new Uint8Array(h.length >> 1);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(h.substr(i * 2, 2), 16);
+  return out;
+}
+
+function asU8(data) {
+  if (data instanceof Uint8Array) return data;
+  if (data instanceof ArrayBuffer) return new Uint8Array(data);
+  if (ArrayBuffer.isView(data)) return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+  if (typeof data === 'string') return Uint8Array.from(data, (c) => c.charCodeAt(0) & 0xff);
+  return Uint8Array.from(data);
+}
+
+function dv(p) {
+  return new DataView(p.buffer, p.byteOffset, p.byteLength);
+}
+
+function readStr(p, off, n) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const c = p[off + i];
+    if (c === 0) break;
+    s += String.fromCharCode(c);
+  }
+  return s;
+}
+
+function writeStr(p, off, n, s) {
+  const str = String(s ?? '');
+  for (let i = 0; i < n; i++) p[off + i] = i < str.length ? str.charCodeAt(i) & 0x7f : 0;
+}
+
+/** Python round(): half to even. Needed for byte exact log records. */
+function roundHalfEven(x) {
+  const r = Math.round(x);
+  if (Math.abs(x % 1) === 0.5 && r % 2 !== 0) return r - 1;
+  return r;
+}
+
+const nan = (x) => x === null || x === undefined || Number.isNaN(x);
+
+// ------------------------------------------------------------- CRC, COBS
+let CRC_TABLE = null;
+function crcTable() {
+  if (CRC_TABLE) return CRC_TABLE;
+  CRC_TABLE = new Uint16Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i << 8;
+    for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff;
+    CRC_TABLE[i] = c;
+  }
+  return CRC_TABLE;
+}
+
+/** CRC-16/CCITT-FALSE over data[start, end). */
+function crc16(data, start = 0, end = undefined) {
+  const d = asU8(data);
+  const e = end === undefined ? d.length : end;
+  const t = crcTable();
+  let crc = 0xffff;
+  for (let i = start; i < e; i++) crc = ((crc << 8) & 0xffff) ^ t[((crc >> 8) ^ d[i]) & 0xff];
+  return crc;
+}
+
+/** COBS encode (no trailing delimiter). */
+function cobsEncode(data) {
+  const src = asU8(data);
+  const out = new Uint8Array(src.length + Math.ceil(src.length / 254) + 1);
+  let codeIdx = 0;
+  let code = 1;
+  let o = 1;
+  for (let i = 0; i < src.length; i++) {
+    const b = src[i];
+    if (b === 0) {
+      out[codeIdx] = code;
+      codeIdx = o++;
+      code = 1;
+    } else {
+      out[o++] = b;
+      code++;
+      if (code === 0xff) {
+        out[codeIdx] = code;
+        codeIdx = o++;
+        code = 1;
+      }
+    }
+  }
+  out[codeIdx] = code;
+  return out.slice(0, o);
+}
+
+class IcdError extends Error {
+  constructor(kind, message) {
+    super(message);
+    this.kind = kind;
+  }
+}
+
+/** COBS decode of one frame (no delimiter). Throws IcdError('cobs'). */
+function cobsDecode(data) {
+  const src = asU8(data);
+  const out = new Uint8Array(src.length);
+  let o = 0;
+  let i = 0;
+  while (i < src.length) {
+    const code = src[i];
+    if (code === 0) throw new IcdError('cobs', 'zero byte inside COBS frame');
+    i++;
+    const end = i + code - 1;
+    if (end > src.length) throw new IcdError('cobs', 'COBS overrun');
+    for (; i < end; i++) {
+      if (src[i] === 0) throw new IcdError('cobs', 'zero byte inside COBS frame');
+      out[o++] = src[i];
+    }
+    if (code < 0xff && i < src.length) out[o++] = 0;
+  }
+  return out.slice(0, o);
+}
+
+/** Build header + payload + CRC, COBS encode, append 0x00. */
+function frame(msgId, seq, tMs, payload = new Uint8Array(0)) {
+  const pl = asU8(payload);
+  if (pl.length > MAX_PAYLOAD) throw new IcdError('length', 'payload too long');
+  const pkt = new Uint8Array(HDR_LEN + pl.length + CRC_LEN);
+  const v = dv(pkt);
+  v.setUint8(0, msgId);
+  v.setUint8(1, 0);
+  v.setUint16(2, seq & 0xffff, true);
+  v.setUint32(4, tMs >>> 0, true);
+  pkt.set(pl, HDR_LEN);
+  v.setUint16(HDR_LEN + pl.length, crc16(pkt, 0, HDR_LEN + pl.length), true);
+  const enc = cobsEncode(pkt);
+  const wire = new Uint8Array(enc.length + 1);
+  wire.set(enc, 0);
+  return wire;
+}
+
+/** Inverse of frame() for one frame without its 0x00. Throws IcdError. */
+function unframe(wire) {
+  const pkt = cobsDecode(wire);
+  return parsePacket(pkt);
+}
+
+function parsePacket(pkt) {
+  if (pkt.length < HDR_LEN + CRC_LEN) throw new IcdError('length', 'short packet');
+  if (pkt.length > MAX_PACKET) throw new IcdError('length', 'long packet');
+  const v = dv(pkt);
+  const n = pkt.length - CRC_LEN;
+  if (crc16(pkt, 0, n) !== v.getUint16(n, true)) throw new IcdError('crc', 'bad CRC');
+  return {
+    msgId: pkt[0],
+    flags: pkt[1],
+    seq: v.getUint16(2, true),
+    tMs: v.getUint32(4, true),
+    payload: pkt.slice(HDR_LEN, n),
+  };
+}
+
+// ----------------------------------------------------- device decoders
+function decodeTlm(p) {
+  const v = dv(p);
+  const values = new Array(CH_COUNT);
+  for (let i = 0; i < CH_COUNT; i++) values[i] = v.getFloat32(12 + 4 * i, true);
+  return {
+    mode: p[0], master: p[1], caution_mask: v.getUint16(2, true), warning_mask: v.getUint16(4, true),
+    valid_mask: v.getUint16(6, true), fault_mask: v.getUint32(8, true), values,
+  };
+}
+
+const HEALTH_LAYOUT = [
+  ['uptime_s', 'u32'], ['cpu_load_permille', 'u16'], ['loop_overruns', 'u16'], ['tx_dropped', 'u32'],
+  ['rx_errors', 'u32'], ['log_records', 'u32'], ['log_fill_permille', 'u16'], ['reset_cause', 'u8'],
+  ['bit_result', 'u8'], ['fault_sticky', 'u32'], ['vdda_v', 'f32'], ['ads_rate_hz', 'u16'],
+  ['tc_rate_hz_x10', 'u16'], ['boot_count', 'u16'], ['reserved', 'u16'],
+];
+const SIZE = { u8: 1, u16: 2, u32: 4, f32: 4, i16: 2 };
+
+function readLayout(p, layout, off = 0) {
+  const v = dv(p);
+  const out = {};
+  for (const [k, t] of layout) {
+    if (t === 'u8') out[k] = v.getUint8(off);
+    else if (t === 'u16') out[k] = v.getUint16(off, true);
+    else if (t === 'i16') out[k] = v.getInt16(off, true);
+    else if (t === 'u32') out[k] = v.getUint32(off, true);
+    else out[k] = v.getFloat32(off, true);
+    off += SIZE[t];
+  }
+  return out;
+}
+
+function writeLayout(p, layout, obj, off = 0) {
+  const v = dv(p);
+  for (const [k, t] of layout) {
+    const x = obj[k] ?? 0;
+    if (t === 'u8') v.setUint8(off, x);
+    else if (t === 'u16') v.setUint16(off, x, true);
+    else if (t === 'i16') v.setInt16(off, x, true);
+    else if (t === 'u32') v.setUint32(off, x >>> 0, true);
+    else v.setFloat32(off, nan(x) ? NaN : x, true);
+    off += SIZE[t];
+  }
+  return off;
+}
+
+function decodeHealth(p) {
+  return readLayout(p, HEALTH_LAYOUT);
+}
+
+function decodeEvent(p) {
+  const v = dv(p);
+  return { code: v.getUint16(0, true), severity: p[2], channel: p[3], value: v.getFloat32(4, true) };
+}
+
+function decodeInfo(p) {
+  const v = dv(p);
+  return {
+    icd_version: p[0], fw: [p[1], p[2], p[3]], hw_rev: p[4], reset_cause: p[5],
+    boot_count: v.getUint16(6, true),
+    uid: [v.getUint32(8, true), v.getUint32(12, true), v.getUint32(16, true)],
+    build: readStr(p, 20, 16),
+  };
+}
+
+const CONFIG_F32 = ['gain', 'offset', 'caution_lo', 'caution_hi', 'warning_lo', 'warning_hi', 'hysteresis'];
+
+function decodeConfig(p) {
+  const v = dv(p);
+  const out = { ch: p[0], flags: p[1], name: readStr(p, 2, 8), unit: readStr(p, 10, 6) };
+  CONFIG_F32.forEach((k, i) => { out[k] = v.getFloat32(16 + 4 * i, true); });
+  out.persist = v.getUint16(44, true);
+  out.stale_ms = v.getUint16(46, true);
+  return out;
+}
+
+function decodeAck(p) {
+  const v = dv(p);
+  return { cmd_id: p[0], status: p[1], cmd_seq: v.getUint16(2, true) };
+}
+
+const LOG_LAYOUT = [
+  ['t_ms', 'u32'], ['session', 'u16'], ['mode', 'u8'], ['master', 'u8'], ['fault_mask', 'u32'],
+  ['tc1', 'i16'], ['tc2', 'i16'], ['ain1', 'i16'], ['ain2', 'i16'], ['ain3', 'i16'], ['ain4', 'i16'],
+  ['vbus', 'u16'], ['ibus', 'i16'], ['cj1', 'i16'],
+];
+
+/** One 32 byte log record. Invalid values decode to null. */
+function decodeLogRecord(r) {
+  let erased = true;
+  for (let i = 0; i < 32; i++) if (r[i] !== 0xff) { erased = false; break; }
+  if (erased) return { erased: true };
+  const raw = readLayout(r, LOG_LAYOUT);
+  const s = (x, k) => (x === -32768 ? null : x / k);
+  return {
+    t_ms: raw.t_ms, session: raw.session, mode: raw.mode, master: raw.master, fault_mask: raw.fault_mask,
+    tc1: s(raw.tc1, 10), tc2: s(raw.tc2, 10),
+    ain: [s(raw.ain1, 10), s(raw.ain2, 10), s(raw.ain3, 10), s(raw.ain4, 10)],
+    vbus: raw.vbus === 0xffff ? null : raw.vbus / 1000, ibus: s(raw.ibus, 1000), cj1: s(raw.cj1, 10),
+    crc_ok: crc16(r, 0, 30) === dv(r).getUint16(30, true),
+  };
+}
+
+function decodeLogData(p) {
+  const v = dv(p);
+  const n = p[4];
+  const records = [];
+  for (let i = 0; i < n; i++) records.push(decodeLogRecord(p.subarray(5 + 32 * i, 37 + 32 * i)));
+  return { first_index: v.getUint32(0, true), records };
+}
+
+const DECODERS = {
+  [MSG.TLM]: decodeTlm, [MSG.HEALTH]: decodeHealth, [MSG.EVENT]: decodeEvent, [MSG.INFO]: decodeInfo,
+  [MSG.CONFIG]: decodeConfig, [MSG.ACK]: decodeAck, [MSG.LOG_DATA]: decodeLogData,
+};
+
+/** Decode a device to host payload. Returns null for unknown ids. Throws on bad length. */
+function decodePayload(msgId, payload) {
+  const ok = payloadLengthOk(msgId, payload.length);
+  if (ok === false) throw new IcdError('length', `bad length ${payload.length} for 0x${hex(msgId)}`);
+  if (msgId === MSG.LOG_DATA && payload.length !== 5 + 32 * payload[4]) {
+    throw new IcdError('length', 'LOG_DATA count does not match length');
+  }
+  const dec = DECODERS[msgId];
+  if (dec) return dec(payload);
+  if (msgId in CMD_PAYLOAD_LEN) return decodeCommand(msgId, payload);
+  return null;
+}
+
+// ----------------------------------------------------- device encoders
+// The firmware and the SIL are the real producers. These exist so the tests
+// can prove decode then encode is byte exact, and for tools and fixtures.
+function encodeTlm(f) {
+  const p = new Uint8Array(68);
+  const v = dv(p);
+  p[0] = f.mode; p[1] = f.master;
+  v.setUint16(2, f.caution_mask, true); v.setUint16(4, f.warning_mask, true);
+  v.setUint16(6, f.valid_mask, true); v.setUint32(8, f.fault_mask >>> 0, true);
+  for (let i = 0; i < CH_COUNT; i++) v.setFloat32(12 + 4 * i, nan(f.values[i]) ? NaN : f.values[i], true);
+  return p;
+}
+
+function encodeHealth(f) {
+  const p = new Uint8Array(40);
+  writeLayout(p, HEALTH_LAYOUT, { ...f, reserved: 0 });
+  return p;
+}
+
+function encodeEvent(f) {
+  const p = new Uint8Array(8);
+  const v = dv(p);
+  v.setUint16(0, f.code, true); p[2] = f.severity; p[3] = f.channel;
+  v.setFloat32(4, nan(f.value) ? NaN : f.value, true);
+  return p;
+}
+
+function encodeInfo(f) {
+  const p = new Uint8Array(36);
+  const v = dv(p);
+  p[0] = f.icd_version ?? ICD_VERSION; p[1] = f.fw[0]; p[2] = f.fw[1]; p[3] = f.fw[2];
+  p[4] = f.hw_rev; p[5] = f.reset_cause; v.setUint16(6, f.boot_count, true);
+  f.uid.forEach((u, i) => v.setUint32(8 + 4 * i, u >>> 0, true));
+  writeStr(p, 20, 16, f.build);
+  return p;
+}
+
+function encodeConfig(f) {
+  const p = new Uint8Array(50);
+  const v = dv(p);
+  p[0] = f.ch; p[1] = f.flags;
+  writeStr(p, 2, 8, f.name); writeStr(p, 10, 6, f.unit);
+  CONFIG_F32.forEach((k, i) => v.setFloat32(16 + 4 * i, nan(f[k]) ? NaN : f[k], true));
+  v.setUint16(44, f.persist, true); v.setUint16(46, f.stale_ms, true); v.setUint16(48, 0, true);
+  return p;
+}
+
+function encodeAck(f) {
+  const p = new Uint8Array(4);
+  p[0] = f.cmd_id; p[1] = f.status; dv(p).setUint16(2, f.cmd_seq, true);
+  return p;
+}
+
+/** Encode one log record from decodeLogRecord() shaped fields, CRC included. */
+function encodeLogRecord(f) {
+  const r = new Uint8Array(32);
+  if (f.erased) { r.fill(0xff); return r; }
+  const s16 = (x, k) => (nan(x) ? -32768 : Math.max(-32767, Math.min(32767, roundHalfEven(x * k))));
+  const u16 = (x, k) => (nan(x) ? 0xffff : Math.max(0, Math.min(0xfffe, roundHalfEven(x * k))));
+  writeLayout(r, LOG_LAYOUT, {
+    t_ms: f.t_ms, session: f.session, mode: f.mode, master: f.master, fault_mask: f.fault_mask,
+    tc1: s16(f.tc1, 10), tc2: s16(f.tc2, 10), ain1: s16(f.ain[0], 10), ain2: s16(f.ain[1], 10),
+    ain3: s16(f.ain[2], 10), ain4: s16(f.ain[3], 10), vbus: u16(f.vbus, 1000), ibus: s16(f.ibus, 1000),
+    cj1: s16(f.cj1, 10),
+  });
+  dv(r).setUint16(30, crc16(r, 0, 30), true);
+  return r;
+}
+
+function encodeLogData(f) {
+  const recs = f.records.map((r) => (r instanceof Uint8Array ? r : encodeLogRecord(r)));
+  if (recs.length > PAYLOAD_LEN.LOG_MAX_PER_MSG) throw new IcdError('length', 'too many records');
+  const p = new Uint8Array(5 + 32 * recs.length);
+  dv(p).setUint32(0, f.first_index >>> 0, true);
+  p[4] = recs.length;
+  recs.forEach((r, i) => p.set(r, 5 + 32 * i));
+  return p;
+}
+
+const ENCODERS = {
+  [MSG.TLM]: encodeTlm, [MSG.HEALTH]: encodeHealth, [MSG.EVENT]: encodeEvent, [MSG.INFO]: encodeInfo,
+  [MSG.CONFIG]: encodeConfig, [MSG.ACK]: encodeAck, [MSG.LOG_DATA]: encodeLogData,
+};
+
+function encodePayload(msgId, fields) {
+  if (ENCODERS[msgId]) return ENCODERS[msgId](fields);
+  if (msgId in CMD_PAYLOAD_LEN) return encodeCommand(msgId, fields);
+  throw new IcdError('unknown', 'no encoder for 0x' + hex(msgId));
+}
+
+// ------------------------------------------------------ host commands
+function f32(v, off, x) {
+  v.setFloat32(off, nan(x) ? NaN : Number(x), true);
+}
+
+/**
+ * Encode the payload of a host command.
+ *   SET_MODE {mode}            only MONITOR, RECORD, CAL
+ *   SET_LIMITS {ch, caution_lo, caution_hi, warning_lo, warning_hi}   null = disabled
+ *   SET_CAL {ch, gain, offset}
+ *   LOG_DUMP {first_index, count}
+ *   LOG_ERASE {magic = ERASE_MAGIC}
+ *   EXC_ENABLE {enable}
+ *   others: no payload
+ */
+function encodeCommand(cmdId, a = {}) {
+  if (!(cmdId in CMD_PAYLOAD_LEN)) throw new IcdError('unknown', 'not an ICD host command');
+  const p = new Uint8Array(CMD_PAYLOAD_LEN[cmdId]);
+  const v = dv(p);
+  const chk = (ch) => {
+    if (!Number.isInteger(ch) || ch < 0 || ch >= CH_COUNT) throw new IcdError('arg', 'bad channel');
+    return ch;
+  };
+  switch (cmdId) {
+    case CMD.SET_MODE:
+      if (!SETTABLE_MODES.includes(a.mode)) throw new IcdError('arg', 'mode not settable by host');
+      p[0] = a.mode;
+      break;
+    case CMD.SET_LIMITS:
+      p[0] = chk(a.ch);
+      f32(v, 1, a.caution_lo); f32(v, 5, a.caution_hi); f32(v, 9, a.warning_lo); f32(v, 13, a.warning_hi);
+      break;
+    case CMD.SET_CAL:
+      p[0] = chk(a.ch);
+      if (!Number.isFinite(a.gain) || !Number.isFinite(a.offset)) throw new IcdError('arg', 'gain and offset must be finite');
+      f32(v, 1, a.gain); f32(v, 5, a.offset);
+      break;
+    case CMD.LOG_DUMP:
+      v.setUint32(0, a.first_index >>> 0, true); v.setUint32(4, a.count >>> 0, true);
+      break;
+    case CMD.LOG_ERASE:
+      v.setUint32(0, (a.magic ?? ERASE_MAGIC) >>> 0, true);
+      break;
+    case CMD.EXC_ENABLE:
+      p[0] = a.enable ? 1 : 0;
+      break;
+    default:
+      break;
+  }
+  return p;
+}
+
+function decodeCommand(cmdId, p) {
+  const v = dv(p);
+  switch (cmdId) {
+    case CMD.SET_MODE: return { mode: p[0] };
+    case CMD.SET_LIMITS: return {
+      ch: p[0], caution_lo: v.getFloat32(1, true), caution_hi: v.getFloat32(5, true),
+      warning_lo: v.getFloat32(9, true), warning_hi: v.getFloat32(13, true),
+    };
+    case CMD.SET_CAL: return { ch: p[0], gain: v.getFloat32(1, true), offset: v.getFloat32(5, true) };
+    case CMD.LOG_DUMP: return { first_index: v.getUint32(0, true), count: v.getUint32(4, true) };
+    case CMD.LOG_ERASE: return { magic: v.getUint32(0, true) };
+    case CMD.EXC_ENABLE: return { enable: p[0] };
+    default: return {};
+  }
+}
+
+/** Host side command framer: one seq counter for the host direction. */
+class CommandEncoder {
+  constructor(startSeq = 0) {
+    this.seq = startSeq & 0xffff;
+  }
+
+  /** @returns {{seq:number, cmdId:number, payload:Uint8Array, wire:Uint8Array}} */
+  build(cmdId, args = {}) {
+    const payload = encodeCommand(cmdId, args);
+    const seq = this.seq;
+    this.seq = (this.seq + 1) & 0xffff;
+    return { seq, cmdId, payload, wire: frame(cmdId, seq, 0, payload) };
+  }
+}
+
+// ---------------------------------------------------------- deframer
+/**
+ * Streaming deframer. Feed arbitrary chunks; get whole decoded packets back.
+ * Garbage tolerant: a bad frame is counted and dropped, and the deframer
+ * resynchronises on the next 0x00. Oversized runs without a delimiter are
+ * dropped as overflow.
+ */
+class Deframer {
+  constructor({ decode = true } = {}) {
+    this.decode = decode;
+    this.buf = new Uint8Array(MAX_COBS + 1);
+    this.len = 0;
+    this.overflow = false;
+    this.stats = { bytes: 0, frames: 0, cobs: 0, crc: 0, length: 0, overflow: 0, unknown: 0 };
+  }
+
+  get errors() {
+    const s = this.stats;
+    return s.cobs + s.crc + s.length + s.overflow;
+  }
+
+  reset() {
+    this.len = 0;
+    this.overflow = false;
+  }
+
+  /**
+   * @param {Uint8Array|ArrayBuffer|number[]} chunk
+   * @param {(pkt:object)=>void} [onPacket] optional callback, else packets are returned
+   * @returns {object[]} packets {msgId, flags, seq, tMs, payload, fields, name}
+   */
+  push(chunk, onPacket) {
+    const data = asU8(chunk);
+    const out = onPacket ? null : [];
+    this.stats.bytes += data.length;
+    for (let i = 0; i < data.length; i++) {
+      const b = data[i];
+      if (b !== 0) {
+        if (this.overflow) continue;
+        if (this.len >= MAX_COBS) {
+          this.overflow = true;
+          this.stats.overflow++;
+          this.len = 0;
+          continue;
+        }
+        this.buf[this.len++] = b;
+        continue;
+      }
+      if (this.overflow) {
+        this.overflow = false;
+        continue;
+      }
+      if (this.len === 0) continue;
+      const pkt = this._decodeFrame(this.buf.subarray(0, this.len));
+      this.len = 0;
+      if (pkt) {
+        if (onPacket) onPacket(pkt);
+        else out.push(pkt);
+      }
+    }
+    return out ?? [];
+  }
+
+  _decodeFrame(wire) {
+    let pkt;
+    try {
+      pkt = unframe(wire);
+    } catch (e) {
+      this._count(e.kind);
+      return null;
+    }
+    pkt.name = MSG_NAME[pkt.msgId] ?? 'MSG_0x' + hex(pkt.msgId);
+    pkt.fields = null;
+    if (this.decode) {
+      try {
+        pkt.fields = decodePayload(pkt.msgId, pkt.payload);
+      } catch (e) {
+        this._count(e.kind ?? 'length');
+        return null;
+      }
+      if (pkt.fields === null) this.stats.unknown++;
+    }
+    this.stats.frames++;
+    return pkt;
+  }
+
+  _count(kind) {
+    if (kind === 'cobs') this.stats.cobs++;
+    else if (kind === 'crc') this.stats.crc++;
+    else this.stats.length++;
+  }
+}
+
+/**
+ * Split a whole capture into frames with their device time, for replay
+ * pacing. Frames that fail to decode keep the previous time so they are
+ * still fed (and counted) in order.
+ * @returns {{starts:Uint32Array, ends:Uint32Array, tMs:Float64Array, count:number}}
+ */
+function indexCapture(bytes) {
+  const data = asU8(bytes);
+  let n = 0;
+  for (let i = 0; i < data.length; i++) if (data[i] === 0) n++;
+  const starts = new Uint32Array(n + 1);
+  const ends = new Uint32Array(n + 1);
+  const tMs = new Float64Array(n + 1);
+  let count = 0;
+  let start = 0;
+  let lastRaw = null;
+  let offset = 0;
+  let lastT = 0;
+  for (let i = 0; i <= data.length; i++) {
+    if (i < data.length && data[i] !== 0) continue;
+    const end = i < data.length ? i + 1 : i;
+    if (end > start) {
+      let t = lastT;
+      if (i > start && i < data.length) {
+        try {
+          const p = unframe(data.subarray(start, i));
+          // Unwrap: a large step backwards is a reboot or u32 wrap.
+          if (lastRaw !== null && p.tMs + 5000 < lastRaw) offset += lastRaw - p.tMs + 10;
+          lastRaw = p.tMs;
+          t = Math.max(lastT, p.tMs + offset);
+        } catch {
+          /* keep previous time */
+        }
+      }
+      starts[count] = start;
+      ends[count] = end;
+      tMs[count] = t;
+      lastT = t;
+      count++;
+    }
+    start = i + 1;
+  }
+  return { starts, ends, tMs, count };
+}
+
+/** Map NaN to null recursively (JSON view, as in the golden vectors). */
+function jsonView(x) {
+  if (typeof x === 'number') return Number.isNaN(x) ? null : x;
+  if (Array.isArray(x)) return x.map(jsonView);
+  if (x && typeof x === 'object' && !(x instanceof Uint8Array)) {
+    return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, jsonView(v)]));
+  }
+  return x;
+}
+
+Object.assign(__rems_icd, { ICD_VERSION, HDR_LEN, CRC_LEN, MAX_PAYLOAD, MAX_PACKET, MAX_COBS, ERASE_MAGIC, MSG, CMD, MSG_NAME, CMD_NAME, ACK_STATUS, ACK_STATUS_NAME, MODE, MODE_NAME, SETTABLE_MODES, SAFE_ALLOWED, MASTER, MASTER_NAME, SEVERITY_NAME, CH, CH_COUNT, CH_ENUM_NAME, DEFAULT_CONFIG, CH_LABEL, FAULT, FAULT_COUNT, FAULT_NAME, FAULT_CLASS, FAULT_DESC, CH_FAULTS, EV, eventName, RST, BIT, BIT_CRITICAL, BIT_DESC, RST_DESC, maskNames, PAYLOAD_LEN, CMD_PAYLOAD_LEN, payloadLengthOk, hex, bytesToHex, hexToBytes, roundHalfEven, crc16, cobsEncode, IcdError, cobsDecode, frame, unframe, decodeTlm, decodeHealth, decodeEvent, decodeInfo, decodeConfig, decodeAck, decodeLogRecord, decodeLogData, decodePayload, encodeTlm, encodeHealth, encodeEvent, encodeInfo, encodeConfig, encodeAck, encodeLogRecord, encodeLogData, encodePayload, encodeCommand, decodeCommand, CommandEncoder, Deframer, indexCapture, jsonView });
+Object.freeze(__rems_icd);
+}
+
+// ---- js/store.js
+const __rems_store = {};
+{
+// store.js : telemetry state of one link session.
+//
+// Pure module (no DOM). Fed with decoded packets from the Deframer, it keeps
+// the latest snapshot of every message type, ring buffers for the strip
+// charts (raw 100 Hz samples and 100 ms min/max buckets), the event log, the
+// alarm history (derived from TLM mask edges so it always agrees with what
+// is displayed) and per fault statistics.
+const icd = __rems_icd;
+
+const NCH = icd.CH_COUNT;
+
+/** Time ordered ring of samples, NCH values per sample. */
+class SampleRing {
+  constructor(capacity) {
+    this.cap = capacity;
+    this.t = new Float64Array(capacity);
+    this.v = new Float32Array(capacity * NCH);
+    this.head = 0;
+    this.count = 0;
+  }
+
+  clear() {
+    this.head = 0;
+    this.count = 0;
+  }
+
+  /** Physical index of logical sample i (0 = oldest). */
+  phys(i) {
+    return (this.head - this.count + i + this.cap) % this.cap;
+  }
+
+  push(t) {
+    const p = this.head;
+    this.t[p] = t;
+    this.head = (this.head + 1) % this.cap;
+    if (this.count < this.cap) this.count++;
+    return p;
+  }
+
+  /** Logical index of the first sample with time >= t (count if none). */
+  lowerBound(t) {
+    let lo = 0;
+    let hi = this.count;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (this.t[this.phys(mid)] < t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  lastTime() {
+    return this.count ? this.t[this.phys(this.count - 1)] : NaN;
+  }
+}
+
+/** Min/max bucket ring (one bucket per bucketMs of device time). */
+class BucketRing {
+  constructor(capacity, bucketMs) {
+    this.bucketMs = bucketMs;
+    this.cap = capacity;
+    this.t = new Float64Array(capacity); // bucket centre, seconds
+    this.min = new Float32Array(capacity * NCH);
+    this.max = new Float32Array(capacity * NCH);
+    this.first = new Float32Array(capacity * NCH);
+    this.last = new Float32Array(capacity * NCH);
+    this.head = 0;
+    this.count = 0;
+    this.cur = -1;
+    this.curP = -1;
+  }
+
+  clear() {
+    this.head = 0;
+    this.count = 0;
+    this.cur = -1;
+  }
+
+  phys(i) {
+    return (this.head - this.count + i + this.cap) % this.cap;
+  }
+
+  lowerBound(t) {
+    let lo = 0;
+    let hi = this.count;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (this.t[this.phys(mid)] < t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  add(tMs, values) {
+    const b = Math.floor(tMs / this.bucketMs);
+    if (b !== this.cur) {
+      this.cur = b;
+      const p = this.head;
+      this.head = (this.head + 1) % this.cap;
+      if (this.count < this.cap) this.count++;
+      this.curP = p;
+      this.t[p] = ((b + 0.5) * this.bucketMs) / 1000;
+      this.min.fill(NaN, p * NCH, p * NCH + NCH);
+      this.max.fill(NaN, p * NCH, p * NCH + NCH);
+      this.first.fill(NaN, p * NCH, p * NCH + NCH);
+      this.last.fill(NaN, p * NCH, p * NCH + NCH);
+    }
+    const o = this.curP * NCH;
+    for (let ch = 0; ch < NCH; ch++) {
+      const x = values[ch];
+      if (Number.isNaN(x)) continue;
+      const i = o + ch;
+      if (Number.isNaN(this.first[i])) this.first[i] = x;
+      if (Number.isNaN(this.min[i]) || x < this.min[i]) this.min[i] = x;
+      if (Number.isNaN(this.max[i]) || x > this.max[i]) this.max[i] = x;
+      this.last[i] = x;
+    }
+  }
+}
+
+const SEV = { INFO: 0, CAUTION: 1, WARNING: 2 };
+
+class TelemetryStore {
+  constructor({ seconds = 600, bucketMs = 100, maxEvents = 20000, maxAlarms = 3000 } = {}) {
+    this.seconds = seconds;
+    this.raw = new SampleRing(seconds * 100 + 500);
+    this.buckets = new BucketRing(Math.ceil((seconds * 1000) / bucketMs) + 50, bucketMs);
+    this.maxEvents = maxEvents;
+    this.maxAlarms = maxAlarms;
+    this.listeners = new Map();
+    this._vals = new Float32Array(NCH);
+    this.reset();
+  }
+
+  reset() {
+    this.raw.clear();
+    this.buckets.clear();
+    this.info = null;
+    this.health = null;
+    this.healthDevMs = null;
+    this.config = icd.DEFAULT_CONFIG.map((c) => ({ ...c }));
+    this.configFromDevice = new Array(NCH).fill(false);
+    this.tlm = null;
+    this.tlmDevMs = null;
+    this.tlmHostMs = null;
+    this.lastPacketHostMs = null;
+    this.counts = {};
+    this.packets = 0;
+    this.lastSeq = null;
+    this.seqLost = 0;
+    this.rawLast = null;
+    this.timeOffset = 0;
+    this.devMs = null;
+    this.firstDevMs = null;
+    this.events = [];
+    this.eventSeq = 0;
+    this.alarms = [];
+    this.openAlarms = new Map();
+    this.faultStats = Array.from({ length: icd.FAULT_COUNT }, () => ({ count: 0, lastSetMs: null, lastClrMs: null }));
+    this.faultSeen = 0;
+    this.lastAckDevMs = null;
+    this.version = 0;
+  }
+
+  on(name, fn) {
+    if (!this.listeners.has(name)) this.listeners.set(name, new Set());
+    this.listeners.get(name).add(fn);
+    return () => this.listeners.get(name).delete(fn);
+  }
+
+  emit(name, ...args) {
+    const s = this.listeners.get(name);
+    if (s) for (const fn of s) fn(...args);
+  }
+
+  get labels() {
+    return this.config.map((c, i) => c.name || icd.CH_LABEL[i]);
+  }
+
+  label(ch) {
+    return this.config[ch]?.name || icd.CH_LABEL[ch] || 'CH' + ch;
+  }
+
+  unit(ch) {
+    return this.config[ch]?.unit ?? icd.DEFAULT_CONFIG[ch].unit;
+  }
+
+  /** Mission elapsed time in ms of device time since the first packet. */
+  metMs() {
+    return this.devMs === null ? null : this.devMs - this.firstDevMs;
+  }
+
+  /** TLM packets per second of device time over the last second. */
+  tlmRate() {
+    const r = this.raw;
+    if (r.count < 2) return 0;
+    const tEnd = r.lastTime();
+    const i = r.lowerBound(tEnd - 1.0);
+    const n = r.count - i;
+    const span = tEnd - r.t[r.phys(i)];
+    return span > 0 ? (n - 1) / span : 0;
+  }
+
+  // ---------------------------------------------------------- ingest
+  _unwrap(tMs, hostMs) {
+    if (this.rawLast !== null && tMs + 5000 < this.rawLast) {
+      this.timeOffset += this.rawLast - tMs + 10;
+      this.hostEvent(SEV.CAUTION, 'DEVICE TIME', 'Device time stepped back (reboot or wrap)', hostMs);
+    }
+    this.rawLast = tMs;
+    const t = tMs + this.timeOffset;
+    this.devMs = this.devMs === null ? t : Math.max(this.devMs, t);
+    if (this.firstDevMs === null) this.firstDevMs = this.devMs;
+    return this.devMs;
+  }
+
+  /** @param {object} pkt packet from icd.Deframer (fields decoded) */
+  ingest(pkt, hostMs = Date.now()) {
+    this.packets++;
+    this.lastPacketHostMs = hostMs;
+    this.counts[pkt.name] = (this.counts[pkt.name] || 0) + 1;
+    if (this.lastSeq !== null) {
+      const gap = (pkt.seq - this.lastSeq - 1) & 0xffff;
+      if (gap > 0 && gap < 1000) this.seqLost += gap;
+    }
+    this.lastSeq = pkt.seq;
+    const devMs = this._unwrap(pkt.tMs, hostMs);
+    const f = pkt.fields;
+    this.version++;
+    switch (pkt.msgId) {
+      case icd.MSG.TLM: return this._tlm(f, devMs, hostMs);
+      case icd.MSG.HEALTH:
+        this.health = f;
+        this.healthDevMs = devMs;
+        this.emit('health', f);
+        return undefined;
+      case icd.MSG.EVENT: return this._event(f, devMs, hostMs);
+      case icd.MSG.INFO:
+        if (this.info) this.hostEvent(SEV.INFO, 'INFO', 'Device identity received again (boot or request)', hostMs, devMs);
+        this.info = f;
+        if (f.icd_version !== icd.ICD_VERSION) {
+          this.hostEvent(SEV.WARNING, 'ICD VERSION', `Device ICD v${f.icd_version}, console ICD v${icd.ICD_VERSION}`, hostMs, devMs);
+        }
+        this.emit('info', f);
+        return undefined;
+      case icd.MSG.CONFIG:
+        if (f.ch < NCH) {
+          this.config[f.ch] = f;
+          this.configFromDevice[f.ch] = true;
+          this.emit('config', f);
+        }
+        return undefined;
+      case icd.MSG.ACK:
+        this.emit('ack', f, devMs, hostMs);
+        return undefined;
+      case icd.MSG.LOG_DATA:
+        this.emit('logdata', f);
+        return undefined;
+      default:
+        this.emit('unknown', pkt);
+        return undefined;
+    }
+  }
+
+  _tlm(f, devMs, hostMs) {
+    const prev = this.tlm;
+    this.tlm = f;
+    this.tlmDevMs = devMs;
+    this.tlmHostMs = hostMs;
+    const p = this.raw.push(devMs / 1000);
+    const vals = this._vals;
+    for (let ch = 0; ch < NCH; ch++) {
+      const ok = (f.valid_mask >> ch) & 1;
+      const x = f.values[ch];
+      vals[ch] = ok && Number.isFinite(x) ? x : NaN;
+      this.raw.v[p * NCH + ch] = vals[ch];
+    }
+    this.buckets.add(devMs, vals);
+    this._edges(prev, f, devMs, hostMs);
+    this.emit('tlm', f, devMs);
+  }
+
+  _edges(prev, f, devMs, hostMs) {
+    const pc = prev ? prev.caution_mask : 0;
+    const pw = prev ? prev.warning_mask : 0;
+    const pf = prev ? prev.fault_mask : 0;
+    for (let ch = 0; ch < NCH; ch++) {
+      const b = 1 << ch;
+      const v = f.values[ch];
+      if ((f.caution_mask & b) && !(pc & b)) this._openAlarm('CAUTION', 'C' + ch, ch, this.label(ch), devMs, v);
+      if (!(f.caution_mask & b) && (pc & b)) this._closeAlarm('C' + ch, devMs);
+      if ((f.warning_mask & b) && !(pw & b)) this._openAlarm('WARNING', 'W' + ch, ch, this.label(ch), devMs, v);
+      if (!(f.warning_mask & b) && (pw & b)) this._closeAlarm('W' + ch, devMs);
+    }
+    // peak tracking for open channel alarms
+    for (const a of this.openAlarms.values()) {
+      if (a.ch === null) continue;
+      const v = f.values[a.ch];
+      if (!Number.isFinite(v) || !((f.valid_mask >> a.ch) & 1)) continue;
+      if (a.dir > 0 ? v > a.peak : v < a.peak) a.peak = v;
+    }
+    const changed = (f.fault_mask ^ pf) >>> 0;
+    if (changed) {
+      for (let bit = 0; bit < icd.FAULT_COUNT; bit++) {
+        const b = 1 << bit;
+        if (!(changed & b)) continue;
+        const st = this.faultStats[bit];
+        if (f.fault_mask & b) {
+          st.count++;
+          st.lastSetMs = devMs;
+          this.faultSeen |= b;
+          this._openAlarm('FAULT', 'F' + bit, null, icd.FAULT_NAME[bit], devMs, null, icd.FAULT_CLASS[bit]);
+        } else {
+          st.lastClrMs = devMs;
+          this._closeAlarm('F' + bit, devMs);
+        }
+      }
+      this.emit('faults', f.fault_mask, pf);
+    }
+    if (prev && prev.master !== f.master) this.emit('master', f.master, prev.master);
+    if (prev && prev.mode !== f.mode) this.emit('mode', f.mode, prev.mode);
+  }
+
+  _openAlarm(type, key, ch, source, devMs, value, cls = type) {
+    if (this.openAlarms.has(key)) return;
+    let dir = 1;
+    if (ch !== null && Number.isFinite(value)) {
+      const c = this.config[ch];
+      const lo = type === 'WARNING' ? c.warning_lo : c.caution_lo;
+      if (Number.isFinite(lo) && value <= lo) dir = -1;
+    }
+    const a = {
+      id: this.alarms.length ? this.alarms[this.alarms.length - 1].id + 1 : 1,
+      type, cls, key, ch, source, setMs: devMs, setValue: value, peak: value, dir,
+      clrMs: null, ackMs: null, unit: ch === null ? '' : this.unit(ch),
+    };
+    this.alarms.push(a);
+    if (this.alarms.length > this.maxAlarms) this.alarms.splice(0, this.alarms.length - this.maxAlarms);
+    this.openAlarms.set(key, a);
+    this.emit('alarm', a);
+  }
+
+  _closeAlarm(key, devMs) {
+    const a = this.openAlarms.get(key);
+    if (!a) return;
+    a.clrMs = devMs;
+    this.openAlarms.delete(key);
+    this.emit('alarm', a);
+  }
+
+  _event(f, devMs, hostMs) {
+    const en = icd.eventName(f.code, this.labels);
+    let chan = '';
+    if (f.channel !== 0xff && f.channel < NCH) chan = this.label(f.channel);
+    const text = this.describeEvent(f, en);
+    if (en.base === 'ALARM_ACK') {
+      this.lastAckDevMs = devMs;
+      for (const a of this.alarms) if (a.ackMs === null && (a.type === 'WARNING')) a.ackMs = devMs;
+    }
+    this._push({
+      hostMs, devMs, sev: Math.min(2, f.severity), src: 'DEV', code: f.code, name: en.text, chan,
+      value: Number.isFinite(f.value) ? f.value : null, text,
+    });
+  }
+
+  describeEvent(f, en) {
+    const v = f.value;
+    const ch = f.channel;
+    const unit = ch < NCH ? this.unit(ch) : '';
+    const num = (x) => (Number.isFinite(x) ? fmtNum(x, ch < NCH ? ch : -1) : 'NaN');
+    switch (en.base) {
+      case 'BOOT': return 'Boot, reset cause ' + (icd.maskNames(v, icd.RST).join(' ') || 'none');
+      case 'MODE': return 'Mode ' + (icd.MODE_NAME[v] ?? v);
+      case 'BIT_PASS': return 'Built in test passed';
+      case 'BIT_FAIL': return 'Built in test failed: ' + icd.maskNames(v, icd.BIT).join(' ');
+      case 'ALARM_ACK': return 'Latched warnings acknowledged';
+      case 'LOG_START': return `Logging started at record ${v}`;
+      case 'LOG_STOP': return `Logging stopped, ${v} records written`;
+      case 'LOG_ERASED': return 'Log erased';
+      case 'CFG_SAVED': return 'Configuration saved to flash';
+      case 'FAULT_SET': return `${en.argName} set: ${icd.FAULT_DESC[en.arg] ?? ''}`;
+      case 'FAULT_CLR': return `${en.argName} cleared`;
+      case 'CAUTION_SET': return `${en.argName} caution at ${num(v)} ${unit}`;
+      case 'CAUTION_CLR': return `${en.argName} caution cleared at ${num(v)} ${unit}`;
+      case 'WARNING_SET': return `${en.argName} warning at ${num(v)} ${unit}`;
+      case 'WARNING_CLR': return `${en.argName} warning released at ${num(v)} ${unit}`;
+      default: return `Event 0x${icd.hex(f.code, 4)} value ${num(v)}`;
+    }
+  }
+
+  /** Host side event (link, commands, decoder). */
+  hostEvent(sev, name, text, hostMs = Date.now(), devMs = this.devMs) {
+    this._push({ hostMs, devMs, sev, src: 'HOST', code: null, name, chan: '', value: null, text });
+  }
+
+  _push(e) {
+    e.id = ++this.eventSeq;
+    this.events.push(e);
+    if (this.events.length > this.maxEvents) this.events.splice(0, this.events.length - this.maxEvents);
+    this.emit('event', e);
+  }
+
+  /** Host acknowledged (MASTER ACK pressed). */
+  markHostAck(hostMs = Date.now()) {
+    for (const a of this.alarms) if (a.ackMs === null && a.type === 'WARNING') a.ackMs = this.devMs;
+    this.emit('hostack', hostMs);
+  }
+}
+
+// Display precision per channel.
+const DECIMALS = [1, 1, 1, 1, 1, 1, 2, 3, 2, 3, 3, 1, 1, 1];
+
+function fmtNum(x, ch = -1, decimals = undefined) {
+  if (x === null || x === undefined || !Number.isFinite(x)) return '----';
+  const d = decimals ?? (ch >= 0 ? DECIMALS[ch] : Math.abs(x) >= 100 ? 1 : Math.abs(x) >= 1 ? 2 : 3);
+  const t = x.toFixed(d);
+  return /^-0(\.0*)?$/.test(t) ? t.slice(1) : t; // no "-0.0" for tiny negative noise
+}
+
+Object.assign(__rems_store, { SampleRing, BucketRing, TelemetryStore, DECIMALS, fmtNum });
+Object.freeze(__rems_store);
+}
+
+// ---- js/link.js
+const __rems_link = {};
+{
+// link.js : one transport, one deframer, one store, host commands with ACK
+// correlation. Commands are limited to the ICD host command set (icd.CMD).
+const icd = __rems_icd;
+
+const ACK_TIMEOUT_MS = 1500;
+
+/** Operator wording for a rejecting ACK status (ICD section 3, ACK). */
+const ACK_REASON = Object.freeze({
+  [icd.ACK_STATUS.BAD_LEN]: 'payload length does not match the command',
+  [icd.ACK_STATUS.BAD_ARG]: 'argument out of range',
+  [icd.ACK_STATUS.BAD_STATE]: 'not accepted in the current mode',
+  [icd.ACK_STATUS.BUSY]: 'device busy',
+  [icd.ACK_STATUS.UNKNOWN]: 'unknown command id',
+});
+
+class Link {
+  /** @param {import('./store.js').TelemetryStore} store */
+  constructor(store) {
+    this.store = store;
+    this.deframer = new icd.Deframer();
+    this.encoder = new icd.CommandEncoder(0);
+    this.transport = null;
+    this.state = 'idle';
+    this.detail = 'not connected';
+    this.bridge = null;
+    this.pending = new Map();
+    this.history = [];
+    this.listeners = new Set();
+    this.capture = null; // browser side capture (chunks) for live links
+    this.captureBytes = 0;
+    store.on('ack', (f, devMs, hostMs) => this._onAck(f, hostMs));
+  }
+
+  onChange(fn) {
+    this.listeners.add(fn);
+  }
+
+  _changed() {
+    for (const fn of this.listeners) fn(this);
+  }
+
+  get connected() {
+    return this.transport !== null && (this.state === 'connected' || this.state === 'ended');
+  }
+
+  get canCommand() {
+    return this.transport !== null && !this.transport.readOnly && this.state === 'connected';
+  }
+
+  async connect(transport) {
+    await this.disconnect();
+    this.store.reset();
+    this.deframer = new icd.Deframer();
+    this.pending.clear();
+    this.history = [];
+    this.transport = transport;
+    this.state = 'connecting';
+    this.detail = transport.label;
+    this.capture = transport.kind === 'replay' ? null : [];
+    this.captureBytes = 0;
+    this._changed();
+    try {
+      await transport.connect((b) => this.ingest(b), (st) => this._status(st));
+    } catch (e) {
+      this.transport = null;
+      this.state = 'error';
+      this.detail = e.message || String(e);
+      this.store.hostEvent(1, 'LINK', `${transport.label} connect failed: ${this.detail}`);
+      this._changed();
+      throw e;
+    }
+  }
+
+  _status(st) {
+    const was = this.state;
+    this.state = st.state;
+    this.detail = st.detail || this.detail;
+    if (st.bridge) this.bridge = st.bridge;
+    if (was !== st.state) {
+      const sev = st.state === 'connected' || st.state === 'ended' ? 0 : 1;
+      this.store.hostEvent(sev, 'LINK', `${this.transport?.label ?? 'link'} ${st.state}: ${this.detail}`);
+    }
+    this._changed();
+  }
+
+  async disconnect() {
+    if (!this.transport) return;
+    const t = this.transport;
+    this.transport = null;
+    try {
+      await t.disconnect();
+    } finally {
+      for (const p of this.pending.values()) clearTimeout(p.timer);
+      this.pending.clear();
+      this.state = 'idle';
+      this.detail = 'not connected';
+      this.bridge = null;
+      this.store.hostEvent(0, 'LINK', `${t.label} disconnected`);
+      this._changed();
+    }
+  }
+
+  ingest(bytes) {
+    if (this.capture) {
+      this.capture.push(bytes.slice());
+      this.captureBytes += bytes.length;
+    }
+    const now = Date.now();
+    const before = this.deframer.errors;
+    this.deframer.push(bytes, (pkt) => this.store.ingest(pkt, now));
+    const errs = this.deframer.errors - before;
+    if (errs > 0) {
+      const s = this.deframer.stats;
+      this.store.hostEvent(1, 'RX ERROR', `${errs} bad frame(s) dropped (total CRC ${s.crc}, COBS ${s.cobs}, length ${s.length}, overflow ${s.overflow})`, now);
+    }
+  }
+
+  /** Raw bytes received in this session (live links only). */
+  captureBlob() {
+    return this.capture ? new Blob(this.capture, { type: 'application/octet-stream' }) : null;
+  }
+
+  /**
+   * Send one ICD host command. Resolves with {status, statusName, rttMs}
+   * when the ACK arrives, or statusName 'TIMEOUT'.
+   */
+  send(cmdId, args = {}, text = '') {
+    if (!this.canCommand) {
+      const why = this.transport?.readOnly ? 'source is read only (replay)' : 'no command link';
+      return Promise.reject(new Error(why));
+    }
+    if (this.store.tlm && this.store.tlm.mode === icd.MODE.SAFE && !icd.SAFE_ALLOWED.includes(cmdId)) {
+      return Promise.reject(new Error('not accepted in SAFE mode'));
+    }
+    const { seq, wire } = this.encoder.build(cmdId, args);
+    const name = icd.CMD_NAME[cmdId];
+    const entry = { seq, cmdId, name, text, sentMs: Date.now(), status: null, statusName: 'PENDING', rttMs: null };
+    this.history.unshift(entry);
+    if (this.history.length > 200) this.history.pop();
+    this.store.hostEvent(0, 'CMD', `${name}${text ? ' ' + text : ''} sent, seq ${seq}`);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(seq);
+        entry.statusName = 'TIMEOUT';
+        this.store.hostEvent(1, 'CMD', `${name} seq ${seq}: no ACK within ${ACK_TIMEOUT_MS} ms`);
+        this._changed();
+        resolve(entry);
+      }, ACK_TIMEOUT_MS);
+      this.pending.set(seq, { entry, resolve, timer });
+      this._changed();
+      this.transport.write(wire).catch((e) => {
+        clearTimeout(timer);
+        this.pending.delete(seq);
+        entry.statusName = 'NOT SENT';
+        this.store.hostEvent(1, 'CMD', `${name} not sent: ${e.message}`);
+        this._changed();
+        resolve(entry);
+      });
+    });
+  }
+
+  _onAck(f, hostMs) {
+    const p = this.pending.get(f.cmd_seq);
+    const statusName = icd.ACK_STATUS_NAME[f.status] ?? 'STATUS ' + f.status;
+    if (!p || p.entry.cmdId !== f.cmd_id) {
+      // an ACK that answers nothing pending: late (after TIMEOUT), from another host, or garbled
+      const what = icd.CMD_NAME[f.cmd_id] ?? '0x' + icd.hex(f.cmd_id, 2);
+      this.store.hostEvent(1, 'ACK', `Unmatched ACK for ${what} seq ${f.cmd_seq}: ${statusName}`, hostMs);
+      return;
+    }
+    clearTimeout(p.timer);
+    this.pending.delete(f.cmd_seq);
+    const e = p.entry;
+    e.status = f.status;
+    e.statusName = statusName;
+    e.rttMs = hostMs - e.sentMs;
+    const text = f.status === icd.ACK_STATUS.OK
+      ? `${e.name} seq ${e.seq}: OK (${e.rttMs} ms)`
+      : `${e.name} seq ${e.seq} rejected by the device: ${statusName}${ACK_REASON[f.status] ? ', ' + ACK_REASON[f.status] : ''} (${e.rttMs} ms)`;
+    this.store.hostEvent(f.status === 0 ? 0 : 1, 'ACK', text, hostMs);
+    this._changed();
+    p.resolve(e);
+  }
+}
+
+Object.assign(__rems_link, { ACK_TIMEOUT_MS, ACK_REASON, Link });
+Object.freeze(__rems_link);
+}
+
+// ---- js/chart.js
+const __rems_chart = {};
+{
+// chart.js : canvas strip charts.
+//
+// Input is 100 Hz; drawing is decimated to the pixel grid. For each pixel
+// column the first, min, max and last sample are kept (M4 aggregation), so
+// spikes survive decimation and the path has at most 4 points per column.
+// Windows up to 60 s read the raw ring; longer windows read the 100 ms
+// min/max bucket ring (6000 buckets for 10 min instead of 60000 samples).
+//
+// Two layouts: "shared" (one y axis for series of the same unit) and
+// "lanes" (one lane and one y axis per series, for mixed units; never a
+// dual axis).
+
+const COLORS = {
+  bg: '#0d131a',
+  grid: '#1c2733',
+  axis: '#2b3948',
+  ink: '#e6edf3',
+  ink2: '#9fb0c2',
+  ink3: '#6b7c8f',
+  caution: '#fbb315',
+  warning: '#ff5a5a',
+  cross: '#c9d6e3',
+};
+const FONT = '11px ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace';
+const FONT_SANS = '600 11px system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+/** "Nice" tick step for a span and a target count. */
+function niceStep(span, target = 5) {
+  if (!(span > 0)) return 1;
+  const raw = span / target;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const m = raw / p;
+  const k = m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10;
+  return k * p;
+}
+
+/** Range with padding and a minimum span, snapped to nice ticks. */
+function niceRange(lo, hi, minSpan, target = 4) {
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return null;
+  let span = hi - lo;
+  if (span < minSpan) {
+    const c = (lo + hi) / 2;
+    lo = c - minSpan / 2;
+    hi = c + minSpan / 2;
+    span = minSpan;
+  }
+  const pad = span * 0.08;
+  lo -= pad;
+  hi += pad;
+  const step = niceStep(hi - lo, target);
+  return { lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step, step };
+}
+
+/**
+ * M4 aggregation of one channel over [t0, t1] into `cols` columns.
+ * src: {t, phys(i), count, lowerBound(t)} plus value arrays.
+ * Writes first/min/max/last (NaN when empty) and gap flags into `out`.
+ */
+function aggregate(src, ch, nch, t0, t1, cols, out, gapSec, bucketed) {
+  const { first, min, max, last, gap } = out;
+  first.fill(NaN, 0, cols); min.fill(NaN, 0, cols); max.fill(NaN, 0, cols); last.fill(NaN, 0, cols);
+  gap.fill(0, 0, cols);
+  let lo = Infinity;
+  let hi = -Infinity;
+  if (!src.count) return { lo, hi };
+  const start = Math.max(0, src.lowerBound(t0) - 1);
+  const scale = cols / (t1 - t0);
+  let prevT = NaN;
+  let prevValid = false;
+  for (let i = start; i < src.count; i++) {
+    const p = src.phys(i);
+    const t = src.t[p];
+    if (t > t1) break;
+    const c = Math.floor((t - t0) * scale);
+    let vmin;
+    let vmax;
+    let vfirst;
+    let vlast;
+    if (bucketed) {
+      vmin = src.min[p * nch + ch];
+      vmax = src.max[p * nch + ch];
+      vfirst = src.first[p * nch + ch];
+      vlast = src.last[p * nch + ch];
+    } else {
+      vmin = vmax = vfirst = vlast = src.v[p * nch + ch];
+    }
+    const valid = !Number.isNaN(vmin);
+    const timeGap = Number.isFinite(prevT) && t - prevT > gapSec;
+    prevT = t;
+    if (c < 0 || c >= cols) {
+      prevValid = valid;
+      continue;
+    }
+    if (!valid) {
+      gap[c] = 1;
+      prevValid = false;
+      continue;
+    }
+    if (timeGap || !prevValid) gap[c] = gap[c] || (Number.isNaN(first[c]) ? 1 : 0);
+    prevValid = true;
+    if (Number.isNaN(first[c])) first[c] = vfirst;
+    if (Number.isNaN(min[c]) || vmin < min[c]) min[c] = vmin;
+    if (Number.isNaN(max[c]) || vmax > max[c]) max[c] = vmax;
+    last[c] = vlast;
+    if (vmin < lo) lo = vmin;
+    if (vmax > hi) hi = vmax;
+  }
+  return { lo, hi };
+}
+
+class StripChart {
+  /**
+   * @param {HTMLCanvasElement} canvas
+   * @param {object} opt {series:[{ch,color,dash}], layout:'shared'|'lanes', minSpan, limitCh, title}
+   */
+  constructor(canvas, opt) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.opt = opt;
+    this.hoverX = null;
+    this.cols = 0;
+    this.bufs = [];
+    this.ranges = new Map();
+    canvas.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      this.hoverX = e.clientX - r.left;
+      this.dirty = true;
+    });
+    canvas.addEventListener('mouseleave', () => {
+      this.hoverX = null;
+      this.dirty = true;
+    });
+  }
+
+  _ensure(cols) {
+    if (cols === this.cols) return;
+    this.cols = cols;
+    this.bufs = this.opt.series.map(() => ({
+      first: new Float32Array(cols), min: new Float32Array(cols), max: new Float32Array(cols),
+      last: new Float32Array(cols), gap: new Uint8Array(cols),
+    }));
+  }
+
+  /** Stable y range: grow at once, shrink only when well inside. */
+  _range(key, lo, hi, minSpan) {
+    const want = niceRange(lo, hi, minSpan);
+    const cur = this.ranges.get(key);
+    if (!want) return cur || { lo: 0, hi: 1, step: 0.25 };
+    if (!cur || lo < cur.lo || hi > cur.hi || (hi - lo) < 0.45 * (cur.hi - cur.lo)) {
+      this.ranges.set(key, want);
+      return want;
+    }
+    return cur;
+  }
+
+  /**
+   * @param {import('./store.js').TelemetryStore} store
+   * @param {number} windowSec
+   * @param {{labels:string[], units:string[], fmt:(x:number,ch:number)=>string}} view
+   */
+  draw(store, windowSec, view) {
+    const cv = this.canvas;
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    if (w < 50 || h < 40) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    const ctx = this.ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, w, h);
+    const lanes = this.opt.layout === 'lanes';
+    const L = lanes ? 104 : 50;
+    const R = lanes ? 86 : 10;
+    const T = lanes ? 6 : 24;
+    const B = 18;
+    const pw = w - L - R;
+    const ph = h - T - B;
+    const tEnd = Number.isFinite(store.raw.lastTime()) ? store.raw.lastTime() : 0;
+    const t0 = tEnd - windowSec;
+    const bucketed = windowSec > 60;
+    const src = bucketed ? store.buckets : store.raw;
+    const cols = Math.max(10, Math.floor(pw * dpr));
+    this._ensure(cols);
+    const gapSec = bucketed ? 0.5 : 0.3;
+    const series = this.opt.series;
+    const ext = series.map((s, i) => aggregate(src, s.ch, 14, t0, tEnd, cols, this.bufs[i], gapSec, bucketed));
+
+    // time grid
+    const tStep = windowSec <= 30 ? 5 : windowSec <= 120 ? 20 : 60;
+    ctx.font = FONT;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let s = 0; s <= windowSec; s += tStep) {
+      const x = Math.round(L + pw - (s / windowSec) * pw) + 0.5;
+      ctx.moveTo(x, T);
+      ctx.lineTo(x, T + ph);
+    }
+    ctx.stroke();
+    ctx.fillStyle = COLORS.ink3;
+    for (let s = 0; s <= windowSec; s += tStep) {
+      const x = L + pw - (s / windowSec) * pw;
+      const label = s === 0 ? 'now' : '-' + (windowSec > 120 && s % 60 === 0 ? s / 60 + ' min' : s + ' s');
+      ctx.textAlign = s === 0 ? 'right' : s === windowSec ? 'left' : 'center';
+      ctx.fillText(label, x, T + ph + 4);
+    }
+
+    const hasData = ext.some((e) => Number.isFinite(e.lo));
+    if (lanes) {
+      const laneH = ph / series.length;
+      series.forEach((s, i) => {
+        const y0 = T + i * laneH;
+        const r = this._range('lane' + i, ext[i].lo, ext[i].hi, s.minSpan ?? 0.1);
+        this._yGrid(ctx, r, L, pw, y0 + 3, laneH - 6, view, s.ch, true);
+        this._trace(ctx, this.bufs[i], s, r, L, pw, y0 + 3, laneH - 6, cols, dpr);
+        ctx.strokeStyle = COLORS.axis;
+        ctx.beginPath();
+        ctx.moveTo(L, Math.round(y0 + laneH) + 0.5);
+        ctx.lineTo(L + pw, Math.round(y0 + laneH) + 0.5);
+        ctx.stroke();
+        // lane label and live value
+        const label = view.labels[s.ch];
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = FONT_SANS;
+        ctx.fillStyle = COLORS.ink;
+        this._swatch(ctx, 8, y0 + laneH / 2, s);
+        ctx.fillText(label, 30, y0 + laneH / 2 - 7);
+        ctx.font = FONT;
+        ctx.fillStyle = COLORS.ink3;
+        ctx.fillText(view.units[s.ch], 30, y0 + laneH / 2 + 7);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = COLORS.ink;
+        ctx.font = '600 12px ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace';
+        ctx.fillText(view.fmt(view.current[s.ch], s.ch), w - 8, y0 + laneH / 2);
+      });
+    } else {
+      const lo = Math.min(...ext.map((e) => e.lo));
+      const hi = Math.max(...ext.map((e) => e.hi));
+      const r = this._range('shared', lo, hi, this.opt.minSpan ?? 1);
+      this._yGrid(ctx, r, L, pw, T, ph, view, series[0].ch, false);
+      if (this.opt.limitCh !== undefined) this._limits(ctx, store.config[this.opt.limitCh], r, L, pw, T, ph, view);
+      series.forEach((s, i) => this._trace(ctx, this.bufs[i], s, r, L, pw, T, ph, cols, dpr));
+      this._legend(ctx, series, view, L, w);
+    }
+    ctx.strokeStyle = COLORS.axis;
+    ctx.strokeRect(L + 0.5, T + 0.5, pw - 1, ph - 1);
+    if (!hasData) {
+      ctx.fillStyle = COLORS.ink3;
+      ctx.font = FONT_SANS;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('NO DATA IN WINDOW', L + pw / 2, T + ph / 2);
+    }
+    if (this.hoverX !== null && this.hoverX > L && this.hoverX < L + pw && hasData) {
+      this._hover(ctx, store, src, bucketed, t0, tEnd, L, pw, T, ph, view, w);
+    }
+    this.dirty = false;
+  }
+
+  _swatch(ctx, x, y, s) {
+    ctx.save();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(s.dash || []);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + 16, y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  _legend(ctx, series, view, L, w) {
+    let x = L;
+    const y = 12;
+    ctx.textBaseline = 'middle';
+    for (const s of series) {
+      this._swatch(ctx, x, y, s);
+      x += 21;
+      ctx.font = FONT_SANS;
+      ctx.fillStyle = COLORS.ink2;
+      ctx.textAlign = 'left';
+      const label = view.labels[s.ch];
+      ctx.fillText(label, x, y);
+      x += ctx.measureText(label).width + 6;
+      ctx.font = FONT;
+      ctx.fillStyle = COLORS.ink;
+      const v = view.fmt(view.current[s.ch], s.ch);
+      ctx.fillText(v, x, y);
+      x += ctx.measureText(v).width + 3;
+      ctx.fillStyle = COLORS.ink3;
+      ctx.fillText(view.units[s.ch], x, y);
+      x += ctx.measureText(view.units[s.ch]).width + 18;
+      if (x > w - 60) break;
+    }
+  }
+
+  _yGrid(ctx, r, L, pw, top, ph, view, ch, compact) {
+    ctx.font = FONT;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'right';
+    const step = compact ? r.hi - r.lo : r.step;
+    const ticks = [];
+    for (let v = r.lo; v <= r.hi + step * 1e-6; v += step) ticks.push(v);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.beginPath();
+    for (const v of ticks) {
+      const y = Math.round(top + ph - ((v - r.lo) / (r.hi - r.lo)) * ph) + 0.5;
+      ctx.moveTo(L, y);
+      ctx.lineTo(L + pw, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = COLORS.ink3;
+    const dec = Math.max(0, -Math.floor(Math.log10(r.step) + 1e-9));
+    for (const v of ticks) {
+      const y = top + ph - ((v - r.lo) / (r.hi - r.lo)) * ph;
+      const yy = compact ? Math.min(Math.max(y, top + 6), top + ph - 6) : y;
+      ctx.fillText(v.toFixed(Math.min(dec, 3)), L - 6, yy);
+    }
+  }
+
+  _limits(ctx, cfg, r, L, pw, T, ph, view) {
+    if (!cfg) return;
+    const lines = [
+      [cfg.warning_hi, COLORS.warning, 'W'], [cfg.caution_hi, COLORS.caution, 'C'],
+      [cfg.caution_lo, COLORS.caution, 'C'], [cfg.warning_lo, COLORS.warning, 'W'],
+    ];
+    const LH = 12; // label height in CSS px
+    const placed = []; // [top, bottom] of labels already drawn
+    const free = (a, b) => a >= T && b <= T + ph && placed.every(([p, q]) => b <= p || a >= q);
+    ctx.save();
+    ctx.setLineDash([2, 4]);
+    ctx.font = FONT;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    for (const [v, color, tag] of lines) {
+      if (!Number.isFinite(v) || v < r.lo || v > r.hi) continue;
+      const y = Math.round(T + ph - ((v - r.lo) / (r.hi - r.lo)) * ph) + 0.5;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(L, y);
+      ctx.lineTo(L + pw, y);
+      ctx.stroke();
+      // label above the line, else below it, else left out (the tile shows every limit)
+      const slot = free(y - 1 - LH, y - 1) ? [y - 1 - LH, y - 1] : free(y + 1, y + 1 + LH) ? [y + 1, y + 1 + LH] : null;
+      if (!slot) continue;
+      placed.push(slot);
+      ctx.fillStyle = color;
+      ctx.fillText(`${tag} ${view.labels[this.opt.limitCh]} ${v}`, L + pw - 4, slot[1]);
+    }
+    ctx.restore();
+  }
+
+  _trace(ctx, buf, s, r, L, pw, top, ph, cols, dpr) {
+    const { first, min, max, last, gap } = buf;
+    const ky = ph / (r.hi - r.lo);
+    const y = (v) => top + ph - (v - r.lo) * ky;
+    const dx = pw / cols;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(L, top, pw, ph);
+    ctx.clip();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.width ?? 1.6;
+    ctx.lineJoin = 'round';
+    ctx.setLineDash(s.dash || []);
+    ctx.beginPath();
+    let pen = false;
+    for (let c = 0; c < cols; c++) {
+      if (Number.isNaN(first[c])) {
+        if (gap[c]) pen = false;
+        continue;
+      }
+      const x = L + (c + 0.5) * dx;
+      if (!pen || gap[c]) ctx.moveTo(x, y(first[c]));
+      else ctx.lineTo(x, y(first[c]));
+      if (min[c] !== max[c]) {
+        ctx.lineTo(x, y(min[c]));
+        ctx.lineTo(x, y(max[c]));
+      }
+      ctx.lineTo(x, y(last[c]));
+      pen = true;
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  _hover(ctx, store, src, bucketed, t0, t1, L, pw, T, ph, view, w) {
+    const t = t0 + ((this.hoverX - L) / pw) * (t1 - t0);
+    let i = src.lowerBound(t);
+    if (i >= src.count) i = src.count - 1;
+    if (i < 0) return;
+    const p = src.phys(i);
+    const x = Math.round(L + ((src.t[p] - t0) / (t1 - t0)) * pw) + 0.5;
+    ctx.save();
+    ctx.strokeStyle = COLORS.cross;
+    ctx.globalAlpha = 0.6;
+    ctx.beginPath();
+    ctx.moveTo(x, T);
+    ctx.lineTo(x, T + ph);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    const rows = this.opt.series.map((s) => {
+      const v = bucketed ? src.last[p * 14 + s.ch] : src.v[p * 14 + s.ch];
+      return [view.labels[s.ch], view.fmt(v, s.ch) + ' ' + view.units[s.ch], s];
+    });
+    const head = `t ${(src.t[p] - t1).toFixed(bucketed ? 1 : 2)} s`;
+    ctx.font = FONT;
+    const bw = Math.max(ctx.measureText(head).width, ...rows.map((r) => ctx.measureText(r[0] + '  ' + r[1]).width)) + 34;
+    const bh = 18 + rows.length * 15;
+    let bx = x + 10;
+    if (bx + bw > w - 4) bx = x - 10 - bw;
+    const by = T + 6;
+    ctx.fillStyle = 'rgba(8,12,17,0.94)';
+    ctx.strokeStyle = '#3a4a5c';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = COLORS.ink2;
+    ctx.fillText(head, bx + 8, by + 10);
+    rows.forEach(([label, val, s], k) => {
+      const yy = by + 25 + k * 15;
+      this._swatch(ctx, bx + 8, yy, { ...s, dash: s.dash });
+      ctx.fillStyle = COLORS.ink;
+      ctx.fillText(label, bx + 28, yy);
+      ctx.textAlign = 'right';
+      ctx.fillText(val, bx + bw - 8, yy);
+      ctx.textAlign = 'left';
+    });
+    ctx.restore();
+  }
+}
+
+Object.assign(__rems_chart, { niceStep, niceRange, aggregate, StripChart });
+Object.freeze(__rems_chart);
+}
+
+// ---- js/transports.js
+const __rems_transports = {};
+{
+// transports.js : byte sources for the single decoder.
+//
+// Every transport delivers raw device bytes (Uint8Array chunks) through
+// onBytes, so Web Serial, the bridge and file replay share one Deframer.
+//   SerialTransport  Web Serial API (Chromium) to the board USB CDC
+//   BridgeTransport  local bridge: Server Sent Events in, POST /cmd out
+//   ReplayTransport  a .rems capture played in the browser (read only)
+const { indexCapture } = __rems_icd;
+
+class SerialTransport {
+  static supported() {
+    return typeof navigator !== 'undefined' && 'serial' in navigator;
+  }
+
+  constructor(baudRate = 921600) {
+    this.kind = 'serial';
+    this.label = 'WEB SERIAL';
+    this.readOnly = false;
+    this.baudRate = baudRate;
+    this.port = null;
+    this.reader = null;
+    this.closing = false;
+  }
+
+  async connect(onBytes, onStatus) {
+    this.port = await navigator.serial.requestPort();
+    await this.port.open({ baudRate: this.baudRate, bufferSize: 65536 });
+    const pi = this.port.getInfo ? this.port.getInfo() : {};
+    const id = pi.usbVendorId ? `USB ${pi.usbVendorId.toString(16)}:${(pi.usbProductId ?? 0).toString(16)}` : 'serial port';
+    this.detail = `${id}, ${this.baudRate} baud`;
+    onStatus({ state: 'connected', detail: this.detail });
+    this._loop(onBytes, onStatus);
+  }
+
+  async _loop(onBytes, onStatus) {
+    while (this.port && this.port.readable && !this.closing) {
+      this.reader = this.port.readable.getReader();
+      try {
+        for (;;) {
+          const { value, done } = await this.reader.read();
+          if (done) break;
+          if (value && value.length) onBytes(value);
+        }
+      } catch (e) {
+        onStatus({ state: 'error', detail: 'serial read error: ' + e.message });
+      } finally {
+        this.reader.releaseLock();
+        this.reader = null;
+      }
+    }
+    if (!this.closing) onStatus({ state: 'disconnected', detail: 'serial port closed' });
+  }
+
+  async write(bytes) {
+    if (!this.port || !this.port.writable) throw new Error('serial port not open');
+    const w = this.port.writable.getWriter();
+    try {
+      await w.write(bytes);
+    } finally {
+      w.releaseLock();
+    }
+  }
+
+  async disconnect() {
+    this.closing = true;
+    try {
+      if (this.reader) await this.reader.cancel();
+      if (this.port) await this.port.close();
+    } catch {
+      /* already closed */
+    }
+    this.port = null;
+  }
+}
+
+function b64ToBytes(s) {
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+class BridgeTransport {
+  /** @returns {Promise<object|null>} bridge status JSON, or null if no bridge */
+  static async probe(base = '') {
+    if (typeof location === 'undefined' || !location.protocol.startsWith('http')) return null;
+    try {
+      const r = await fetch(base + '/status', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && j.bridge === 'rems-bridge' ? j : null;
+    } catch {
+      return null;
+    }
+  }
+
+  constructor(base = '', status = null) {
+    this.kind = 'bridge';
+    this.label = 'BRIDGE';
+    this.base = base;
+    this.es = null;
+    this.status = status;
+    this.readOnly = status ? !!status.source?.read_only : false;
+  }
+
+  async connect(onBytes, onStatus) {
+    this.es = new EventSource(this.base + '/events');
+    this.es.addEventListener('data', (e) => onBytes(b64ToBytes(e.data)));
+    this.es.addEventListener('status', (e) => {
+      const st = JSON.parse(e.data);
+      this.status = st;
+      this.readOnly = !!st.source?.read_only;
+      onStatus({
+        state: 'connected', detail: `${st.source.kind.toUpperCase()} ${st.source.detail}`,
+        bridge: st,
+      });
+    });
+    this.es.onerror = () => onStatus({ state: 'reconnecting', detail: 'bridge connection lost, retrying' });
+  }
+
+  async write(bytes) {
+    const r = await fetch(this.base + '/cmd', {
+      method: 'POST', body: bytes, headers: { 'Content-Type': 'application/octet-stream', 'X-REMS-Client': 'dashboard' },
+    });
+    if (!r.ok) {
+      let msg = r.statusText;
+      try {
+        msg = (await r.json()).error || msg;
+      } catch {
+        /* keep status text */
+      }
+      throw new Error(`bridge refused command: ${msg}`);
+    }
+  }
+
+  async disconnect() {
+    if (this.es) this.es.close();
+    this.es = null;
+  }
+}
+
+/**
+ * Replays a capture paced by device time. Feeds raw bytes, frame by frame,
+ * so the replay goes through the same Deframer as live data.
+ */
+class ReplayTransport {
+  constructor(bytes, name = 'capture.rems') {
+    this.kind = 'replay';
+    this.label = 'REPLAY';
+    this.readOnly = true;
+    this.bytes = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    this.name = name;
+    this.detail = name;
+    this.idx = indexCapture(this.bytes);
+    this.pos = 0; // next frame index
+    this.speed = 1;
+    this.playing = false;
+    this.timer = null;
+    this.clockMs = 0; // device ms since the first frame
+    this.t0 = this.idx.count ? this.idx.tMs[0] : 0;
+    this.durationMs = this.idx.count ? this.idx.tMs[this.idx.count - 1] - this.t0 : 0;
+    this.onBytes = null;
+    this.onStatus = null;
+    this.onProgress = null;
+  }
+
+  async connect(onBytes, onStatus) {
+    this.onBytes = onBytes;
+    this.onStatus = onStatus;
+    onStatus({ state: 'connected', detail: `${this.name}, ${(this.durationMs / 1000).toFixed(1)} s, ${this.idx.count} frames` });
+  }
+
+  _feedUntil(devMs) {
+    const { starts, ends, tMs, count } = this.idx;
+    if (this.pos >= count) return;
+    let j = this.pos;
+    while (j < count && tMs[j] - this.t0 <= devMs) j++;
+    if (j > this.pos) {
+      this.onBytes(this.bytes.subarray(starts[this.pos], ends[j - 1]));
+      this.pos = j;
+    }
+  }
+
+  _tick() {
+    const now = performance.now();
+    const dt = Math.min(250, now - this.lastWall);
+    this.lastWall = now;
+    this.clockMs += dt * this.speed;
+    this._feedUntil(this.clockMs);
+    this.onProgress?.(this);
+    if (this.pos >= this.idx.count) {
+      this.pause();
+      this.ended = true;
+      this.onStatus?.({ state: 'ended', detail: `${this.name} finished` });
+    }
+  }
+
+  play() {
+    if (this.playing) return;
+    if (this.pos >= this.idx.count) return;
+    this.playing = true;
+    this.ended = false;
+    this.lastWall = performance.now();
+    this.timer = setInterval(() => this._tick(), 20);
+    this.onProgress?.(this);
+  }
+
+  pause() {
+    this.playing = false;
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    this.onProgress?.(this);
+  }
+
+  setSpeed(x) {
+    this.speed = x;
+    this.onProgress?.(this);
+  }
+
+  /** Feed everything up to device time sec (from the start) at once. */
+  runTo(sec) {
+    this.clockMs = Math.max(this.clockMs, sec * 1000);
+    this._feedUntil(this.clockMs);
+    this.lastWall = performance.now();
+    this.onProgress?.(this);
+  }
+
+  get progress() {
+    return this.durationMs ? Math.min(1, this.clockMs / this.durationMs) : 0;
+  }
+
+  async write() {
+    throw new Error('replay is read only');
+  }
+
+  async disconnect() {
+    this.pause();
+  }
+}
+
+Object.assign(__rems_transports, { SerialTransport, BridgeTransport, ReplayTransport });
+Object.freeze(__rems_transports);
+}
+
+// ---- js/ui.js
+const __rems_ui = {};
+{
+// ui.js : small DOM helpers, formatting, confirmation dialog, toasts, CSV.
+
+/** h('div.cls#id', {attrs}, ...children) */
+function h(tag, attrs = {}, ...children) {
+  // attrs is optional: a Node, string, number or array in its place is a child.
+  if (attrs instanceof Node || typeof attrs === 'string' || typeof attrs === 'number' || Array.isArray(attrs)) {
+    children.unshift(attrs);
+    attrs = {};
+  }
+  const m = tag.match(/^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i);
+  const el = document.createElement(m ? m[1] : tag);
+  if (m && m[2]) {
+    for (const part of m[2].match(/[.#][\w-]+/g)) {
+      if (part[0] === '.') el.classList.add(part.slice(1));
+      else el.id = part.slice(1);
+    }
+  }
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/** Set textContent only when it changed (keeps layout work low at 10 Hz). */
+function setText(el, s) {
+  if (el && el.textContent !== s) el.textContent = s;
+}
+
+function setClass(el, cls, on) {
+  if (el && el.classList.contains(cls) !== !!on) el.classList.toggle(cls, !!on);
+}
+
+const pad = (n, w = 2) => String(Math.floor(n)).padStart(w, '0');
+
+function fmtUtc(ms) {
+  if (ms === null || ms === undefined) return '--:--:--';
+  const d = new Date(ms);
+  return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+}
+
+function fmtUtcMs(ms) {
+  if (ms === null || ms === undefined) return '';
+  const d = new Date(ms);
+  return `${fmtUtc(ms)}.${pad(d.getUTCMilliseconds(), 3)}`;
+}
+
+/** T+HH:MM:SS.s */
+function fmtMet(ms) {
+  if (ms === null || ms === undefined || !Number.isFinite(ms)) return 'T+--:--:--.-';
+  const s = ms / 1000;
+  return `T+${pad(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}.${Math.floor((ms % 1000) / 100)}`;
+}
+
+function fmtDur(sec) {
+  if (sec === null || sec === undefined || !Number.isFinite(sec)) return '----';
+  if (sec < 60) return sec.toFixed(1) + ' s';
+  if (sec < 3600) return `${Math.floor(sec / 60)} min ${pad(sec % 60)} s`;
+  return `${Math.floor(sec / 3600)} h ${pad((sec % 3600) / 60)} min`;
+}
+
+/** Device time in seconds with ms resolution. */
+function fmtDev(ms) {
+  return ms === null || ms === undefined ? '' : (ms / 1000).toFixed(3);
+}
+
+// ------------------------------------------------------------ dialog
+let dlgResolve = null;
+
+/**
+ * Modal confirmation. opts: {title, body (string|Node), confirm, danger,
+ * typeToConfirm}. Resolves true when confirmed.
+ */
+function confirmDialog(opts) {
+  const dlg = $('#dlg');
+  $('#dlg-title').textContent = opts.title;
+  const body = $('#dlg-body');
+  body.replaceChildren(typeof opts.body === 'string' ? h('p', { text: opts.body }) : opts.body);
+  const ok = $('#dlg-ok');
+  ok.textContent = opts.confirm || 'CONFIRM';
+  ok.classList.toggle('danger', !!opts.danger);
+  const typed = $('#dlg-typed');
+  const typedWrap = $('#dlg-typed-wrap');
+  if (opts.typeToConfirm) {
+    typedWrap.hidden = false;
+    $('#dlg-typed-label').textContent = `Type ${opts.typeToConfirm} to confirm`;
+    typed.value = '';
+    ok.disabled = true;
+    typed.oninput = () => { ok.disabled = typed.value.trim() !== opts.typeToConfirm; };
+  } else {
+    typedWrap.hidden = true;
+    ok.disabled = false;
+  }
+  return new Promise((resolve) => {
+    dlgResolve = resolve;
+    dlg.showModal();
+    (opts.typeToConfirm ? typed : $('#dlg-cancel')).focus();
+  });
+}
+
+function initDialog() {
+  const dlg = $('#dlg');
+  const done = (v) => {
+    if (dlg.open) dlg.close();
+    if (dlgResolve) dlgResolve(v);
+    dlgResolve = null;
+  };
+  $('#dlg-ok').addEventListener('click', () => done(true));
+  $('#dlg-cancel').addEventListener('click', () => done(false));
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); done(false); });
+}
+
+// ------------------------------------------------------------ toasts
+function toast(text, sev = 0, ms = 4000) {
+  const box = $('#toasts');
+  const el = h('div.toast', { role: 'status' }, text);
+  el.classList.add(['sev-info', 'sev-caution', 'sev-warning'][sev] || 'sev-info');
+  box.prepend(el);
+  while (box.children.length > 4) box.lastChild.remove();
+  setTimeout(() => el.remove(), ms);
+}
+
+// --------------------------------------------------------------- CSV
+function csvCell(v) {
+  if (v === null || v === undefined) return '';
+  const s = typeof v === 'number' ? (Number.isFinite(v) ? String(v) : '') : String(v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function toCsv(header, rows) {
+  const lines = [header.map(csvCell).join(',')];
+  for (const r of rows) lines.push(r.map(csvCell).join(','));
+  return lines.join('\r\n') + '\r\n';
+}
+
+function download(name, data, type = 'text/csv') {
+  const blob = data instanceof Blob ? data : new Blob([data], { type });
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function stamp(d = new Date()) {
+  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+}
+
+const reducedMotion = () =>
+  typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+Object.assign(__rems_ui, { h, $, $$, setText, setClass, fmtUtc, fmtUtcMs, fmtMet, fmtDur, fmtDev, confirmDialog, initDialog, toast, csvCell, toCsv, download, stamp, reducedMotion });
+Object.freeze(__rems_ui);
+}
+
+// ---- js/tiles.js
+const __rems_tiles = {};
+{
+// tiles.js : one tile per channel: value, unit, state, limit bar.
+const icd = __rems_icd;
+const { fmtNum } = __rems_store;
+const { h, setText, setClass } = __rems_ui;
+
+/** Tile order: grouped like the strip charts (temperatures, analog, power). */
+const TILE_ORDER = [0, 1, 11, 12, 13, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const DESC = [
+  'Thermocouple 1', 'Thermocouple 2', 'Pressure 1', 'Pressure 2', 'Analog 3', 'Analog 4', 'Bus voltage',
+  'Bus current', 'Bus power', '5 V rail', 'Excitation', 'Cold junction 1', 'Cold junction 2', 'MCU die',
+];
+/** Default bar range per channel; widened to include every enabled limit. */
+const RANGE = [
+  [0, 250], [0, 250], [0, 110], [0, 110], [0, 110], [0, 110], [6, 30], [0, 0.6], [0, 8],
+  [4.4, 5.6], [4.4, 5.6], [-20, 70], [-20, 70], [0, 120],
+];
+const REASON = {
+  TC1_OPEN: 'TC OPEN', TC2_OPEN: 'TC OPEN', TC1_RANGE: 'TC FAULT', TC2_RANGE: 'TC FAULT',
+  AIN1_RANGE: 'RANGE', AIN2_RANGE: 'RANGE', AIN3_RANGE: 'RANGE', AIN4_RANGE: 'RANGE',
+  EXC_OC: 'EXC OFF', VEXC_LOW: 'EXC LOW', ADS_COMM: 'ADC COMM', TC1_COMM: 'TC COMM', TC2_COMM: 'TC COMM',
+  INA_COMM: 'INA COMM', V5_TOL: 'V5 TOL', MCU_OVERT: 'OVERTEMP',
+};
+
+function barRange(ch, cfg) {
+  let [lo, hi] = RANGE[ch];
+  const lims = [cfg.caution_lo, cfg.caution_hi, cfg.warning_lo, cfg.warning_hi].filter(Number.isFinite);
+  if (lims.length) {
+    const span = Math.max(...lims, hi) - Math.min(...lims, lo);
+    lo = Math.min(lo, Math.min(...lims) - 0.08 * span);
+    hi = Math.max(hi, Math.max(...lims) + 0.08 * span);
+  }
+  return [lo, hi];
+}
+
+/** Zones of the limit bar as [from, to, kind] within [lo, hi]. */
+function barZones(cfg, lo, hi) {
+  const f = (x) => Number.isFinite(x);
+  const z = [];
+  const wl = f(cfg.warning_lo) ? cfg.warning_lo : null;
+  const cl = f(cfg.caution_lo) ? cfg.caution_lo : null;
+  const ch = f(cfg.caution_hi) ? cfg.caution_hi : null;
+  const wh = f(cfg.warning_hi) ? cfg.warning_hi : null;
+  const nLo = cl ?? wl ?? lo;
+  const nHi = ch ?? wh ?? hi;
+  if (wl !== null) z.push([lo, wl, 'warning']);
+  if (cl !== null) z.push([wl ?? lo, cl, 'caution']);
+  z.push([nLo, nHi, 'normal']);
+  if (ch !== null) z.push([ch, wh ?? hi, 'caution']);
+  if (wh !== null) z.push([wh, hi, 'warning']);
+  return z.filter(([a, b]) => b > a);
+}
+
+/** Why a channel shows "----". */
+function invalidReason(store, ch, linkStale) {
+  if (linkStale) return 'NO LINK';
+  const t = store.tlm;
+  if (!t) return 'NO DATA';
+  if (t.mode === icd.MODE.BOOT || t.mode === icd.MODE.BIT) return icd.MODE_NAME[t.mode];
+  for (const bit of icd.CH_FAULTS[ch]) {
+    if (t.fault_mask & (1 << bit)) return REASON[icd.FAULT_NAME[bit]] ?? icd.FAULT_NAME[bit];
+  }
+  if (!store.configFromDevice[ch] ? false : !(store.config[ch].flags & 1)) return 'DISABLED';
+  if (t.fault_mask & (1 << icd.FAULT.STALE)) return 'STALE';
+  if (!Number.isFinite(t.values[ch])) return 'NO DATA';
+  return 'INVALID';
+}
+
+class TileGrid {
+  constructor(root, store) {
+    this.root = root;
+    this.store = store;
+    this.tiles = [];
+    this.cfgVersion = -1;
+    for (const ch of TILE_ORDER) {
+      const zones = h('div.bar-zones');
+      const marker = h('div.bar-marker');
+      const tile = h('div.tile', { dataset: { ch: String(ch) }, role: 'group', 'aria-label': icd.CH_LABEL[ch] },
+        h('div.tile-head',
+          h('span.tile-name', { text: icd.CH_LABEL[ch] }),
+          h('span.tile-desc', { text: DESC[ch] }),
+          h('span.tile-chip')),
+        h('div.tile-main', h('span.tile-value', { text: '----' }), h('span.tile-unit', { text: icd.DEFAULT_CONFIG[ch].unit })),
+        h('div.tile-bar', zones, marker),
+        h('div.tile-scale', h('span.sc-lo'), h('span.sc-hi')));
+      root.append(tile);
+      this.tiles[ch] = {
+        el: tile, name: tile.querySelector('.tile-name'), value: tile.querySelector('.tile-value'),
+        unit: tile.querySelector('.tile-unit'), chip: tile.querySelector('.tile-chip'), zones, marker,
+        lo: tile.querySelector('.sc-lo'), hi: tile.querySelector('.sc-hi'), range: [0, 1], state: '',
+      };
+    }
+    store.on('config', () => this.layoutBars());
+    this.layoutBars();
+  }
+
+  layoutBars() {
+    for (let ch = 0; ch < icd.CH_COUNT; ch++) {
+      const t = this.tiles[ch];
+      const cfg = this.store.config[ch];
+      const [lo, hi] = barRange(ch, cfg);
+      t.range = [lo, hi];
+      t.zones.replaceChildren(...barZones(cfg, lo, hi).map(([a, b, kind]) =>
+        h('div.zone.' + kind, { style: `left:${((a - lo) / (hi - lo)) * 100}%;width:${((b - a) / (hi - lo)) * 100}%` })));
+      setText(t.name, this.store.label(ch));
+      setText(t.unit, this.store.unit(ch));
+      const anyLo = Number.isFinite(cfg.caution_lo) || Number.isFinite(cfg.warning_lo);
+      const anyHi = Number.isFinite(cfg.caution_hi) || Number.isFinite(cfg.warning_hi);
+      setText(t.lo, anyLo ? `W ${fmtLim(cfg.warning_lo)}  C ${fmtLim(cfg.caution_lo)}` : '');
+      setText(t.hi, anyHi ? `C ${fmtLim(cfg.caution_hi)}  W ${fmtLim(cfg.warning_hi)}` : '');
+      t.el.title = `${this.store.label(ch)} (${DESC[ch]}), channel ${ch}\nCaution ${fmtLim(cfg.caution_lo)} to ${fmtLim(cfg.caution_hi)}\nWarning ${fmtLim(cfg.warning_lo)} to ${fmtLim(cfg.warning_hi)}`;
+    }
+  }
+
+  update(linkStale) {
+    const s = this.store;
+    const f = s.tlm;
+    for (let ch = 0; ch < icd.CH_COUNT; ch++) {
+      const t = this.tiles[ch];
+      const valid = f && !linkStale && ((f.valid_mask >> ch) & 1) && Number.isFinite(f.values[ch]);
+      let state = 'normal';
+      let chip = '';
+      if (!valid) {
+        state = 'invalid';
+        chip = invalidReason(s, ch, linkStale);
+        setText(t.value, '----');
+      } else {
+        const v = f.values[ch];
+        setText(t.value, fmtNum(v, ch));
+        const cfg = s.config[ch];
+        if ((f.warning_mask >> ch) & 1) {
+          const inside = !(v > cfg.warning_hi) && !(v < cfg.warning_lo);
+          state = inside ? 'latched' : 'warning';
+          chip = inside ? 'LATCHED' : 'WARNING';
+        } else if ((f.caution_mask >> ch) & 1) {
+          state = 'caution';
+          chip = 'CAUTION';
+        }
+        const [lo, hi] = t.range;
+        const x = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+        t.marker.style.left = (x * 100).toFixed(2) + '%';
+      }
+      setClass(t.marker, 'hidden', !valid);
+      if (state !== t.state) {
+        t.el.classList.remove('st-' + t.state);
+        t.el.classList.add('st-' + state);
+        t.state = state;
+      }
+      setText(t.chip, chip);
+    }
+  }
+}
+
+function fmtLim(x) {
+  return Number.isFinite(x) ? String(Math.round(x * 1000) / 1000) : 'off';
+}
+
+Object.assign(__rems_tiles, { TILE_ORDER, barRange, barZones, invalidReason, TileGrid });
+Object.freeze(__rems_tiles);
+}
+
+// ---- js/panels.js
+const __rems_panels = {};
+{
+// panels.js : fault annunciator and table, alarm views, event log, system health.
+const icd = __rems_icd;
+const { fmtNum } = __rems_store;
+const { h, setText, setClass, fmtUtcMs, fmtDev, fmtDur, toCsv, download, stamp } = __rems_ui;
+
+const SEV_CLASS = ['sev-info', 'sev-caution', 'sev-warning'];
+const sevChip = (sev) => h('span.chip.' + SEV_CLASS[sev], { text: icd.SEVERITY_NAME[sev] });
+const devS = (ms) => (ms === null || ms === undefined ? '' : (ms / 1000).toFixed(2));
+
+// ------------------------------------------------------------ fault lamps
+class FaultMatrix {
+  constructor(root, store) {
+    this.store = store;
+    this.lamps = [];
+    for (let bit = 0; bit < icd.FAULT_COUNT; bit++) {
+      const el = h('div.flamp.' + icd.FAULT_CLASS[bit].toLowerCase(), {
+        title: `bit ${bit} ${icd.FAULT_NAME[bit]} (${icd.FAULT_CLASS[bit].toLowerCase()})\n${icd.FAULT_DESC[bit]}`,
+      }, h('span.fl-bit', { text: String(bit).padStart(2, '0') }), h('span.fl-name', { text: icd.FAULT_NAME[bit] }));
+      root.append(el);
+      this.lamps.push(el);
+    }
+  }
+
+  update() {
+    const active = this.store.tlm ? this.store.tlm.fault_mask : 0;
+    const sticky = (this.store.health ? this.store.health.fault_sticky : 0) | this.store.faultSeen;
+    for (let bit = 0; bit < icd.FAULT_COUNT; bit++) {
+      const b = 1 << bit;
+      setClass(this.lamps[bit], 'on', (active & b) !== 0);
+      setClass(this.lamps[bit], 'sticky', !(active & b) && (sticky & b) !== 0);
+    }
+  }
+}
+
+class FaultTable {
+  constructor(root, store) {
+    this.store = store;
+    this.rows = [];
+    const tbody = h('tbody');
+    root.append(h('table.grid-table.fault-table',
+      h('thead', h('tr', ...['BIT', 'FAULT', 'CLASS', 'STATE', 'SETS', 'LAST SET t s', 'LAST CLEAR t s', 'DESCRIPTION'].map((x) => h('th', { text: x })))),
+      tbody));
+    for (let bit = 0; bit < icd.FAULT_COUNT; bit++) {
+      const cells = {
+        state: h('td.state'), sets: h('td.num'), set: h('td.num'), clr: h('td.num'),
+      };
+      const tr = h('tr', h('td.num', { text: String(bit) }), h('td.mono', { text: icd.FAULT_NAME[bit] }),
+        h('td', h('span.chip.' + (icd.FAULT_CLASS[bit] === 'WARNING' ? 'sev-warning' : 'sev-caution') + '.outline', { text: icd.FAULT_CLASS[bit] })),
+        cells.state, cells.sets, cells.set, cells.clr, h('td.desc', { text: icd.FAULT_DESC[bit] }));
+      tbody.append(tr);
+      this.rows.push({ tr, ...cells });
+    }
+    this.summary = root.parentElement.querySelector('.fault-summary');
+  }
+
+  update() {
+    const s = this.store;
+    const active = s.tlm ? s.tlm.fault_mask : 0;
+    const devSticky = s.health ? s.health.fault_sticky : 0;
+    let nAct = 0;
+    let nSticky = 0;
+    for (let bit = 0; bit < icd.FAULT_COUNT; bit++) {
+      const b = 1 << bit;
+      const r = this.rows[bit];
+      const st = s.faultStats[bit];
+      const on = (active & b) !== 0;
+      const sticky = !on && ((devSticky | s.faultSeen) & b) !== 0;
+      nAct += on ? 1 : 0;
+      nSticky += sticky ? 1 : 0;
+      setText(r.state, on ? 'ACTIVE' : sticky ? 'STICKY' : 'CLEAR');
+      setClass(r.tr, 'active', on);
+      setClass(r.tr, 'cls-warning', icd.FAULT_CLASS[bit] === 'WARNING');
+      setClass(r.tr, 'sticky', sticky);
+      setText(r.sets, st.count ? String(st.count) : '');
+      setText(r.set, devS(st.lastSetMs));
+      setText(r.clr, devS(st.lastClrMs));
+    }
+    if (this.summary) {
+      setText(this.summary, `${nAct} active, ${nSticky} sticky since boot. Sticky = device HEALTH.fault_sticky or seen by this console.`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------- alarms
+class ActiveAlarms {
+  constructor(root, store) {
+    this.root = root;
+    this.store = store;
+    this.key = '';
+  }
+
+  update() {
+    const s = this.store;
+    const open = [...s.openAlarms.values()].sort((a, b) => (b.cls === 'WARNING') - (a.cls === 'WARNING') || b.setMs - a.setMs);
+    const key = open.map((a) => a.key).join(',') + '|' + (s.tlm ? s.tlm.warning_mask : '');
+    if (!open.length) {
+      if (this.key !== 'none') this.root.replaceChildren(h('div.empty', { text: 'No active alarm or fault' }));
+      this.key = 'none';
+      return;
+    }
+    if (key !== this.key) {
+      this.root.replaceChildren(...open.map((a) => h('div.alarm-row', { dataset: { key: a.key } },
+        h('span.chip.' + (a.cls === 'WARNING' ? 'sev-warning' : 'sev-caution'), { text: a.type === 'FAULT' ? 'FAULT' : a.type }),
+        h('span.al-src', { text: a.source }),
+        h('span.al-val'),
+        h('span.al-since'))));
+      this.key = key;
+    }
+    for (const row of this.root.children) {
+      const a = s.openAlarms.get(row.dataset.key);
+      if (!a) continue;
+      const val = a.ch !== null && s.tlm ? fmtNum(s.tlm.values[a.ch], a.ch) + ' ' + a.unit : icd.FAULT_DESC[icd.FAULT[a.source]] ?? '';
+      setText(row.children[2], val);
+      setText(row.children[3], fmtDur((s.devMs - a.setMs) / 1000));
+    }
+  }
+}
+
+class AlarmHistory {
+  constructor(root, store) {
+    this.store = store;
+    this.tbody = h('tbody');
+    root.append(h('table.grid-table.alarm-table',
+      h('thead', h('tr', ...['#', 'TYPE', 'SOURCE', 'SET t s', 'VALUE', 'PEAK', 'CLEAR t s', 'DURATION', 'ACK t s'].map((x) => h('th', { text: x })))),
+      this.tbody));
+    this.ver = -1;
+  }
+
+  update() {
+    const s = this.store;
+    const list = s.alarms.slice(-300).reverse();
+    const sig = list.length + ':' + (list[0]?.id ?? 0) + ':' + list.filter((a) => a.clrMs === null).length + ':' + (s.lastAckDevMs ?? 0);
+    if (sig === this.ver && !s.openAlarms.size) return;
+    this.ver = sig;
+    const rows = list.map((a) => {
+      const open = a.clrMs === null;
+      const dur = ((open ? s.devMs : a.clrMs) - a.setMs) / 1000;
+      const v = (x) => (a.ch === null ? '' : fmtNum(x, a.ch) + ' ' + a.unit);
+      return h('tr' + (open ? '.open' : ''),
+        h('td.num', { text: String(a.id) }),
+        h('td', h('span.chip.' + (a.cls === 'WARNING' ? 'sev-warning' : 'sev-caution') + (open ? '' : '.outline'), { text: a.type })),
+        h('td.mono', { text: a.source }), h('td.num', { text: devS(a.setMs) }), h('td.num', { text: v(a.setValue) }),
+        h('td.num', { text: v(a.peak) }), h('td.num', { text: open ? 'ACTIVE' : devS(a.clrMs) }),
+        h('td.num', { text: fmtDur(dur) }), h('td.num', { text: devS(a.ackMs) }));
+    });
+    this.tbody.replaceChildren(...(rows.length ? rows : [h('tr', h('td.empty', { colspan: 9, text: 'No alarm recorded in this session' }))]));
+  }
+}
+
+// -------------------------------------------------------------- event log
+function eventCsv(events) {
+  return toCsv(
+    ['host_utc', 'device_t_s', 'source', 'severity', 'code', 'event', 'channel', 'value', 'text'],
+    events.map((e) => [
+      new Date(e.hostMs).toISOString(), fmtDev(e.devMs), e.src, icd.SEVERITY_NAME[e.sev],
+      e.code === null ? '' : '0x' + icd.hex(e.code, 4), e.name, e.chan, e.value, e.text,
+    ]),
+  );
+}
+
+class EventLog {
+  /**
+   * @param {HTMLElement} root container
+   * @param {object} opt {compact: bool, max: rows}
+   */
+  constructor(root, store, opt = {}) {
+    this.store = store;
+    this.compact = !!opt.compact;
+    this.max = opt.max ?? 400;
+    this.filter = { sev: [true, true, true], src: { DEV: true, HOST: true }, text: '' };
+    this.lastId = 0;
+    this.tbody = h('tbody');
+    const cols = this.compact ? ['DEVICE t s', 'SEV', 'EVENT', 'DETAIL'] : ['HOST UTC', 'DEVICE t s', 'SRC', 'SEV', 'CODE', 'EVENT', 'DETAIL'];
+    this.table = h('table.grid-table.event-table' + (this.compact ? '.compact' : ''),
+      h('thead', h('tr', ...cols.map((x) => h('th', { text: x })))), this.tbody);
+    root.append(this.table);
+    this.countEl = opt.countEl || null;
+  }
+
+  match(e) {
+    const f = this.filter;
+    if (!f.sev[e.sev] || !f.src[e.src]) return false;
+    if (f.text) {
+      const t = f.text.toLowerCase();
+      if (!(`${e.name} ${e.text} ${e.chan}`.toLowerCase().includes(t))) return false;
+    }
+    return true;
+  }
+
+  filtered() {
+    return this.store.events.filter((e) => this.match(e));
+  }
+
+  row(e) {
+    const tr = h('tr.' + SEV_CLASS[e.sev]);
+    if (this.compact) {
+      tr.append(h('td.num', { text: devS(e.devMs) }), h('td', sevChip(e.sev)), h('td.mono.ev-name', { text: e.name }), h('td.desc', { text: e.text }));
+    } else {
+      tr.append(h('td.num', { text: fmtUtcMs(e.hostMs) }), h('td.num', { text: fmtDev(e.devMs) }), h('td.mono', { text: e.src }),
+        h('td', sevChip(e.sev)), h('td.mono', { text: e.code === null ? '' : '0x' + icd.hex(e.code, 4) }),
+        h('td.mono.ev-name', { text: e.name }), h('td.desc', { text: e.text }));
+    }
+    return tr;
+  }
+
+  rebuild() {
+    const list = this.filtered().slice(-this.max).reverse();
+    this.tbody.replaceChildren(...list.map((e) => this.row(e)));
+    this.lastId = this.store.eventSeq;
+    this._count();
+  }
+
+  update() {
+    const s = this.store;
+    if (s.eventSeq === this.lastId) return;
+    if (s.eventSeq < this.lastId || !s.events.length) {
+      this.rebuild();
+      return;
+    }
+    const fresh = [];
+    for (let i = s.events.length - 1; i >= 0 && s.events[i].id > this.lastId; i--) {
+      if (this.match(s.events[i])) fresh.push(s.events[i]);
+      if (fresh.length >= this.max) break;
+    }
+    this.lastId = s.eventSeq;
+    if (!fresh.length) return;
+    const frag = document.createDocumentFragment();
+    for (const e of fresh) frag.append(this.row(e));
+    this.tbody.prepend(frag);
+    while (this.tbody.children.length > this.max) this.tbody.lastChild.remove();
+    this._count();
+  }
+
+  _count() {
+    if (this.countEl) setText(this.countEl, `${this.filtered().length} of ${this.store.events.length} events`);
+  }
+
+  exportCsv() {
+    download(`rems_events_${stamp()}.csv`, eventCsv(this.filtered()));
+  }
+}
+
+// ---------------------------------------------------------------- health
+function kv(label, id, extra = '') {
+  return h('div.kv' + extra, h('span.k', { text: label }), h('span.v', { 'data-id': id, text: '----' }));
+}
+
+class HealthPanel {
+  constructor(root, store, link) {
+    this.store = store;
+    this.link = link;
+    const bits = Object.keys(icd.BIT);
+    const rsts = Object.keys(icd.RST);
+    root.append(
+      h('div.health-grid',
+        h('section.card', h('h3', { text: 'PROCESSOR' }),
+          h('div.meter', h('div.meter-head', h('span', { text: 'CPU load' }), h('span.v', { 'data-id': 'cpu' })), h('div.meter-bar', h('div.meter-fill', { 'data-id': 'cpu-bar' }))),
+          kv('Loop overruns (100 Hz deadline)', 'overruns'), kv('Uptime', 'uptime'), kv('Boot count', 'boot'),
+          kv('VDDA (3.20 to 3.40 V)', 'vdda'), kv('ADS1220 rate per channel', 'ads'), kv('MAX31856 rate', 'tc')),
+        h('section.card', h('h3', { text: 'LINK' }),
+          kv('Device TX dropped', 'txdrop'), kv('Device RX errors (bad host frames)', 'rxerr'),
+          kv('Console RX errors (CRC, COBS, length)', 'hostrx'), kv('Sequence gaps (lost packets)', 'seqlost'),
+          kv('TLM rate (device time)', 'tlmrate'), kv('Packets received', 'packets'), kv('Last packet', 'lastpkt')),
+        h('section.card', h('h3', { text: 'NOR FLASH LOG' }),
+          h('div.meter', h('div.meter-head', h('span', { text: 'Log fill' }), h('span.v', { 'data-id': 'fill' })), h('div.meter-bar', h('div.meter-fill', { 'data-id': 'fill-bar' }))),
+          kv('Records in flash', 'records'), kv('Remaining at 100 Hz', 'remain'), kv('Recording', 'recording')),
+        h('section.card', h('h3', { text: 'BUILT IN TEST' }),
+          h('div.kv', h('span.k', { text: 'Result' }), h('span.v', { 'data-id': 'bit' })),
+          h('div.bit-list', ...bits.map((b) => h('div.bit-item', { 'data-bit': b },
+            h('span.bit-lamp'), h('span.bit-name', { text: b }), h('span.bit-desc', { text: icd.BIT_DESC[b] + ((icd.BIT[b] & icd.BIT_CRITICAL) ? ' (critical)' : '') }))))),
+        h('section.card', h('h3', { text: 'RESET CAUSE' }),
+          h('div.rst-list', ...rsts.map((r) => h('div.rst-item', { 'data-rst': r }, h('span.bit-lamp'), h('span.bit-name', { text: r }), h('span.bit-desc', { text: icd.RST_DESC[r] }))))),
+        h('section.card', h('h3', { text: 'IDENTITY (INFO)' }),
+          kv('ICD version', 'icd'), kv('Firmware', 'fw'), kv('Hardware', 'hw'), kv('Unique id', 'uid'), kv('Build', 'build'))));
+    this.v = Object.fromEntries([...root.querySelectorAll('[data-id]')].map((e) => [e.dataset.id, e]));
+    this.bitEls = Object.fromEntries([...root.querySelectorAll('[data-bit]')].map((e) => [e.dataset.bit, e]));
+    this.rstEls = Object.fromEntries([...root.querySelectorAll('[data-rst]')].map((e) => [e.dataset.rst, e]));
+  }
+
+  update() {
+    const s = this.store;
+    const hl = s.health;
+    const V = this.v;
+    const set = (id, txt) => setText(V[id], txt);
+    if (hl) {
+      set('cpu', (hl.cpu_load_permille / 10).toFixed(1) + ' %');
+      V['cpu-bar'].style.width = Math.min(100, hl.cpu_load_permille / 10) + '%';
+      setClass(V['cpu-bar'], 'hot', hl.cpu_load_permille > 800);
+      set('overruns', String(hl.loop_overruns));
+      setClass(V.overruns, 'bad', hl.loop_overruns > 0);
+      set('uptime', fmtDur(hl.uptime_s));
+      set('boot', String(hl.boot_count));
+      set('vdda', hl.vdda_v.toFixed(3) + ' V');
+      setClass(V.vdda, 'bad', !(hl.vdda_v >= 3.2 && hl.vdda_v <= 3.4));
+      set('ads', hl.ads_rate_hz + ' Hz');
+      set('tc', (hl.tc_rate_hz_x10 / 10).toFixed(1) + ' Hz');
+      set('txdrop', String(hl.tx_dropped));
+      setClass(V.txdrop, 'bad', hl.tx_dropped > 0);
+      set('rxerr', String(hl.rx_errors));
+      setClass(V.rxerr, 'bad', hl.rx_errors > 0);
+      set('fill', (hl.log_fill_permille / 10).toFixed(1) + ' %');
+      V['fill-bar'].style.width = Math.min(100, hl.log_fill_permille / 10) + '%';
+      setClass(V['fill-bar'], 'hot', hl.log_fill_permille > 900);
+      set('records', hl.log_records.toLocaleString('en-US'));
+      set('remain', fmtDur(Math.max(0, 522240 - hl.log_records) / 100));
+      const failed = icd.maskNames(hl.bit_result, icd.BIT);
+      set('bit', hl.bit_result === 0 ? 'PASS (0x00)' : `FAIL 0x${icd.hex(hl.bit_result)}: ${failed.join(' ')}`);
+      setClass(V.bit, 'bad', hl.bit_result !== 0);
+      setClass(V.bit, 'good', hl.bit_result === 0);
+      for (const [name, el] of Object.entries(this.bitEls)) {
+        const bad = (hl.bit_result & icd.BIT[name]) !== 0;
+        setClass(el, 'fail', bad);
+        setClass(el, 'pass', !bad);
+      }
+      for (const [name, el] of Object.entries(this.rstEls)) setClass(el, 'set', (hl.reset_cause & icd.RST[name]) !== 0);
+    }
+    const d = this.link.deframer.stats;
+    set('hostrx', `${d.crc + d.cobs + d.length + d.overflow}  (${d.crc} / ${d.cobs} / ${d.length + d.overflow})`);
+    setClass(V.hostrx, 'bad', d.crc + d.cobs + d.length + d.overflow > 0);
+    set('seqlost', String(s.seqLost));
+    set('tlmrate', s.tlm ? s.tlmRate().toFixed(1) + ' Hz' : '----');
+    set('packets', s.packets.toLocaleString('en-US'));
+    set('lastpkt', s.lastPacketHostMs ? fmtUtcMs(s.lastPacketHostMs) + ' UTC' : '----');
+    set('recording', s.tlm ? (s.tlm.mode === icd.MODE.RECORD ? 'YES (RECORD mode)' : 'no') : '----');
+    const inf = s.info;
+    if (inf) {
+      set('icd', `v${inf.icd_version}` + (inf.icd_version === icd.ICD_VERSION ? ' (matches console)' : ` (console is v${icd.ICD_VERSION})`));
+      setClass(V.icd, 'bad', inf.icd_version !== icd.ICD_VERSION);
+      set('fw', inf.fw.join('.'));
+      set('hw', inf.hw_rev === 0xff ? 'SIL (simulator, hw_rev 0xFF)' : `rev ${String.fromCharCode(65 + inf.hw_rev)} (hw_rev ${inf.hw_rev})`);
+      set('uid', inf.uid.map((u) => icd.hex(u, 8)).join(' '));
+      set('build', inf.build || '(empty)');
+    }
+  }
+}
+
+Object.assign(__rems_panels, { FaultMatrix, FaultTable, ActiveAlarms, AlarmHistory, eventCsv, EventLog, HealthPanel });
+Object.freeze(__rems_panels);
+}
+
+// ---- js/control.js
+const __rems_control = {};
+{
+// control.js : command panel, configuration panel, flash log download.
+//
+// Only ICD host commands exist here: mode MONITOR, RECORD or CAL, alarm ACK,
+// limits, calibration, log dump and erase, excitation on or off, BIT, save
+// config, ping, info and config requests. This console has no ignition,
+// valve, propellant or pressurisation controls, and the ICD defines none.
+const icd = __rems_icd;
+const { ACK_REASON } = __rems_link;
+const { h, $, setText, setClass, confirmDialog, toast, toCsv, download, stamp, fmtUtc } = __rems_ui;
+
+/** Send with user feedback (toast and event log). Returns the history entry. */
+async function sendCmd(link, cmdId, args = {}, text = '') {
+  try {
+    const e = await link.send(cmdId, args, text);
+    const ok = e.statusName === 'OK';
+    const what = `${e.name}${text ? ' ' + text : ''}`;
+    const rtt = e.rttMs !== null ? ` (${e.rttMs} ms)` : '';
+    if (ok) toast(`${what}: OK${rtt}`, 0);
+    else if (e.status !== null) toast(`${what} rejected by the device: ${e.statusName}${ACK_REASON[e.status] ? ', ' + ACK_REASON[e.status] : ''}${rtt}`, 1, 7000);
+    else toast(`${what}: ${e.statusName}`, 1, 7000);
+    return e;
+  } catch (err) {
+    toast(`${icd.CMD_NAME[cmdId]} not sent: ${err.message}`, 1);
+    return null;
+  }
+}
+
+const MODE_TEXT = {
+  [icd.MODE.MONITOR]: 'Acquisition, alarms and streaming. Logging to NOR flash stops if it was running.',
+  [icd.MODE.RECORD]: 'MONITOR plus 100 Hz logging to NOR flash.',
+  [icd.MODE.CAL]: 'MONITOR plus SET_CAL accepted. Alarm evaluation is inhibited and the master annunciator stays NORMAL while in CAL. Faults stay active.',
+};
+
+async function requestMode(link, store, mode) {
+  const cur = store.tlm ? icd.MODE_NAME[store.tlm.mode] : 'unknown';
+  const ok = await confirmDialog({
+    title: `Change mode to ${icd.MODE_NAME[mode]}`,
+    body: h('div', h('p', `Current mode: ${cur}. Requested: ${icd.MODE_NAME[mode]}.`), h('p.muted', MODE_TEXT[mode])),
+    confirm: `SET MODE ${icd.MODE_NAME[mode]}`,
+    danger: mode === icd.MODE.CAL,
+  });
+  if (ok) await sendCmd(link, icd.CMD.SET_MODE, { mode }, icd.MODE_NAME[mode]);
+}
+
+class CommandPanel {
+  constructor(root, link, store) {
+    this.link = link;
+    this.store = store;
+    const btn = (label, fn, cls = '') => h('button.cmd' + cls, { onclick: fn, type: 'button' }, label);
+    this.modeBtns = {};
+    for (const m of icd.SETTABLE_MODES) {
+      this.modeBtns[m] = btn(icd.MODE_NAME[m], () => requestMode(link, store, m), '.mode-btn');
+    }
+    this.btns = [];
+    const add = (b, cmdId) => {
+      b.dataset.cmd = String(cmdId);
+      this.btns.push(b);
+      return b;
+    };
+    Object.entries(this.modeBtns).forEach(([, b]) => add(b, icd.CMD.SET_MODE));
+    this.note = h('p.cmd-note');
+    this.histBody = h('tbody');
+    root.append(
+      h('div.cmd-groups',
+        h('section.card', h('h3', { text: 'MODE' }),
+          h('div.kv', h('span.k', { text: 'Device mode' }), h('span.v.big', { 'data-id': 'mode' }, '----')),
+          h('div.btn-row', ...Object.values(this.modeBtns)),
+          h('p.muted', { text: 'BOOT, BIT and SAFE are entered by the firmware only. SAFE exits only through a passing RUN_BIT.' })),
+        h('section.card', h('h3', { text: 'ALARMS' }),
+          h('div.btn-row', add(btn('ACK ALARMS', () => sendCmd(link, icd.CMD.ACK_ALARMS)), icd.CMD.ACK_ALARMS)),
+          h('p.muted', { text: 'Releases latched warnings whose condition is gone. Same as MASTER ACK (key A).' })),
+        h('section.card', h('h3', { text: 'SENSOR EXCITATION' }),
+          h('div.btn-row',
+            add(btn('EXCITATION ON', () => this.excitation(true)), icd.CMD.EXC_ENABLE),
+            add(btn('EXCITATION OFF', () => this.excitation(false)), icd.CMD.EXC_ENABLE)),
+          h('p.muted', { text: '5 V supply of the ratiometric sensors (TPS2051 switch). Off makes P1, P2, AIN3 and AIN4 invalid.' })),
+        h('section.card', h('h3', { text: 'DIAGNOSTICS' }),
+          h('div.btn-row',
+            add(btn('PING', () => sendCmd(link, icd.CMD.PING)), icd.CMD.PING),
+            add(btn('GET INFO', () => sendCmd(link, icd.CMD.GET_INFO)), icd.CMD.GET_INFO),
+            add(btn('RUN BIT', () => this.runBit()), icd.CMD.RUN_BIT))),
+        h('section.card', h('h3', { text: 'CONFIGURATION' }),
+          h('div.btn-row',
+            add(btn('GET CONFIG', () => sendCmd(link, icd.CMD.GET_CONFIG)), icd.CMD.GET_CONFIG),
+            add(btn('SAVE CONFIG', () => saveConfig(link)), icd.CMD.SAVE_CONFIG)),
+          h('p.muted', { text: 'Limits and calibration are edited on the CONFIG page.' })),
+        h('section.card', h('h3', { text: 'FLASH LOG' }),
+          h('div.btn-row', add(btn('ERASE LOG', () => this.erase(), '.danger'), icd.CMD.LOG_ERASE)),
+          h('p.muted', { text: 'Erases every log record in NOR flash. Download first.' }))),
+      h('section.card.safety', h('h3', { text: 'SCOPE' }),
+        h('p', { text: 'This console monitors only. It has no ignition, valve, propellant or pressurisation controls; the ICD defines no such command. Every command above gets exactly one ACK from the device.' })),
+      this.note);
+    this.modeEl = root.querySelector('[data-id="mode"]');
+    const histRoot = $('#cmd-history');
+    histRoot.append(h('table.grid-table.cmd-table',
+      h('thead', h('tr', ...['SEQ', 'COMMAND', 'ARGS', 'SENT UTC', 'ACK', 'RTT ms'].map((x) => h('th', { text: x })))), this.histBody));
+    link.onChange(() => this.renderHistory());
+    this.renderHistory();
+  }
+
+  async excitation(on) {
+    const ok = await confirmDialog({
+      title: `Sensor excitation ${on ? 'ON' : 'OFF'}`,
+      body: on ? 'Enable the 5 V excitation of the ratiometric sensors.' : 'Disable the 5 V excitation. P1, P2, AIN3 and AIN4 become invalid and VEXC drops.',
+      confirm: on ? 'EXCITATION ON' : 'EXCITATION OFF',
+    });
+    if (ok) await sendCmd(this.link, icd.CMD.EXC_ENABLE, { enable: on ? 1 : 0 }, on ? 'ON' : 'OFF');
+  }
+
+  async runBit() {
+    const ok = await confirmDialog({
+      title: 'Run built in test',
+      body: 'Runs the BIT. A critical failure puts the unit in SAFE mode; a pass exits SAFE.',
+      confirm: 'RUN BIT',
+    });
+    if (ok) await sendCmd(this.link, icd.CMD.RUN_BIT);
+  }
+
+  async erase() {
+    const n = this.store.health ? this.store.health.log_records.toLocaleString('en-US') : 'all';
+    const ok = await confirmDialog({
+      title: 'Erase the flash log',
+      body: h('div', h('p', `This erases ${n} log records in NOR flash. It cannot be undone.`),
+        h('p.muted', 'Sends LOG_ERASE with the magic word 0x45524153 ("ERAS").')),
+      confirm: 'ERASE LOG', danger: true, typeToConfirm: 'ERASE',
+    });
+    if (ok) await sendCmd(this.link, icd.CMD.LOG_ERASE, { magic: icd.ERASE_MAGIC });
+  }
+
+  renderHistory() {
+    const rows = this.link.history.slice(0, 60).map((e) => h('tr',
+      h('td.num', { text: String(e.seq) }), h('td.mono', { text: e.name }), h('td.mono', { text: e.text || '' }),
+      h('td.num', { text: fmtUtc(e.sentMs) }),
+      h('td', h('span.chip.' + (e.statusName === 'OK' ? 'sev-ok' : e.statusName === 'PENDING' ? 'sev-info' : 'sev-caution'), {
+        text: e.status > 0 ? `REJECTED ${e.statusName}` : e.statusName,
+        title: e.status > 0 ? `Rejected by the device: ${ACK_REASON[e.status] ?? e.statusName}` : '',
+      })),
+      h('td.num', { text: e.rttMs === null ? '' : String(e.rttMs) })));
+    this.histBody.replaceChildren(...(rows.length ? rows : [h('tr', h('td.empty', { colspan: 6, text: 'No command sent in this session' }))]));
+  }
+
+  update() {
+    const can = this.link.canCommand;
+    const mode = this.store.tlm ? this.store.tlm.mode : null;
+    for (const b of this.btns) {
+      const id = Number(b.dataset.cmd);
+      const safeBlock = mode === icd.MODE.SAFE && !icd.SAFE_ALLOWED.includes(id);
+      b.disabled = !can || safeBlock;
+    }
+    for (const [m, b] of Object.entries(this.modeBtns)) setClass(b, 'current', Number(m) === mode);
+    setText(this.modeEl, mode === null ? '----' : icd.MODE_NAME[mode]);
+    setText(this.note, commandNote(this.link, mode));
+    setClass(this.note, 'ok', this.link.canCommand && mode !== icd.MODE.SAFE);
+  }
+}
+
+function commandNote(link, mode) {
+  if (!link.transport) return 'Commands disabled: not connected.';
+  if (link.transport.readOnly) return 'Commands disabled: the source is a replay (read only).';
+  if (!link.canCommand) return `Commands disabled: link ${link.state}.`;
+  if (mode === icd.MODE.SAFE) return 'SAFE mode: only GET INFO, GET CONFIG, PING, RUN BIT and LOG DUMP are accepted.';
+  return 'Commands enabled.';
+}
+
+async function saveConfig(link) {
+  const ok = await confirmDialog({
+    title: 'Save configuration to flash',
+    body: 'Persists the current limits and calibration of all channels in the A/B config slots. Clears CFG_DEFAULT.',
+    confirm: 'SAVE CONFIG',
+  });
+  if (ok) await sendCmd(link, icd.CMD.SAVE_CONFIG);
+}
+
+// ---------------------------------------------------------------- config
+const num = (x, d = 4) => (Number.isFinite(x) ? String(Math.round(x * 10 ** d) / 10 ** d) : 'off');
+
+/** Parse a limit input: blank or "off" = disabled (NaN). Throws on junk. */
+function parseLimit(s) {
+  const t = String(s ?? '').trim().toLowerCase();
+  if (t === '' || t === 'off' || t === 'nan') return NaN;
+  const v = Number(t);
+  if (!Number.isFinite(v)) throw new Error(`"${s}" is not a number`);
+  return v;
+}
+
+/** Ordering rule for enabled limits: wl <= cl < ch <= wh. Returns an error string or ''. */
+function checkLimits({ caution_lo: cl, caution_hi: chh, warning_lo: wl, warning_hi: wh }) {
+  const f = Number.isFinite;
+  if (f(wl) && f(cl) && wl > cl) return 'warning low must be at or below caution low';
+  if (f(chh) && f(wh) && chh > wh) return 'caution high must be at or below warning high';
+  if (f(cl) && f(chh) && cl >= chh) return 'caution low must be below caution high';
+  if (f(wl) && f(wh) && wl >= wh) return 'warning low must be below warning high';
+  if (f(cl) && f(wh) && cl >= wh) return 'caution low must be below warning high';
+  if (f(wl) && f(chh) && wl >= chh) return 'warning low must be below caution high';
+  return '';
+}
+
+class ConfigPanel {
+  constructor(root, link, store) {
+    this.link = link;
+    this.store = store;
+    this.sel = 0;
+    this.tbody = h('tbody');
+    const cols = ['CH', 'NAME', 'UNIT', 'EN', 'ALM', 'GAIN', 'OFFSET', 'CAUT LO', 'CAUT HI', 'WARN LO', 'WARN HI', 'HYST', 'PERSIST', 'STALE ms', 'SOURCE', ''];
+    root.append(h('div.cfg-table-wrap', h('table.grid-table.cfg-table', h('thead', h('tr', ...cols.map((c) => h('th', { text: c })))), this.tbody)));
+    const inp = (id, ph) => h('input.num-in', { id, type: 'text', inputmode: 'decimal', placeholder: ph, autocomplete: 'off', spellcheck: 'false' });
+    this.ed = {
+      title: h('h3'),
+      cl: inp('ed-cl', 'off'), chh: inp('ed-ch', 'off'), wl: inp('ed-wl', 'off'), wh: inp('ed-wh', 'off'),
+      gain: inp('ed-gain', 'gain'), offset: inp('ed-offset', 'offset'),
+      limMsg: h('p.msg'), calMsg: h('p.msg'),
+      sendLim: h('button.cmd', { type: 'button', onclick: () => this.sendLimits() }, 'SEND SET_LIMITS'),
+      sendCal: h('button.cmd', { type: 'button', onclick: () => this.sendCal() }, 'SEND SET_CAL'),
+      revert: h('button.cmd.ghost', { type: 'button', onclick: () => this.load(this.sel) }, 'REVERT'),
+    };
+    const E = this.ed;
+    const field = (label, el) => h('label.field', h('span', { text: label }), el);
+    const editor = h('div.cfg-editor',
+      h('section.card', E.title,
+        h('div.lim-grid', field('Warning low', E.wl), field('Caution low', E.cl), field('Caution high', E.chh), field('Warning high', E.wh)),
+        h('p.muted', { text: 'Blank or "off" disables a limit (sent as NaN). Order: warning low <= caution low < caution high <= warning high.' }),
+        h('div.btn-row', E.sendLim, E.revert), E.limMsg),
+      h('section.card', h('h3', { text: 'CALIBRATION  eng = gain x raw + offset' }),
+        h('div.lim-grid.two', field('Gain', E.gain), field('Offset', E.offset)),
+        h('p.muted.cal-rule', { text: 'SET_CAL is accepted only in CAL mode.' }),
+        h('div.btn-row', E.sendCal), E.calMsg),
+      h('section.card', h('h3', { text: 'DEVICE CONFIG' }),
+        h('div.btn-row',
+          h('button.cmd', { type: 'button', dataset: { cmd: String(icd.CMD.GET_CONFIG) }, onclick: () => sendCmd(link, icd.CMD.GET_CONFIG) }, 'GET CONFIG'),
+          h('button.cmd', { type: 'button', dataset: { cmd: String(icd.CMD.SAVE_CONFIG) }, onclick: () => saveConfig(link) }, 'SAVE CONFIG')),
+        h('p.muted', { 'data-id': 'cfg-src' }),
+        h('p.cmd-note', { 'data-id': 'cfg-cmd-note' })));
+    root.append(editor);
+    this.cmdNoteEl = editor.querySelector('[data-id="cfg-cmd-note"]');
+    this.srcEl = editor.querySelector('[data-id="cfg-src"]');
+    this.cmdBtns = [...editor.querySelectorAll('[data-cmd]')];
+    store.on('config', () => { this.dirty = true; });
+    this.render();
+    this.load(0);
+  }
+
+  render() {
+    const s = this.store;
+    const rows = s.config.map((c, ch) => h('tr' + (ch === this.sel ? '.selected' : ''), { onclick: () => this.load(ch) },
+      h('td.num', { text: String(ch) }), h('td.mono', { text: s.label(ch) }), h('td.mono', { text: s.unit(ch) }),
+      h('td', { text: c.flags & 1 ? 'yes' : 'no' }), h('td', { text: c.flags & 2 ? 'yes' : 'no' }),
+      h('td.num', { text: num(c.gain, 5) }), h('td.num', { text: num(c.offset, 5) }),
+      h('td.num.lim-c', { text: num(c.caution_lo) }), h('td.num.lim-c', { text: num(c.caution_hi) }),
+      h('td.num.lim-w', { text: num(c.warning_lo) }), h('td.num.lim-w', { text: num(c.warning_hi) }),
+      h('td.num', { text: num(c.hysteresis) }), h('td.num', { text: String(c.persist) }), h('td.num', { text: String(c.stale_ms) }),
+      h('td', h('span.chip' + (s.configFromDevice[ch] ? '.sev-ok' : '.outline.sev-info'), { text: s.configFromDevice[ch] ? 'DEVICE' : 'ICD DEFAULT' })),
+      h('td', h('button.mini', { type: 'button', onclick: (e) => { e.stopPropagation(); this.load(ch); } }, 'EDIT'))));
+    this.tbody.replaceChildren(...rows);
+    const n = s.configFromDevice.filter(Boolean).length;
+    setText(this.srcEl, n === 14 ? 'All 14 channels reported by the device (CONFIG).' : `${n} of 14 channels reported by the device; others show ICD defaults. Use GET CONFIG.`);
+    this.dirty = false;
+  }
+
+  load(ch) {
+    this.sel = ch;
+    const c = this.store.config[ch];
+    const E = this.ed;
+    E.title.textContent = `LIMITS  ch ${ch}  ${this.store.label(ch)}  (${this.store.unit(ch)})`;
+    const v = (x) => (Number.isFinite(x) ? String(Math.round(x * 1e4) / 1e4) : '');
+    E.cl.value = v(c.caution_lo); E.chh.value = v(c.caution_hi); E.wl.value = v(c.warning_lo); E.wh.value = v(c.warning_hi);
+    E.gain.value = String(Math.round(c.gain * 1e6) / 1e6); E.offset.value = String(Math.round(c.offset * 1e6) / 1e6);
+    E.limMsg.textContent = '';
+    E.calMsg.textContent = '';
+    this.render();
+  }
+
+  async sendLimits() {
+    const E = this.ed;
+    let lim;
+    try {
+      lim = { ch: this.sel, caution_lo: parseLimit(E.cl.value), caution_hi: parseLimit(E.chh.value), warning_lo: parseLimit(E.wl.value), warning_hi: parseLimit(E.wh.value) };
+    } catch (e) {
+      E.limMsg.textContent = e.message;
+      return;
+    }
+    const err = checkLimits(lim);
+    if (err) {
+      E.limMsg.textContent = err;
+      return;
+    }
+    const label = this.store.label(this.sel);
+    const ok = await confirmDialog({
+      title: `Set limits of ${label}`,
+      body: h('div', h('p', `Caution ${num(lim.caution_lo)} to ${num(lim.caution_hi)}, warning ${num(lim.warning_lo)} to ${num(lim.warning_hi)} ${this.store.unit(this.sel)}.`),
+        h('p.muted', 'Takes effect at once in RAM. SAVE CONFIG persists it.')),
+      confirm: 'SEND SET_LIMITS',
+    });
+    if (!ok) return;
+    const e = await sendCmd(this.link, icd.CMD.SET_LIMITS, lim, label);
+    E.limMsg.textContent = e ? `ACK ${e.statusName}` : 'not sent';
+    if (e && e.statusName === 'OK') sendCmd(this.link, icd.CMD.GET_CONFIG);
+  }
+
+  async sendCal() {
+    const E = this.ed;
+    const gain = Number(E.gain.value);
+    const offset = Number(E.offset.value);
+    if (!Number.isFinite(gain) || !Number.isFinite(offset) || E.gain.value.trim() === '' || E.offset.value.trim() === '') {
+      E.calMsg.textContent = 'gain and offset must be numbers';
+      return;
+    }
+    if (gain === 0) {
+      E.calMsg.textContent = 'gain must not be zero';
+      return;
+    }
+    const label = this.store.label(this.sel);
+    const ok = await confirmDialog({
+      title: `Set calibration of ${label}`,
+      body: `eng = ${gain} x raw + ${offset}`,
+      confirm: 'SEND SET_CAL',
+    });
+    if (!ok) return;
+    const e = await sendCmd(this.link, icd.CMD.SET_CAL, { ch: this.sel, gain, offset }, label);
+    E.calMsg.textContent = e ? `ACK ${e.statusName}` : 'not sent';
+    if (e && e.statusName === 'OK') sendCmd(this.link, icd.CMD.GET_CONFIG);
+  }
+
+  update() {
+    if (this.dirty) {
+      this.render();
+      if (!document.activeElement?.classList.contains('num-in')) this.load(this.sel);
+    }
+    const can = this.link.canCommand;
+    const mode = this.store.tlm ? this.store.tlm.mode : null;
+    const safe = mode === icd.MODE.SAFE;
+    this.ed.sendLim.disabled = !can || safe;
+    this.ed.sendCal.disabled = !can || mode !== icd.MODE.CAL;
+    for (const b of this.cmdBtns) b.disabled = !can || (safe && !icd.SAFE_ALLOWED.includes(Number(b.dataset.cmd)));
+    const calRule = this.ed.calMsg.parentElement.querySelector('.cal-rule');
+    setText(calRule, mode === icd.MODE.CAL ? 'Device is in CAL mode: SET_CAL accepted.'
+      : `SET_CAL is accepted only in CAL mode (device mode: ${mode === null ? 'unknown' : icd.MODE_NAME[mode]}).`);
+    setClass(calRule, 'warn-text', mode !== icd.MODE.CAL);
+    setText(this.cmdNoteEl, commandNote(this.link, mode));
+    setClass(this.cmdNoteEl, 'ok', can && !safe);
+  }
+}
+
+// ------------------------------------------------------------- log dump
+function logCsv(records) {
+  return toCsv(
+    ['index', 't_ms', 'session', 'mode', 'master', 'fault_mask', 'tc1_degC', 'tc2_degC', 'ain1', 'ain2', 'ain3', 'ain4', 'vbus_V', 'ibus_A', 'cj1_degC', 'crc_ok'],
+    records.map((r) => [r.index, r.t_ms, r.session, icd.MODE_NAME[r.mode] ?? r.mode, icd.MASTER_NAME[r.master] ?? r.master,
+      '0x' + icd.hex(r.fault_mask, 8), r.tc1, r.tc2, r.ain[0], r.ain[1], r.ain[2], r.ain[3], r.vbus, r.ibus, r.cj1, r.crc_ok ? 1 : 0]),
+  );
+}
+
+class LogDump {
+  constructor(root, link, store) {
+    this.link = link;
+    this.store = store;
+    this.job = null;
+    this.first = h('input.num-in', { type: 'text', inputmode: 'numeric', value: '0' });
+    this.count = h('input.num-in', { type: 'text', inputmode: 'numeric', placeholder: 'records' });
+    this.btn = h('button.cmd', { type: 'button', dataset: { cmd: String(icd.CMD.LOG_DUMP) }, onclick: () => this.start() }, 'DOWNLOAD CSV');
+    this.cancelBtn = h('button.cmd.ghost', { type: 'button', onclick: () => this.finish('cancelled') }, 'STOP');
+    this.bar = h('div.meter-fill');
+    this.msg = h('p.msg');
+    root.append(h('h3', { text: 'FLASH LOG DOWNLOAD (LOG_DUMP to CSV)' }),
+      h('div.lim-grid.two', h('label.field', h('span', { text: 'First record' }), this.first), h('label.field', h('span', { text: 'Count' }), this.count)),
+      h('div.btn-row', this.btn, this.cancelBtn),
+      h('div.meter', h('div.meter-bar', this.bar)), this.msg,
+      h('p.muted', { text: 'The device paces LOG_DATA (7 records each, at most 4 per 10 ms), about 2800 records per second, so TLM keeps flowing.' }));
+    store.on('logdata', (f) => this.onData(f));
+  }
+
+  async start() {
+    const first = Number(this.first.value || 0);
+    const total = this.store.health ? this.store.health.log_records : 0;
+    const count = Number(this.count.value || total);
+    if (!Number.isInteger(first) || first < 0 || !Number.isInteger(count) || count <= 0) {
+      this.msg.textContent = 'first and count must be positive integers';
+      return;
+    }
+    this.job = { first, count, recs: [], erased: 0, bad: 0, lastMs: Date.now(), t0: Date.now() };
+    this.msg.textContent = `requesting ${count} records from ${first}`;
+    const e = await sendCmd(this.link, icd.CMD.LOG_DUMP, { first_index: first, count }, `${first}+${count}`);
+    if (!e || e.statusName !== 'OK') {
+      this.finish(e ? `refused: ${e.statusName}` : 'not sent');
+      return;
+    }
+    this.watch = setInterval(() => {
+      if (this.job && Date.now() - this.job.lastMs > 3000) this.finish('stream stopped');
+    }, 500);
+  }
+
+  onData(f) {
+    const j = this.job;
+    if (!j) return;
+    j.lastMs = Date.now();
+    f.records.forEach((r, i) => {
+      if (r.erased) j.erased++;
+      else {
+        if (!r.crc_ok) j.bad++;
+        j.recs.push({ index: f.first_index + i, ...r });
+      }
+    });
+    const got = j.recs.length + j.erased;
+    this.bar.style.width = Math.min(100, (100 * got) / j.count) + '%';
+    const rate = got / Math.max(0.1, (Date.now() - j.t0) / 1000);
+    this.msg.textContent = `${got} of ${j.count} records, ${rate.toFixed(0)} per s, CRC errors ${j.bad}, erased ${j.erased}`;
+    if (got >= j.count) this.finish('complete');
+  }
+
+  finish(why) {
+    const j = this.job;
+    clearInterval(this.watch);
+    this.job = null;
+    if (!j) return;
+    if (j.recs.length) {
+      download(`rems_log_${j.first}_${j.recs.length}_${stamp()}.csv`, logCsv(j.recs));
+    }
+    this.msg.textContent = `${why}: ${j.recs.length} records saved, ${j.erased} erased, ${j.bad} CRC errors`;
+    toast(`Log download ${why}: ${j.recs.length} records`, why === 'complete' ? 0 : 1);
+  }
+
+  update() {
+    const can = this.link.canCommand;
+    this.btn.disabled = !can || !!this.job;
+    this.cancelBtn.disabled = !this.job;
+    if (!this.count.value && this.store.health && document.activeElement !== this.count) {
+      this.count.placeholder = `${this.store.health.log_records} (all)`;
+    }
+  }
+}
+
+Object.assign(__rems_control, { sendCmd, requestMode, CommandPanel, commandNote, saveConfig, parseLimit, checkLimits, ConfigPanel, logCsv, LogDump });
+Object.freeze(__rems_control);
+}
+
+// ---- js/app.js
+{
+// app.js : REMS ground console bootstrap, top bar, pages, render loop.
+const icd = __rems_icd;
+const { TelemetryStore, fmtNum } = __rems_store;
+const { Link } = __rems_link;
+const { StripChart } = __rems_chart;
+const { SerialTransport, BridgeTransport, ReplayTransport } = __rems_transports;
+const { TileGrid } = __rems_tiles;
+const { FaultMatrix, FaultTable, ActiveAlarms, AlarmHistory, EventLog, HealthPanel } = __rems_panels;
+const { CommandPanel, ConfigPanel, LogDump, sendCmd } = __rems_control;
+const { $, $$, setText, setClass, fmtUtc, fmtMet, initDialog, toast, download, stamp, reducedMotion } = __rems_ui;
+
+const DEMO_URL = 'recordings/demo_faults.rems';
+const LINK_STALE_MS = 1000;
+const C1 = '#338ced';
+const C2 = '#e24d8b';
+const DASH = [6, 4];
+
+const store = new TelemetryStore({ seconds: 600 });
+const link = new Link(store);
+const state = {
+  page: 'monitor',
+  windowSec: 30,
+  bridgeStatus: null,
+  replay: null,
+  unackedWarning: false,
+  lastMaster: null,
+  lastWarnMask: 0,
+  lastWarnFaults: 0,
+  reduced: reducedMotion(),
+};
+const WARNING_FAULT_MASK = icd.FAULT_CLASS.reduce((m, c, b) => (c === 'WARNING' ? m | (1 << b) : m), 0);
+
+// ------------------------------------------------------------ build UI
+initDialog();
+const tiles = new TileGrid($('#tiles'), store);
+const charts = [
+  new StripChart($('#chart-temp'), {
+    layout: 'shared', minSpan: 10, limitCh: icd.CH.TC1,
+    series: [{ ch: 0, color: C1 }, { ch: 1, color: C2 }, { ch: 11, color: C1, dash: DASH }, { ch: 12, color: C2, dash: DASH }],
+  }),
+  new StripChart($('#chart-press'), {
+    layout: 'shared', minSpan: 10, limitCh: icd.CH.AIN1,
+    series: [{ ch: 2, color: C1 }, { ch: 3, color: C2 }, { ch: 4, color: C1, dash: DASH }, { ch: 5, color: C2, dash: DASH }],
+  }),
+  new StripChart($('#chart-power'), {
+    layout: 'lanes',
+    series: [
+      { ch: 6, color: C1, minSpan: 0.5 }, { ch: 7, color: C1, minSpan: 0.02 }, { ch: 8, color: C1, minSpan: 0.2 },
+      { ch: 9, color: C1, minSpan: 0.05 }, { ch: 10, color: C1, minSpan: 0.05 },
+    ],
+  }),
+];
+const faultMatrix = new FaultMatrix($('#fault-matrix'), store);
+const activeAlarms = new ActiveAlarms($('#active-alarms'), store);
+const recentEvents = new EventLog($('#recent-events'), store, { compact: true, max: 60 });
+const faultTable = new FaultTable($('#fault-table'), store);
+const alarmHistory = new AlarmHistory($('#alarm-history'), store);
+const eventLog = new EventLog($('#event-log'), store, { max: 500, countEl: $('#ev-count') });
+const health = new HealthPanel($('#health'), store, link);
+const commands = new CommandPanel($('#commands'), link, store);
+const config = new ConfigPanel($('#config'), link, store);
+const logDump = new LogDump($('#logdump'), link, store);
+
+const pages = {
+  monitor: [faultMatrix, activeAlarms, recentEvents],
+  faults: [faultTable, alarmHistory],
+  events: [eventLog],
+  system: [health],
+  command: [commands, logDump],
+  config: [config],
+};
+
+// --------------------------------------------------------------- pages
+function showPage(name) {
+  if (!pages[name]) return;
+  state.page = name;
+  for (const t of $$('.tab')) {
+    const on = t.dataset.page === name;
+    setClass(t, 'active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  for (const p of $$('.page')) setClass(p, 'active', p.id === 'page-' + name);
+  if (name === 'events') eventLog.rebuild();
+  updatePanels(true);
+  for (const c of charts) c.ranges.clear();
+}
+for (const t of $$('.tab')) t.addEventListener('click', () => showPage(t.dataset.page));
+for (const b of $$('[data-goto]')) b.addEventListener('click', () => showPage(b.dataset.goto));
+
+for (const b of $$('#win-seg button')) {
+  b.addEventListener('click', () => {
+    state.windowSec = Number(b.dataset.win);
+    for (const x of $$('#win-seg button')) setClass(x, 'active', x === b);
+    for (const c of charts) {
+      c.ranges.clear();
+      c.dirty = true; // redraw even when no new data arrives (paused or ended replay)
+    }
+  });
+}
+
+// event log filters
+for (const c of $$('#page-events input[type=checkbox]')) {
+  c.addEventListener('change', () => {
+    if (c.dataset.sev !== undefined) eventLog.filter.sev[Number(c.dataset.sev)] = c.checked;
+    else eventLog.filter.src[c.dataset.src] = c.checked;
+    eventLog.rebuild();
+  });
+}
+$('#ev-search').addEventListener('input', (e) => {
+  eventLog.filter.text = e.target.value.trim();
+  eventLog.rebuild();
+});
+$('#ev-export').addEventListener('click', () => eventLog.exportCsv());
+
+// ------------------------------------------------------------ master ACK
+async function masterAck() {
+  state.unackedWarning = false;
+  store.markHostAck();
+  updateTop();
+  if (link.canCommand) {
+    await sendCmd(link, icd.CMD.ACK_ALARMS);
+  } else {
+    toast(link.transport ? 'Acknowledged on this console only: the source is read only.' : 'Acknowledged on this console only: not connected.', 0);
+    store.hostEvent(0, 'MASTER ACK', 'Console side acknowledge (no command link)');
+  }
+}
+$('#ack-btn').addEventListener('click', masterAck);
+
+store.on('tlm', (f) => {
+  const newWarnBits = f.warning_mask & ~state.lastWarnMask;
+  const wf = f.fault_mask & WARNING_FAULT_MASK;
+  const newWarnFaults = wf & ~state.lastWarnFaults;
+  if ((f.master === icd.MASTER.WARNING && state.lastMaster !== icd.MASTER.WARNING) || newWarnBits || newWarnFaults) {
+    if (f.master === icd.MASTER.WARNING) state.unackedWarning = true;
+  }
+  if (f.master !== icd.MASTER.WARNING) state.unackedWarning = false;
+  state.lastMaster = f.master;
+  state.lastWarnMask = f.warning_mask;
+  state.lastWarnFaults = wf;
+});
+
+// ---------------------------------------------------------- keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || $('#dlg').open) return;
+  if (e.key === 'a' || e.key === 'A') {
+    e.preventDefault();
+    masterAck();
+  } else if (/^[1-6]$/.test(e.key)) {
+    showPage(Object.keys(pages)[Number(e.key) - 1]);
+  } else if (e.key === ' ' && state.replay) {
+    e.preventDefault();
+    toggleReplay();
+  }
+});
+
+// -------------------------------------------------------- connections
+async function connect(transport) {
+  try {
+    await link.connect(transport);
+  } catch (e) {
+    if (e && e.name !== 'NotFoundError') toast(`${transport.label}: ${e.message}`, 1);
+    return false;
+  }
+  state.replay = transport.kind === 'replay' ? transport : null;
+  state.unackedWarning = false;
+  state.lastMaster = null;
+  state.lastWarnMask = 0;
+  state.lastWarnFaults = 0;
+  for (const c of charts) c.ranges.clear();
+  eventLog.rebuild();
+  recentEvents.rebuild();
+  config.render();
+  tiles.layoutBars();
+  setupReplayBar();
+  return true;
+}
+
+async function startReplay(bytes, name, opts = {}) {
+  const r = new ReplayTransport(bytes, name);
+  r.setSpeed(opts.speed ?? 1);
+  if (!(await connect(r))) return null;
+  r.onProgress = updateReplayBar;
+  if (opts.autoplay !== false) r.play();
+  updateReplayBar(r);
+  return r;
+}
+
+async function loadUrl(url, opts) {
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return startReplay(new Uint8Array(await res.arrayBuffer()), url.split('/').pop(), opts);
+}
+
+$('#btn-serial').addEventListener('click', () => {
+  if (!SerialTransport.supported()) {
+    toast('Web Serial is not available in this browser. Use Chromium or Edge, or the bridge.', 1, 6000);
+    return;
+  }
+  connect(new SerialTransport());
+});
+$('#btn-bridge').addEventListener('click', async () => {
+  const st = await BridgeTransport.probe();
+  if (!st) {
+    toast('No bridge found at this address.', 1);
+    return;
+  }
+  state.bridgeStatus = st;
+  connect(new BridgeTransport('', st));
+});
+$('#file-in').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  await startReplay(new Uint8Array(await f.arrayBuffer()), f.name);
+  e.target.value = '';
+});
+$('#btn-demo').addEventListener('click', async () => {
+  try {
+    await loadUrl(DEMO_URL, { speed: 1 });
+  } catch (err) {
+    toast(`Demo not loadable here (${err.message}). Use OPEN .REMS and pick dashboard/recordings/demo_faults.rems.`, 1, 7000);
+  }
+});
+$('#btn-disconnect').addEventListener('click', async () => {
+  await link.disconnect();
+  state.replay = null;
+  setupReplayBar();
+});
+$('#btn-capture').addEventListener('click', () => {
+  const b = link.captureBlob();
+  if (b && b.size) download(`${stamp()}.rems`, b, 'application/octet-stream');
+  else toast('Nothing captured yet.', 0);
+});
+
+// --------------------------------------------------------------- replay
+function setupReplayBar() {
+  $('#replay-bar').hidden = !state.replay;
+  $('#hint').hidden = !!link.transport;
+  if (state.replay) {
+    setText($('#rp-name'), state.replay.name);
+    updateReplayBar(state.replay);
+  }
+}
+
+function toggleReplay() {
+  const r = state.replay;
+  if (!r) return;
+  if (r.playing) r.pause();
+  else if (r.ended) restartReplay();
+  else r.play();
+}
+
+async function restartReplay() {
+  const r = state.replay;
+  if (!r) return;
+  await startReplay(r.bytes, r.name, { speed: r.speed });
+}
+
+function updateReplayBar(r) {
+  if (r !== state.replay) return;
+  setText($('#rp-play'), r.playing ? 'PAUSE' : r.ended ? 'REPLAY' : 'PLAY');
+  $('#rp-fill').style.width = (r.progress * 100).toFixed(2) + '%';
+  setText($('#rp-pos'), `${(Math.min(r.clockMs, r.durationMs) / 1000).toFixed(1)} / ${(r.durationMs / 1000).toFixed(1)} s`);
+  for (const b of $$('#rp-speed button')) setClass(b, 'active', Number(b.dataset.speed) === r.speed);
+}
+$('#rp-play').addEventListener('click', toggleReplay);
+$('#rp-restart').addEventListener('click', restartReplay);
+for (const b of $$('#rp-speed button')) b.addEventListener('click', () => state.replay?.setSpeed(Number(b.dataset.speed)));
+
+// --------------------------------------------------------------- top bar
+const top = {
+  lamp: $('#link-lamp'), linkText: $('#link-text'), linkSub: $('#link-sub'), src: $('#source-text'), srcSub: $('#source-sub'),
+  mode: $('#mode-text'), modeSub: $('#mode-sub'), master: $('#master'), masterText: $('#master-text'), masterSub: $('#master-sub'),
+  ack: $('#ack-btn'), recNor: $('#rec-nor'), recCap: $('#rec-cap'), recCapText: $('#rec-cap-text'), utc: $('#clock-utc'), met: $('#clock-met'),
+  counters: $('#counters'), badgeFaults: $('#badge-faults'),
+};
+
+function linkStale() {
+  if (!link.transport || !store.tlm) return false;
+  if (state.replay) return false; // replay time is frozen when paused
+  return Date.now() - store.tlmHostMs > LINK_STALE_MS;
+}
+
+function sourceDescription() {
+  const t = link.transport;
+  const sil = store.info && store.info.hw_rev === 0xff;
+  if (!t) return ['NONE', 'no hardware exists yet'];
+  if (t.kind === 'replay') return ['REPLAY', t.name + (sil ? ' (simulated)' : '')];
+  if (t.kind === 'bridge') {
+    const k = link.bridge?.source?.kind ?? state.bridgeStatus?.source?.kind ?? '?';
+    if (k === 'sil') return ['SIL SIMULATOR', 'via local bridge'];
+    if (k === 'replay') return ['REPLAY', 'via local bridge, ' + (link.bridge?.source?.detail ?? '')];
+    if (k === 'serial') return [sil ? 'SIL (SERIAL)' : 'HARDWARE', 'serial via bridge'];
+    return ['BRIDGE', k];
+  }
+  return [sil ? 'SIL (SERIAL)' : 'HARDWARE', 'Web Serial ' + (t.detail ?? '')];
+}
+
+function updateTop() {
+  const s = store;
+  const stale = linkStale();
+  const t = link.transport;
+  let lampCls = 'off';
+  let linkTxt = 'NO LINK';
+  if (t) {
+    if (link.state === 'connected' || link.state === 'ended') {
+      lampCls = stale || !s.tlm ? 'caution' : 'ok';
+      linkTxt = stale ? 'LINK LOST' : s.tlm ? `${t.label} ${Math.round(s.tlmRate())} Hz` : `${t.label} NO TLM`;
+      if (state.replay && !state.replay.playing) linkTxt = state.replay.ended ? 'REPLAY END' : 'REPLAY PAUSED';
+    } else {
+      lampCls = 'caution';
+      linkTxt = `${t.label} ${link.state.toUpperCase()}`;
+    }
+  }
+  top.lamp.className = 'lamp ' + lampCls;
+  setText(top.linkText, linkTxt);
+  const errs = link.deframer.errors;
+  setText(top.linkSub, t ? `rx err ${errs}  lost ${s.seqLost}` : 'not connected');
+  setClass(top.linkSub, 'warn-text', errs > 0);
+  const [src, srcSub] = sourceDescription();
+  setText(top.src, src);
+  setText(top.srcSub, srcSub);
+  setClass(top.src, 'sim', src !== 'HARDWARE' && src !== 'NONE');
+
+  const f = s.tlm;
+  setText(top.mode, f ? icd.MODE_NAME[f.mode] ?? 'MODE ' + f.mode : '----');
+  setText(top.modeSub, f ? (f.mode === icd.MODE.CAL ? 'alarms inhibited' : f.mode === icd.MODE.SAFE ? 'excitation off' : f.mode === icd.MODE.RECORD ? 'logging 100 Hz' : ' ') : ' ');
+  top.mode.className = 'tb-value mode-' + (f ? icd.MODE_NAME[f.mode]?.toLowerCase() : 'none');
+
+  let mcls = 'st-nodata';
+  let mtxt = 'NO DATA';
+  let msub = ' ';
+  if (f && stale) {
+    mcls = 'st-nodata';
+    mtxt = 'LINK LOST';
+  } else if (f) {
+    mtxt = icd.MASTER_NAME[f.master] ?? '?';
+    mcls = ['st-normal', 'st-caution', 'st-warning'][f.master] ?? 'st-nodata';
+    const nW = popcount(f.warning_mask) + popcount(f.fault_mask & WARNING_FAULT_MASK);
+    const nC = popcount(f.caution_mask) + popcount(f.fault_mask & ~WARNING_FAULT_MASK);
+    msub = nW || nC ? `${nW} warning  ${nC} caution` : 'all channels nominal';
+    if (f.master === icd.MASTER.WARNING && state.unackedWarning) {
+      mcls += state.reduced ? ' unack-static' : ' unack';
+      msub = 'UNACKNOWLEDGED  press A';
+    }
+  }
+  if (top.master.className !== 'annunciator ' + mcls) top.master.className = 'annunciator ' + mcls;
+  setText(top.masterText, mtxt);
+  setText(top.masterSub, msub);
+  setClass(top.ack, 'attention', state.unackedWarning);
+
+  setClass(top.recNor, 'on', !!f && f.mode === icd.MODE.RECORD && !stale);
+  const bridgeRec = link.bridge?.recording;
+  const capOn = !!(t && t.kind !== 'replay' && (bridgeRec || link.capture));
+  setClass(top.recCap, 'on', capOn && link.state === 'connected');
+  setText(top.recCapText, bridgeRec ? 'BRIDGE FILE' : t && t.kind === 'serial' ? 'BROWSER CAPTURE' : 'CAPTURE');
+  top.recCapText.parentElement.title = bridgeRec ? `bridge writes recordings/${bridgeRec}` : 'bytes kept in this browser; SAVE CAPTURE writes a .rems file';
+
+  setText(top.utc, fmtUtc(Date.now()));
+  setText(top.met, fmtMet(s.metMs()));
+  const nF = f ? popcount(f.fault_mask) : 0;
+  setText(top.badgeFaults, nF ? String(nF) : '');
+  setClass(top.badgeFaults, 'warn', !!f && (f.fault_mask & WARNING_FAULT_MASK) !== 0);
+
+  $('#btn-disconnect').disabled = !t;
+  $('#btn-capture').disabled = !(t && t.kind !== 'replay');
+  const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1024).toFixed(0) + ' kB');
+  const ds = link.deframer.stats;
+  setText(top.counters, t ? `rx ${kb(ds.bytes)}  frames ${ds.frames}  crc ${ds.crc}  cobs ${ds.cobs}  len ${ds.length + ds.overflow}  seq lost ${s.seqLost}  unknown ${ds.unknown}` : '');
+}
+
+function popcount(x) {
+  let n = 0;
+  for (let v = x >>> 0; v; v &= v - 1) n++;
+  return n;
+}
+
+// ------------------------------------------------------------ render loop
+function updatePanels(force = false) {
+  for (const p of pages[state.page]) p.update(force);
+  setText($('#health-age'), store.health ? `HEALTH at device t ${(store.healthDevMs / 1000).toFixed(1)} s, 1 Hz` : 'waiting for HEALTH (1 Hz)');
+}
+
+function chartView() {
+  const f = store.tlm;
+  const stale = linkStale();
+  const current = new Array(icd.CH_COUNT).fill(NaN);
+  if (f && !stale) for (let ch = 0; ch < icd.CH_COUNT; ch++) if ((f.valid_mask >> ch) & 1) current[ch] = f.values[ch];
+  return {
+    labels: store.labels,
+    units: store.config.map((c, i) => store.unit(i)),
+    fmt: (x, ch) => fmtNum(x, ch),
+    current,
+  };
+}
+
+let lastChart = 0;
+let lastTiles = 0;
+let lastPanels = 0;
+let lastVersion = -1;
+function frame(now) {
+  const chartEvery = state.reduced ? 250 : 50;
+  if (state.page === 'monitor' && now - lastChart >= chartEvery) {
+    const changed = store.version !== lastVersion || charts.some((c) => c.dirty);
+    if (changed || now - lastChart > 1000) {
+      const view = chartView();
+      for (const c of charts) c.draw(store, state.windowSec, view);
+      lastVersion = store.version;
+    }
+    lastChart = now;
+  }
+  if (now - lastTiles >= 100) {
+    tiles.update(linkStale());
+    updateTop();
+    lastTiles = now;
+  }
+  if (now - lastPanels >= 250) {
+    updatePanels();
+    lastPanels = now;
+  }
+  requestAnimationFrame(frame);
+}
+
+if (typeof matchMedia !== 'undefined') {
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => { state.reduced = e.matches; });
+}
+link.onChange(() => {
+  updateTop();
+  setupReplayBar();
+});
+store.on('alarm', () => { /* tables refresh on their own cadence */ });
+
+// ----------------------------------------------------------------- start
+async function boot() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('page')) showPage(q.get('page'));
+  if (q.get('window')) $(`#win-seg button[data-win="${q.get('window')}"]`)?.click();
+  $('#btn-serial').title = SerialTransport.supported() ? 'Connect to the board USB CDC port (921600 baud)' : 'Web Serial needs a Chromium based browser';
+  if (location.protocol === 'file:') {
+    $('#btn-demo').title = 'From file:// the browser cannot fetch files; use OPEN .REMS';
+  }
+  requestAnimationFrame(frame);
+  const rp = q.get('replay');
+  if (rp) {
+    try {
+      await loadUrl(rp, { speed: Number(q.get('speed') || 1), autoplay: q.get('autoplay') !== '0' });
+    } catch (e) {
+      toast(e.message, 1, 8000);
+    }
+    return;
+  }
+  if (location.protocol === 'file:') {
+    // no bridge behind a file:// page; probing would only log a blocked fetch
+    $('#btn-bridge').title = 'Open the console through dashboard/bridge/bridge.py to use the bridge';
+    return;
+  }
+  const st = await BridgeTransport.probe();
+  if (st) {
+    state.bridgeStatus = st;
+    $('#btn-bridge').disabled = false;
+    $('#btn-bridge').title = `Local bridge: ${st.source.kind} ${st.source.detail}`;
+    if (st.source.kind !== 'none') await connect(new BridgeTransport('', st));
+  } else {
+    $('#btn-bridge').title = 'Open this page through dashboard/bridge/bridge.py to use the bridge';
+  }
+}
+
+// Test and automation hook (screenshots, debugging from the console).
+window.remsConsole = { store, link, state, showPage, startReplay, loadUrl, masterAck, icd };
+boot();
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <div class="brand-mark">REMS</div>
+    <div class="brand-sub">GROUND CONSOLE<span>monitoring only</span></div>
+  </div>
+  <div class="tb-block tb-link">
+    <div class="tb-label">LINK</div>
+    <div class="tb-value"><span class="lamp" id="link-lamp"></span><span id="link-text">NO LINK</span></div>
+    <div class="tb-sub" id="link-sub">not connected</div>
+  </div>
+  <div class="tb-block tb-source">
+    <div class="tb-label">DATA SOURCE</div>
+    <div class="tb-value" id="source-text">NONE</div>
+    <div class="tb-sub" id="source-sub">no hardware exists yet</div>
+  </div>
+  <div class="tb-block tb-mode">
+    <div class="tb-label">MODE</div>
+    <div class="tb-value" id="mode-text">----</div>
+    <div class="tb-sub" id="mode-sub">&nbsp;</div>
+  </div>
+  <div class="annunciator st-nodata" id="master" role="status" aria-live="assertive" aria-atomic="true">
+    <div class="ann-label">MASTER</div>
+    <div class="ann-text" id="master-text">NO DATA</div>
+    <div class="ann-sub" id="master-sub">&nbsp;</div>
+  </div>
+  <button class="ack-btn" id="ack-btn" type="button" title="Acknowledge alarms (key A)">MASTER ACK <kbd>A</kbd></button>
+  <div class="tb-block tb-rec">
+    <div class="tb-label">RECORDING</div>
+    <div class="rec-row"><span class="lamp rec" id="rec-nor"></span><span>NOR LOG</span></div>
+    <div class="rec-row"><span class="lamp rec" id="rec-cap"></span><span id="rec-cap-text">CAPTURE</span></div>
+  </div>
+  <div class="tb-block tb-clock">
+    <div class="clock-row"><span class="tb-label">UTC</span><span class="clock" id="clock-utc">--:--:--</span></div>
+    <div class="clock-row"><span class="tb-label">MET</span><span class="clock" id="clock-met">T+--:--:--.-</span></div>
+  </div>
+</header>
+
+<nav class="pagebar" aria-label="Pages">
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-page="monitor" type="button">MONITOR <kbd>1</kbd></button>
+    <button class="tab" role="tab" data-page="faults" type="button">FAULTS &amp; ALARMS <span class="badge" id="badge-faults"></span><kbd>2</kbd></button>
+    <button class="tab" role="tab" data-page="events" type="button">EVENT LOG <kbd>3</kbd></button>
+    <button class="tab" role="tab" data-page="system" type="button">SYSTEM HEALTH <kbd>4</kbd></button>
+    <button class="tab" role="tab" data-page="command" type="button">COMMANDS <kbd>5</kbd></button>
+    <button class="tab" role="tab" data-page="config" type="button">CONFIG <kbd>6</kbd></button>
+  </div>
+  <div class="conn">
+    <button class="cbtn" id="btn-bridge" type="button" disabled>BRIDGE</button>
+    <button class="cbtn" id="btn-serial" type="button">WEB SERIAL</button>
+    <label class="cbtn file-btn" id="btn-open">OPEN .REMS<input type="file" id="file-in" accept=".rems,.bin,application/octet-stream"></label>
+    <button class="cbtn" id="btn-demo" type="button">DEMO REPLAY</button>
+    <button class="cbtn" id="btn-capture" type="button" disabled title="Save the bytes received in this session as a .rems file">SAVE CAPTURE</button>
+    <button class="cbtn ghost" id="btn-disconnect" type="button" disabled>DISCONNECT</button>
+  </div>
+</nav>
+
+<section class="tiles" id="tiles" aria-label="Channels"></section>
+
+<main id="pages">
+  <section class="page page-monitor active" id="page-monitor">
+    <div class="panel charts">
+      <div class="panel-head">
+        <h2>STRIP CHARTS</h2>
+        <div class="seg" id="win-seg" role="group" aria-label="Time window">
+          <button type="button" data-win="30" class="active">30 s</button>
+          <button type="button" data-win="120">2 min</button>
+          <button type="button" data-win="600">10 min</button>
+        </div>
+        <span class="muted small" id="chart-note">100 Hz input, decimated per pixel column</span>
+      </div>
+      <div class="chart-box"><div class="chart-title">TEMPERATURE <span>degC</span></div><canvas id="chart-temp" aria-label="Temperature strip chart"></canvas></div>
+      <div class="chart-box"><div class="chart-title">PRESSURE AND ANALOG <span>kPa, %</span></div><canvas id="chart-press" aria-label="Pressure and analog strip chart"></canvas></div>
+      <div class="chart-box lanes"><div class="chart-title">POWER <span>one lane and scale per channel</span></div><canvas id="chart-power" aria-label="Power strip chart"></canvas></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <div class="panel-head"><h2>FAULT ANNUNCIATOR</h2><span class="legend-inline"><i class="li on-c"></i>caution <i class="li on-w"></i>warning <i class="li st"></i>sticky</span></div>
+        <div class="fault-matrix" id="fault-matrix"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>ACTIVE ALARMS</h2></div>
+        <div class="active-alarms" id="active-alarms"></div>
+      </div>
+      <div class="panel grow">
+        <div class="panel-head"><h2>RECENT EVENTS</h2><button class="mini" type="button" data-goto="events">FULL LOG</button></div>
+        <div class="scroll" id="recent-events"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page page-faults" id="page-faults">
+    <div class="panel">
+      <div class="panel-head"><h2>FAULTS (26 BITS)</h2><span class="muted small fault-summary"></span></div>
+      <div class="scroll" id="fault-table"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>ALARM HISTORY</h2><span class="muted small">from TLM caution, warning and fault masks; newest first</span></div>
+      <div class="scroll" id="alarm-history"></div>
+    </div>
+  </section>
+
+  <section class="page page-events" id="page-events">
+    <div class="panel grow">
+      <div class="panel-head">
+        <h2>EVENT LOG</h2>
+        <div class="filters">
+          <label class="chk sev-info"><input type="checkbox" data-sev="0" checked>INFO</label>
+          <label class="chk sev-caution"><input type="checkbox" data-sev="1" checked>CAUTION</label>
+          <label class="chk sev-warning"><input type="checkbox" data-sev="2" checked>WARNING</label>
+          <span class="sep"></span>
+          <label class="chk"><input type="checkbox" data-src="DEV" checked>DEVICE</label>
+          <label class="chk"><input type="checkbox" data-src="HOST" checked>CONSOLE</label>
+          <input type="search" id="ev-search" placeholder="filter text" aria-label="Filter text">
+        </div>
+        <span class="muted small" id="ev-count"></span>
+        <button class="cmd" type="button" id="ev-export">EXPORT CSV</button>
+      </div>
+      <div class="scroll" id="event-log"></div>
+    </div>
+  </section>
+
+  <section class="page page-system" id="page-system">
+    <div class="panel grow">
+      <div class="panel-head"><h2>SYSTEM HEALTH</h2><span class="muted small" id="health-age"></span></div>
+      <div class="scroll" id="health"></div>
+    </div>
+  </section>
+
+  <section class="page page-command" id="page-command">
+    <div class="panel">
+      <div class="panel-head"><h2>HOST COMMANDS (ICD)</h2></div>
+      <div class="scroll" id="commands"></div>
+    </div>
+    <div class="side">
+      <div class="panel grow">
+        <div class="panel-head"><h2>COMMAND HISTORY AND ACK</h2></div>
+        <div class="scroll" id="cmd-history"></div>
+      </div>
+      <div class="panel card-panel" id="logdump"></div>
+    </div>
+  </section>
+
+  <section class="page page-config" id="page-config">
+    <div class="panel grow">
+      <div class="panel-head"><h2>CHANNEL CONFIGURATION</h2><span class="muted small">click a row to edit; values from GET_CONFIG when available</span></div>
+      <div class="scroll cfg-scroll" id="config"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar">
+  <div class="replay" id="replay-bar" hidden>
+    <span class="tb-label">REPLAY</span>
+    <button class="mini" id="rp-play" type="button">PAUSE</button>
+    <div class="seg small" id="rp-speed" role="group" aria-label="Replay speed">
+      <button type="button" data-speed="1" class="active">1x</button>
+      <button type="button" data-speed="10">10x</button>
+    </div>
+    <button class="mini" id="rp-restart" type="button">RESTART</button>
+    <div class="rp-progress"><div id="rp-fill"></div></div>
+    <span class="mono small" id="rp-pos">0.0 / 0.0 s</span>
+    <span class="muted small" id="rp-name"></span>
+  </div>
+  <div class="hint" id="hint">Connect: BRIDGE (local bridge with the SIL or a serial port), WEB SERIAL (Chromium), or open a .rems recording. No hardware exists yet: live data comes from the SIL simulator.</div>
+  <div class="counters mono small" id="counters"></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-inner">
+    <h2 id="dlg-title">Confirm</h2>
+    <div id="dlg-body"></div>
+    <label id="dlg-typed-wrap" class="field" hidden><span id="dlg-typed-label"></span><input id="dlg-typed" type="text" autocomplete="off" spellcheck="false"></label>
+    <div class="btn-row right">
+      <button type="button" class="cmd ghost" id="dlg-cancel">CANCEL</button>
+      <button type="button" class="cmd" id="dlg-ok">CONFIRM</button>
+    </div>
+  </div>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p class="noscript">This console needs JavaScript (ES modules). Open it through the bridge or use rems_console_standalone.html.</p></noscript>
+</body>
+</html>

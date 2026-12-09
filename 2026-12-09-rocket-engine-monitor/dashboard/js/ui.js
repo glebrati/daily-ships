@@ -2,6 +2,11 @@
 
 /** h('div.cls#id', {attrs}, ...children) */
 export function h(tag, attrs = {}, ...children) {
+  // attrs is optional: a Node, string, number or array in its place is a child.
+  if (attrs instanceof Node || typeof attrs === 'string' || typeof attrs === 'number' || Array.isArray(attrs)) {
+    children.unshift(attrs);
+    attrs = {};
+  }
   const m = tag.match(/^([a-z0-9-]+)((?:[.#][\w-]+)*)$/i);
   const el = document.createElement(m ? m[1] : tag);
   if (m && m[2]) {

@@ -413,5 +413,6 @@ export const DECIMALS = [1, 1, 1, 1, 1, 1, 2, 3, 2, 3, 3, 1, 1, 1];
 export function fmtNum(x, ch = -1, decimals = undefined) {
   if (x === null || x === undefined || !Number.isFinite(x)) return '----';
   const d = decimals ?? (ch >= 0 ? DECIMALS[ch] : Math.abs(x) >= 100 ? 1 : Math.abs(x) >= 1 ? 2 : 3);
-  return x.toFixed(d);
+  const t = x.toFixed(d);
+  return /^-0(\.0*)?$/.test(t) ? t.slice(1) : t; // no "-0.0" for tiny negative noise
 }
