@@ -1,0 +1,118 @@
+{
+ "material": "PETG",
+ "density_g_cm3": 1.27,
+ "note": "solid model mass; walls are 3 mm so a print with 4 perimeters and 30 % infill lands at roughly 80 to 95 % of these values",
+ "parts": {
+  "base": {
+   "volume_mm3": 38417.6,
+   "mass_g_solid": 48.8,
+   "bbox_mm": [
+    132.0,
+    89.0,
+    34.6
+   ],
+   "print_orientation": "upright, floor on the bed; no supports (bridges only over vents, slots, feet recesses)"
+  },
+  "lid": {
+   "volume_mm3": 27248.0,
+   "mass_g_solid": 34.6,
+   "bbox_mm": [
+    108.0,
+    89.0,
+    25.45
+   ],
+   "print_orientation": "upside down, top face on the bed (smooth display face, engraved labels 2 layers deep)"
+  },
+  "front_panel": {
+   "volume_mm3": 14243.8,
+   "mass_g_solid": 18.1,
+   "bbox_mm": [
+    104.6,
+    25.0,
+    32.5
+   ],
+   "print_orientation": "flat, outer face UP (labels crisp, strain relief shelf grows vertically)"
+  },
+  "rear_panel": {
+   "volume_mm3": 8937.4,
+   "mass_g_solid": 11.4,
+   "bbox_mm": [
+    104.6,
+    3.0,
+    32.5
+   ],
+   "print_orientation": "flat, outer face UP"
+  },
+  "ack_plunger": {
+   "volume_mm3": 487.7,
+   "mass_g_solid": 0.6,
+   "bbox_mm": [
+    8.0,
+    8.0,
+    27.91
+   ],
+   "print_orientation": "cap down; the 45 deg cone under the flange needs no support"
+  },
+  "pressure_bracket": {
+   "volume_mm3": 14199.7,
+   "mass_g_solid": 18.0,
+   "bbox_mm": [
+    56.0,
+    34.0,
+    42.0
+   ],
+   "print_orientation": "base plate on the bed; tube clip prints as a vertical C"
+  },
+  "tc_clamp_base": {
+   "volume_mm3": 6822.9,
+   "mass_g_solid": 8.7,
+   "bbox_mm": [
+    82.0,
+    20.0,
+    9.0
+   ],
+   "print_orientation": "flat, bottom (nut traps) on the bed"
+  },
+  "tc_clamp_cap": {
+   "volume_mm3": 3687.9,
+   "mass_g_solid": 4.7,
+   "bbox_mm": [
+    40.0,
+    20.0,
+    5.0
+   ],
+   "print_orientation": "flat, label up; small 1.6 mm radius channel on the bed side"
+  },
+  "pot_box": {
+   "volume_mm3": 23446.6,
+   "mass_g_solid": 29.8,
+   "bbox_mm": [
+    76.0,
+    44.0,
+    27.5
+   ],
+   "print_orientation": "upright, floor on the bed"
+  },
+  "pot_box_lid": {
+   "volume_mm3": 8200.2,
+   "mass_g_solid": 10.4,
+   "bbox_mm": [
+    76.0,
+    44.0,
+    4.0
+   ],
+   "print_orientation": "upside down, top face on the bed"
+  },
+  "din_clip": {
+   "volume_mm3": 13239.4,
+   "mass_g_solid": 16.8,
+   "bbox_mm": [
+    45.0,
+    52.0,
+    9.0
+   ],
+   "print_orientation": "on its side (profile on the bed), tongue and hooks are vertical extrusions"
+  }
+ },
+ "enclosure_set_g": 113.5
+}

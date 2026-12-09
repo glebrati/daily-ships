@@ -33,6 +33,7 @@ import math
 import os
 import re
 import subprocess
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -44,6 +45,18 @@ ROOT = MECH.parent
 OFFICIAL_STEP = ROOT / "hardware" / "fab" / "3d" / "REMS-DAQ-01.step"
 KICAD_PCB = ROOT / "hardware" / "kicad" / "REMS-DAQ-01.kicad_pcb"
 CACHE = Path(os.environ.get("REMS_CAD_CACHE", "/tmp/rems_cad_cache"))
+
+
+def _refkey(ref):
+    m = re.match(r"([A-Z]+)(\d+)", ref)
+    return (m.group(1), int(m.group(2))) if m else (ref, 0)
+
+
+def _rel(p: Path) -> str:
+    try:
+        return str(Path(p).resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        return Path(p).name
 KICAD_3D = Path(os.environ.get("KICAD7_3DMODEL_DIR", "/usr/share/kicad/3dmodels"))
 
 # ---------------------------------------------------------------------------
@@ -85,19 +98,33 @@ LIB_DIR = {
     "CP_Elec": "Capacitor_SMD",
 }
 
-# Envelope boxes for footprints with no 3D model in the KiCad 7 library.
-# local footprint coords (x0, x1, y0, y1) in the KiCad editor frame, z0..z1
-# above the board top. Sources: footprint fab layer + datasheet heights.
+# PLACEHOLDER bodies for footprints that have no 3D model in the installed
+# KiCad 7 library, so they are absent from the board STEP. Footprint local
+# coords (x0, x1, y0, y1) in the KiCad editor frame, z0..z1 above the board
+# top. The plan outline comes from the footprint F.Fab layer (KiCad data);
+# every HEIGHT below is an ASSUMPTION, not checked against a vendor drawing.
 ENVELOPES = {
-    # HRO TYPE-C-31-M-12: shell 8.94 x 7.30, height 3.26 (datasheet), mouth at +y.
+    # J4 HRO TYPE-C-31-M-12. Plan 8.94 x 7.30 = fab outline, mouth flush with
+    # the board edge. Height 3.26 is the figure quoted by the lead (not
+    # verified). The footprint is SMD with no board slot, so the shell sits on
+    # top of the board (a mid mount variant would need a PCB cutout).
     "USB_C_Receptacle_HRO_TYPE-C-31-M-12": ((-4.47, 4.47, -3.65, 3.65), (0.0, 3.26)),
-    # JST SM04B-SRSS-TB: body from the footprint fab layer (6.0 x 4.25), 2.95
-    # high (datasheet). Mouth at local +y.
+    # J7 JST SM04B-SRSS-TB: plan from the fab layer (6.0 x 4.25), height 2.95
+    # assumed. Mouth at local +y.
     "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal": ((-3.0, 3.0, -1.675, 2.575), (0.0, 2.95)),
-    # CUI CPT-9019S-SMT: 9.0 x 9.0 x 1.9 (assumed from the series datasheet).
+    # BZ1 CUI CPT-9019S-SMT: plan 9.0 x 9.0 from the fab layer, height 1.9
+    # assumed (about 9 x 9 x 1.9 per the lead, not verified).
     "Buzzer_CUI_CPT-9019S-SMT": ((-4.5, 4.5, -4.5, 4.5), (0.0, 1.9)),
+    # F1 1812 PTC: plan 4.5 x 3.2 from the fab layer, height 2.0 assumed.
+    "Fuse_1812_4532Metric": ((-2.25, 2.25, -1.6, 1.6), (0.0, 2.0)),
+    # U11 SOIC-8 208 mil: body 5.23 x 5.23 plus leads (8.0 span), height
+    # 2.16 assumed (typical maximum for the 208 mil package).
+    "SOIC-8_5.23x5.23mm_P1.27mm": ((-4.0, 4.0, -2.615, 2.615), (0.0, 2.16)),
+    # TP1..TP8 Keystone 5015 SMT test points: plan 3.4 x 1.8, height 2.0
+    # assumed.
+    "TestPoint_Keystone_5015_Micro-Minature": ((-1.7, 1.7, -0.9, 0.9), (0.0, 2.0)),
 }
-DEFAULT_ENVELOPE_H = 1.2
+DEFAULT_ENVELOPE_H = 1.2   # any other model-less SMD part: fab outline, ASSUMED height
 
 # Front and rear connector roles (refs fixed by the schematic in design.py).
 FRONT_CONNECTORS = [
@@ -164,7 +191,7 @@ class Footprint:
     layer: str
     fab: tuple | None = None      # local bbox (x0, x1, y0, y1)
     crtyd: tuple | None = None
-    pads: list = field(default_factory=list)  # (num, lx, ly)
+    pads: list = field(default_factory=list)  # (num, lx, ly, kind)
 
     def local_to_board(self, lx, ly):
         a = math.radians(self.rot)
@@ -230,7 +257,7 @@ def read_kicad_pcb(path: Path):
         pads = []
         for pd in _find(f, "pad"):
             pat = _first(pd, "at")
-            pads.append((pd[1], float(pat[1]), float(pat[2])))
+            pads.append((pd[1], float(pat[1]), float(pat[2]), pd[2]))
         fps[ref] = Footprint(ref, lib, name, float(at[1]) - px0, float(at[2]) - py0,
                              float(at[3]) if len(at) > 3 else 0.0, layer,
                              bb(boxes[f"{side}.Fab"]), bb(boxes[f"{side}.CrtYd"]), pads)
@@ -304,7 +331,15 @@ class Board:
         self.doc = None
         pcbinfo, self.fp = (None, {})
         if KICAD_PCB.exists():
-            pcbinfo, self.fp = read_kicad_pcb(KICAD_PCB)
+            # the hardware generator may be rewriting the file: retry briefly
+            for attempt in range(6):
+                try:
+                    pcbinfo, self.fp = read_kicad_pcb(KICAD_PCB)
+                    break
+                except (ValueError, IndexError, KeyError):
+                    if attempt == 5:
+                        raise
+                    time.sleep(5.0)
         step = None
         self.source = "placeholder"
         if prefer != "placeholder" and OFFICIAL_STEP.exists():
@@ -373,7 +408,7 @@ class Board:
         self.pcb = pcb.moved(self.step_to_world)
         for ref, s in comps.items():
             self.comps[ref] = s.moved(self.step_to_world)
-        self.notes.append(f"board geometry from {step}")
+        self.notes.append(f"board geometry from {_rel(step)}")
 
     def _build_placeholder(self):
         W, H, T, R = BRIEF["W"], BRIEF["H"], BRIEF["T"], BRIEF["R"]
@@ -396,9 +431,12 @@ class Board:
         self.notes.append("placeholder board from the brief data (no kicad_pcb, no STEP)")
 
     def _add_envelopes(self):
-        """Boxes for parts without a 3D model (USB-C, JST SH, buzzer, ...)."""
+        """PLACEHOLDER boxes for parts without a 3D model (USB-C, JST SH,
+        buzzer, fuse, flash, test points). Plan from the fab layer, height
+        assumed (see ENVELOPES)."""
+        self.placeholder_info = {}
         for ref, f in self.fp.items():
-            if ref in self.comps or f.layer != "F.Cu" or ref.startswith(("H", "FID", "TP")):
+            if ref in self.comps or f.layer != "F.Cu" or ref.startswith(("H", "FID")):
                 continue
             if f.name in ENVELOPES:
                 (x0, x1, y0, y1), (z0, z1) = ENVELOPES[f.name]
@@ -410,6 +448,16 @@ class Board:
             box = cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, -y1, z0))
             loc = cq.Location(cq.Vector(f.x, -f.y, self.T)) * cq.Location(cq.Vector(), cq.Vector(0, 0, 1), f.rot)
             self.extras[ref] = box.moved(self.world_loc() * loc)
+            self.placeholder_info[ref] = dict(footprint=f.name, plan_mm=[round(x1 - x0, 2), round(y1 - y0, 2)],
+                                              height_mm_assumed=z1)
+        self.placeholder_info = {k: self.placeholder_info[k] for k in sorted(self.placeholder_info, key=_refkey)}
+        if self.placeholder_info:
+            self.notes.append("placeholder bodies (no KiCad 3D model; plan from fab layer, height assumed): "
+                              + ", ".join(sorted(self.placeholder_info, key=_refkey)))
+
+    def part_name(self, ref):
+        """Scene / STEP name: placeholders are labelled as such."""
+        return f"{ref}_placeholder" if ref in self.extras else ref
 
     # -- queries -----------------------------------------------------------
     def shape(self, ref):
@@ -437,10 +485,19 @@ class Board:
 
     def pin_world(self, ref, pad_num):
         f = self.fp[ref]
-        for num, lx, ly in f.pads:
+        for num, lx, ly, _kind in f.pads:
             if num == str(pad_num):
                 return self.to_world(*f.local_to_board(lx, ly))
         return None
+
+    def tht_pads_world(self):
+        """World XY of every through hole pad (leads protrude under the board)."""
+        out = []
+        for f in self.fp.values():
+            for num, lx, ly, kind in f.pads:
+                if kind in ("thru_hole", "np_thru_hole") and not f.ref.startswith("H"):
+                    out.append((f.ref, *self.to_world(*f.local_to_board(lx, ly))))
+        return out
 
     def all_parts(self):
         d = dict(self.comps)

@@ -1,0 +1,70 @@
+REMS enclosure rev A: assembly interference and clearance check
+board geometry source: official_step
+placeholder bodies (not in the board STEP; plan from the KiCad fab layer, HEIGHT ASSUMED):
+   BZ1_placeholder    Buzzer_CUI_CPT-9019S-SMT                             9.0 x 9.0 x 1.9 mm
+   F1_placeholder     Fuse_1812_4532Metric                                 4.5 x 3.2 x 2.0 mm
+   J4_placeholder     USB_C_Receptacle_HRO_TYPE-C-31-M-12                  8.94 x 7.3 x 3.26 mm
+   J7_placeholder     JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal     6.0 x 4.25 x 2.95 mm
+   TP1_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP2_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP3_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP4_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP5_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP6_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP7_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   TP8_placeholder    TestPoint_Keystone_5015_Micro-Minature               3.4 x 1.8 x 2.0 mm
+   U11_placeholder    SOIC-8_5.23x5.23mm_P1.27mm                           8.0 x 5.23 x 2.16 mm
+pairs with overlapping bounding boxes checked by boolean intersection: 297
+
+1. Solid overlaps (volume > 0.001 mm3)
+   none
+
+2. Targeted clearances (exact minimum distance between solids)
+   ok   plug J8 (TC1) to front panel cutout                           0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J8 body to front panel                                 1.700 mm (min 0.30)   
+   ok   plug J9 (TC2) to front panel cutout                           0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J9 body to front panel                                 1.700 mm (min 0.30)   
+   ok   plug J10 (AIN1) to front panel cutout                         0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J10 body to front panel                                1.700 mm (min 0.30)   
+   ok   plug J11 (AIN2) to front panel cutout                         0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J11 body to front panel                                1.700 mm (min 0.30)   
+   ok   plug J12 (AIN3) to front panel cutout                         0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J12 body to front panel                                1.700 mm (min 0.30)   
+   ok   plug J13 (AIN4) to front panel cutout                         0.400 mm (min 0.35)   envelope assumed, see README
+   ok   header J13 body to front panel                                1.700 mm (min 0.30)   
+   ok   plug J1 (9-24V) to rear panel cutout                          0.400 mm (min 0.35)   envelope assumed, see README
+   ok   connector J1 body to rear panel                               1.700 mm (min 0.30)   
+   ok   plug J4 (USB) to rear panel cutout                            0.400 mm (min 0.35)   envelope assumed, see README
+   ok   connector J4 body to rear panel                               2.157 mm (min 0.30)   
+   ok   plug J5 (CAN) to rear panel cutout                            0.400 mm (min 0.35)   envelope assumed, see README
+   ok   connector J5 body to rear panel                               1.700 mm (min 0.30)   
+   ok   USB-C overmold (11 x 6.5) to CAN plug                         0.550 mm (min 0.00)   board layout: receptacle and CAN header are 1.4 mm apart
+   ok   PCB to base (bosses touch, walls clear)                       0.000 mm (min 0.00)   0 = seated on bosses
+   ok   PCB to front panel                                            1.700 mm (min 1.00)   
+   ok   PCB to rear panel                                             1.700 mm (min 1.00)   
+   ok   PCB to lid                                                    2.550 mm (min 1.00)   
+   ok   all board parts to lid                                        1.001 mm (min 0.50)   
+   ok   all board parts to base                                       1.600 mm (min 0.30)   THT leads above the floor and ribs
+   ok   all board parts to display module                            12.010 mm (min 1.00)   
+   ok   LED D5 (PWR) to light pipe                                    0.600 mm (min 0.59)   
+   ok   LED D6 (RUN) to light pipe                                    0.600 mm (min 0.59)   
+   ok   LED D7 (CAUT) to light pipe                                   0.600 mm (min 0.59)   
+   ok   LED D8 (WARN) to light pipe                                   0.600 mm (min 0.59)   
+   ok   LED D9 (LOG) to light pipe                                    0.600 mm (min 0.59)   
+   ok   SW3 (ACK) to plunger stem                                     0.000 mm (min 0.00)   0 = resting on the actuator
+   ok   SW1 (RST) to pinhole guide tube                               1.001 mm (min 0.50)   
+   ok   SW2 (BOOT) to pinhole guide tube                              1.001 mm (min 0.50)   
+   ok   J6 jumper housing to display module                           5.745 mm (min 1.00)   
+   ok   J6 jumper housing to lid                                      6.548 mm (min 1.00)   
+   ok   standoffs to board parts                                      1.200 mm (min 0.30)   
+
+3. Clearances from the derived dimensions
+   board_edge_to_left_wall                  1.0
+   board_edge_to_right_wall                 1.0
+   widest_part_to_side_walls                (3.5, 2.005)
+   board_front_edge_to_front_panel          1.7
+   board_rear_edge_to_rear_panel            1.7
+   tallest_part_to_lid_underside            16.35
+   floor_to_board_bottom                    6.0
+
+VERDICT: PASS  (71.0 s)
