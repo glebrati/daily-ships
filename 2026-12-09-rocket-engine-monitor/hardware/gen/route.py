@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -164,6 +165,22 @@ def kelvin_finish(board, made):
             pad(board, ref, num).SetNet(board.FindNet(real))
 
 
+DSN_MARGIN_UM = 25.0
+
+
+def inflate_dsn_clearance(dsn, margin_um=DSN_MARGIN_UM):
+    """Freerouting models round shapes as octagons, which can lose a few microns
+    of clearance on diagonals (first run: 0.194 mm against a 0.200 mm rule).
+    The router gets every net-class clearance plus a small margin; KiCad keeps the
+    exact rule, so DRC judges the result against the real value."""
+    text = open(dsn).read()
+    def bump(m):
+        return f"(clearance {float(m.group(1)) + margin_um:g}{m.group(2)}"
+    text, n = re.subn(r"\(clearance ([\d.]+)(\)|\s+\(type default_smd\)\))", bump, text)
+    open(dsn, "w").write(text)
+    return n
+
+
 def freeroute(dsn, ses, passes=40):
     cmd = [JAVA, "-Djava.awt.headless=true", "-jar", FREEROUTING, "-de", dsn, "-do", ses,
            "-mp", str(passes), "-mt", "3", "--gui.enabled=false",
@@ -205,6 +222,176 @@ def stitch_vias(board, pitch=5.0):
     return added
 
 
+# ------------------------------------------------------------------ SES import
+# KiCad 7 pcbnew.ImportSpecctraSES(filename) only acts on the board open in the
+# GUI, so a headless flow has to read the Specctra session itself. Only the
+# routes section is used: placement is ours and is never taken from the router.
+def _sexpr(text):
+    tokens = re.findall(r'"[^"]*"|[()]|[^\s()"]+', text)
+    stack, cur = [], []
+    for t in tokens:
+        if t == "(":
+            stack.append(cur); cur = []
+        elif t == ")":
+            done, cur = cur, stack.pop()
+            cur.append(done)
+        else:
+            cur.append(t.strip('"'))
+    return cur[0]
+
+
+def _find(node, key):
+    return [c for c in node if isinstance(c, list) and c and c[0] == key]
+
+
+MIN_TRACK_NM = 150000
+SES_LAYERS = {"F.Cu": pcbnew.F_Cu, "In1.Cu": pcbnew.In1_Cu, "In2.Cu": pcbnew.In2_Cu, "B.Cu": pcbnew.B_Cu}
+
+
+def import_ses(board, ses_path, skip_nets=("KELVIN_P", "KELVIN_N")):
+    """Add the router's wires and vias to the board. Returns (tracks, vias)."""
+    root = _sexpr(open(ses_path).read())
+    routes = _find(root, "routes")[0]
+    res = _find(routes, "resolution")[0]
+    unit, per = res[1], float(res[2])
+    um = {"um": 1.0, "mm": 1000.0, "mil": 25.4, "inch": 25400.0}[unit]
+    to_nm = lambda v: int(round(float(v) / per * um * 1000.0))
+    stacks = {}
+    for ps in _find(_find(routes, "library_out")[0], "padstack"):
+        m = re.search(r"_(\d+):(\d+)_um", ps[1])
+        stacks[ps[1]] = (int(m.group(1)) * 1000, int(m.group(2)) * 1000)
+    nt = nv = 0
+    for net in _find(_find(routes, "network_out")[0], "net"):
+        name = net[1]
+        if name in skip_nets:
+            continue
+        ni = board.FindNet(name)
+        if ni is None:
+            raise SystemExit("SES net not on board: " + name)
+        for w in _find(net, "wire"):
+            path = _find(w, "path")[0]
+            # Freerouting necks traces down at some pin entries (0.10 mm seen);
+            # the fab rule is 0.15 mm, so never import anything thinner
+            layer, width = SES_LAYERS[path[1]], max(to_nm(path[2]), MIN_TRACK_NM)
+            xy = path[3:]
+            pts = [pcbnew.VECTOR2I(to_nm(xy[i]), -to_nm(xy[i + 1])) for i in range(0, len(xy) - 1, 2)]
+            for a, b in zip(pts, pts[1:]):
+                if a == b:
+                    continue
+                t = pcbnew.PCB_TRACK(board)
+                t.SetStart(a); t.SetEnd(b); t.SetWidth(width); t.SetLayer(layer)
+                t.SetNet(ni); board.Add(t); nt += 1
+        for v in _find(net, "via"):
+            dia, drill = stacks[v[1]]
+            via = pcbnew.PCB_VIA(board)
+            via.SetPosition(pcbnew.VECTOR2I(to_nm(v[2]), -to_nm(v[3])))
+            via.SetWidth(dia); via.SetDrill(drill); via.SetViaType(pcbnew.VIATYPE_THROUGH)
+            via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+            via.SetNet(ni); board.Add(via); nv += 1
+    return nt, nv
+
+
+def write_fp_lib_table(board, kicad_dir):
+    """Project footprint table for the stock KiCad libraries the board uses, so
+    DRC can compare every footprint against its library copy on any machine."""
+    libs = sorted({fp.GetFPID().GetLibNickname().wx_str() for fp in board.GetFootprints()})
+    rows = "".join(f'  (lib (name "{n}")(type "KiCad")(uri "${{KICAD7_FOOTPRINT_DIR}}/{n}.pretty")'
+                   f'(options "")(descr "KiCad stock library"))\n' for n in libs)
+    open(os.path.join(kicad_dir, "fp-lib-table"), "w").write("(fp_lib_table\n  (version 7)\n" + rows + ")\n")
+    return libs
+
+
+def fix_starved_thermals(board):
+    """A thermal relief that can only place one spoke (neighbouring copper blocks
+    the others) is flagged by DRC. Those pads are already tied to the In1 GND plane
+    by the router, so the outer pour connection is made solid for them instead."""
+    rpt = os.path.join(WORK, "thermal-check.rpt")
+    pcbnew.WriteDRCReport(board, rpt, pcbnew.EDA_UNITS_MILLIMETRES, False)
+    hits = re.findall(r"\[starved_thermal\][^\[]*?(?:PTH pad|Pad) (\S+) \[[^\]]*\] of (\S+)",
+                      open(rpt).read())
+    for num, ref in sorted(set(hits)):
+        pad(board, ref, num).SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    return sorted(set(f"{r}.{n}" for n, r in hits))
+
+
+def _box(item, grow=0):
+    b = item.GetBoundingBox()
+    return (b.GetLeft() - grow, b.GetTop() - grow, b.GetRight() + grow, b.GetBottom() + grow)
+
+
+def _hit(a, b):
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+
+
+def place_silk(board):
+    """Legalise silkscreen text: every visible reference (and the board title) is
+    moved to the first candidate spot around its footprint that clears pads, other
+    silk, other text and the board edge. A reference that fits nowhere is shrunk,
+    then hidden (all references stay on the F.Fab assembly drawing)."""
+    g, inset = mm(0.12), mm(0.4)
+    edge = (mm(OX) + inset, mm(OY) + inset, mm(OX + W) - inset, mm(OY + H) - inset)
+    inside = lambda b: b[0] >= edge[0] and b[1] >= edge[1] and b[2] <= edge[2] and b[3] <= edge[3]
+    obst = []
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            obst.append(_box(p, g))
+        for gi in fp.GraphicalItems():
+            if gi.GetLayer() == pcbnew.F_SilkS and gi.GetClass() != "PCB_TEXT" and gi.GetClass() != "FP_TEXT":
+                obst.append(_box(gi, g))
+    for v in board.GetTracks():
+        if v.GetClass() == "PCB_VIA":
+            obst.append(_box(v, g))
+    placed, moved, hidden = [], 0, []
+
+    def try_spots(t, spots):
+        for x, y, ang in spots:
+            t.SetPosition(pcbnew.VECTOR2I(int(x), int(y)))
+            t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+            b = _box(t)
+            if inside(b) and not any(_hit(b, o) for o in obst) and not any(_hit(b, o) for o in placed):
+                placed.append(b)
+                return True
+        return False
+
+    fps = sorted(board.GetFootprints(), key=lambda f: -f.GetArea())   # big parts choose first
+    for fp in fps:
+        t = fp.Reference()
+        if not t.IsVisible() or t.GetLayer() != pcbnew.F_SilkS:
+            continue
+        fp.BuildCourtyardCaches()
+        cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+        cb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False, False)
+        l, tp, r, bt = cb.GetLeft(), cb.GetTop(), cb.GetRight(), cb.GetBottom()
+        cx, cyy = (l + r) // 2, (tp + bt) // 2
+        ok = False
+        size = 0.8                                  # board minimum text height
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(size * 0.15))
+        t.SetKeepUpright(True)
+        h = mm(size)
+        # inside the body first (ICs, connectors), on a 0.5 mm grid around the centre
+        spots = [(cx + mm(dx), cyy + mm(dy), 0) for dy in (0, -0.5, 0.5, -1.0, 1.0, -1.5, 1.5)
+                 for dx in (0, -0.5, 0.5, -1.0, 1.0)]
+        for d in (0.55, 1.1, 1.8, 2.6):
+            spots += [(cx, tp - h * d, 0), (cx, bt + h * d, 0), (l - h * d, cyy, 90), (r + h * d, cyy, 90)]
+            for f in (0.15, 0.85):
+                spots += [(l + (r - l) * f, tp - h * d, 0), (l + (r - l) * f, bt + h * d, 0),
+                          (l - h * d, tp + (bt - tp) * f, 90), (r + h * d, tp + (bt - tp) * f, 90)]
+        ok = try_spots(t, spots)
+        if ok:
+            moved += 1
+        else:
+            t.SetVisible(False)
+            hidden.append(fp.GetReference())
+    for d in board.GetDrawings():                       # board title texts
+        if d.GetClass() == "PCB_TEXT" and d.GetLayer() == pcbnew.F_SilkS:
+            p0 = d.GetPosition()
+            spots = [(p0.x + mm(dx), p0.y + mm(dy), 0) for dy in (0, -1.0, -2.0, -3.0) for dx in (0, -6, 6, -12, 12, -18, 18)]
+            if not try_spots(d, spots):
+                d.SetPosition(p0)
+                hidden.append("title (left in place)")
+    return moved, hidden
+
+
 def run(board_file):
     os.makedirs(WORK, exist_ok=True)
     pro = board_file.replace(".kicad_pcb", ".kicad_pro")
@@ -215,13 +402,16 @@ def run(board_file):
     made = kelvin_prepare(board)
     dsn = os.path.join(WORK, "REMS-DAQ-01.dsn")
     ses = os.path.join(WORK, "REMS-DAQ-01.ses")
-    if os.path.exists(ses):
-        os.remove(ses)
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
-    print("DSN export", ok, dsn)
-    freeroute(dsn, ses, passes=int(os.environ.get("FR_PASSES", "40")))
-    ok = pcbnew.ImportSpecctraSES(board, ses)
-    print("SES import", ok)
+    print("DSN export", ok, dsn, "| clearances inflated:", inflate_dsn_clearance(dsn))
+    if os.environ.get("FR_REUSE") == "1" and os.path.exists(ses):
+        print("reusing", ses)   # same placement only: the importer does not check
+    else:
+        if os.path.exists(ses):
+            os.remove(ses)
+        freeroute(dsn, ses, passes=int(os.environ.get("FR_PASSES", "40")))
+    nt, nv = import_ses(board, ses)
+    print(f"SES import: {nt} track segments, {nv} vias")
     kelvin_finish(board, made)
     add_zone(board, pcbnew.F_Cu, "GND", clearance=0.3, priority=0)
     add_zone(board, pcbnew.B_Cu, "GND", clearance=0.3, priority=0)
@@ -229,5 +419,12 @@ def run(board_file):
     print("stitching vias", n)
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
+    fixed = fix_starved_thermals(board)
+    if fixed:
+        print("solid pour connection (starved thermal):", ", ".join(fixed))
+        filler.Fill(board.Zones())
+    moved, hidden = place_silk(board)
+    print(f"silk: {moved} references placed, not placeable (hidden, kept on F.Fab): {hidden}")
+    print("fp-lib-table:", len(write_fp_lib_table(board, os.path.dirname(board_file))), "libraries")
     pcbnew.SaveBoard(board_file, board)
     print("saved", board_file)

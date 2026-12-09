@@ -18,7 +18,10 @@ import subprocess
 import sys
 import zipfile
 
-import pcbnew
+os.environ.setdefault("KICAD7_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
+os.environ.setdefault("KICAD7_3DMODEL_DIR", "/usr/share/kicad/3dmodels")
+os.environ.setdefault("KICAD6_3DMODEL_DIR", "/usr/share/kicad/3dmodels")  # older stock footprints still use the v6 alias
+import pcbnew  # noqa: E402  (KiCad reads the library paths at import)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -30,7 +33,12 @@ SCH = os.path.join(KICAD, "REMS-DAQ-01.kicad_sch")
 # DRC items accepted on purpose, matched on the report text. Each needs a reason.
 WAIVERS = [
     # (regex on the violation block, reason)
-    (r"Silkscreen clipped by solder mask|Silkscreen overlap", "cosmetic, silk is clipped by the fab"),
+    (r"^\[silk_edge_clearance\][\s\S]*Line on F\.Silkscreen",
+     "Connector body outlines (J1, J4, J5, J8 to J13) cross the board edge on purpose: these parts overhang "
+     "the edge to reach the enclosure wall. The fab clips silk at the routed edge."),
+    (r"^\[silk_overlap\][^\n]*\n\s+Rule[^\n]*\n\s+@[^\n]*Line on F\.Silkscreen\n\s+@[^\n]*Line on F\.Silkscreen\s*$",
+     "Two outline lines inside the same stock KiCad connector footprint (J8, J9) touch each other. "
+     "Library artwork, no text involved, no effect on the print."),
 ]
 
 
@@ -55,7 +63,8 @@ def drc():
         if not m:
             continue
         kind = m.group(1)
-        sev = "error" if "; error" in b else ("warning" if "; warning" in b else "other")
+        ms = re.search(r"Severity: (\w+)", b)
+        sev = ms.group(1) if ms else "other"
         counts[(kind, sev)] = counts.get((kind, sev), 0) + 1
         if any(re.search(rx, b) for rx, _ in WAIVERS):
             waived.append(kind)
@@ -76,18 +85,37 @@ def drc():
     return summary
 
 
+def jlc_cpl(pos_csv, out_csv):
+    """JLCPCB placement file (Designator, Mid X, Mid Y, Layer, Rotation) from the KiCad
+    position file. KiCad and JLCPCB do not always agree on the zero rotation of a
+    package: rotations are passed through unchanged and must be checked in the JLCPCB
+    placement preview before ordering (see hardware/fab/README.md)."""
+    import csv
+    rows = list(csv.DictReader(open(pos_csv)))
+    with open(out_csv, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        for r in rows:
+            if r["Ref"].startswith(("FID", "H", "TP")):
+                continue        # PCB features and bare test pads are not placed
+            w.writerow([r["Ref"], f'{float(r["PosX"]):.4f}mm', f'{float(r["PosY"]):.4f}mm',
+                        "Top" if r["Side"] == "top" else "Bottom", f'{float(r["Rot"]):.0f}'])
+    return len(rows)
+
+
 def outputs():
     g = os.path.join(FAB, "gerbers")
     shutil.rmtree(g, ignore_errors=True)
     os.makedirs(g)
     layers = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
-    sh("kicad-cli", "pcb", "export", "gerbers", "-l", layers, "--subtract-soldermask", "-o", g + "/", PCB)
+    sh("kicad-cli", "pcb", "export", "gerbers", "-l", layers, "--subtract-soldermask", "--use-drill-file-origin", "-o", g + "/", PCB)
     sh("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
-       "--generate-map", "--map-format", "pdf", "-o", g + "/", PCB)
+       "--generate-map", "--map-format", "pdf", "--drill-origin", "plot", "-o", g + "/", PCB)
     asm = os.path.join(FAB, "assembly")
     os.makedirs(asm, exist_ok=True)
     sh("kicad-cli", "pcb", "export", "pos", "--side", "front", "--format", "csv", "--units", "mm",
-       "-o", os.path.join(asm, "REMS-DAQ-01-pos-top.csv"), PCB)
+       "--use-drill-file-origin", "-o", os.path.join(asm, "REMS-DAQ-01-pos-top.csv"), PCB)
+    jlc_cpl(os.path.join(asm, "REMS-DAQ-01-pos-top.csv"), os.path.join(asm, "REMS-DAQ-01_JLCPCB_CPL.csv"))
     sh("kicad-cli", "pcb", "export", "pdf", "-l", "F.Fab,Edge.Cuts,F.Courtyard", "--ibt",
        "-o", os.path.join(asm, "REMS-DAQ-01-assembly-top.pdf"), PCB)
     d3 = os.path.join(FAB, "3d")

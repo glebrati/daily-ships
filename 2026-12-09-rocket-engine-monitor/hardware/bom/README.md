@@ -104,5 +104,6 @@ combustion, propellants, ignition, propulsion or pressure vessels.
 ## Text normalisation
 
 House style forbids dash punctuation. `clean_text` in `gen_bom.py` turns a spaced hyphen used as a minus sign in
-`design.py` rationale (for example "5.28 V - Vf") into the word "minus", and replaces em and en dashes. The
-tests check every generated text file for these characters.
+`design.py` rationale (the D4 and C30 notes do this) into the word "minus", so the BOM reads "5.28 V minus Vf".
+It also replaces em and en dashes. The tests check every generated text file and this README for these
+characters.

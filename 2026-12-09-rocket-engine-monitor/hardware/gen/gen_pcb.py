@@ -51,7 +51,7 @@ FRONT_ROW_Y = 8.0
 ANCHORS = {
     # mounting holes and fiducials
     "H1": (4, 4, 0), "H2": (96, 4, 0), "H3": (4, 72, 0), "H4": (96, 72, 0),
-    "FID1": (8.5, 13.5, 0), "FID2": (98.0, 9.0, 0), "FID3": (2.5, 64.0, 0),
+    "FID1": (8.5, 13.5, 0), "FID2": (98.0, 9.0, 0), "FID3": (40.0, 73.0, 0),
     # front edge: sensor inputs, mating face toward -y (rotated 180)
     "J8": (14.45, FRONT_ROW_Y, 180), "J9": (25.45, FRONT_ROW_Y, 180),
     "J10": (40.45, FRONT_ROW_Y, 180), "J11": (54.95, FRONT_ROW_Y, 180),
@@ -188,9 +188,15 @@ def outline(board):
         s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(V(x0, y0)); s.SetEnd(V(x1, y1))
         s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.1)); board.Add(s)
-    for cx, cy, sx, sy in [(r, r, 0, r), (W - r, r, W - r, 0), (W - r, H - r, W, H - r), (r, H - r, r, H)]:
+    # corner arcs by start, mid and end point: these are the exact segment ends,
+    # so the outline is closed by construction (no angle sign convention involved)
+    k = r * (1 - 0.5 ** 0.5)
+    for (sx, sy), (mx, my), (ex, ey) in [((0, r), (k, k), (r, 0)),
+                                         ((W - r, 0), (W - k, k), (W, r)),
+                                         ((W, H - r), (W - k, H - k), (W - r, H)),
+                                         ((r, H), (k, H - k), (0, H - r))]:
         s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_ARC)
-        s.SetCenter(V(cx, cy)); s.SetStart(V(sx, sy)); s.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(-90, pcbnew.DEGREES_T))
+        s.SetArcGeometry(V(sx, sy), V(mx, my), V(ex, ey))
         s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.1)); board.Add(s)
 
 
@@ -211,6 +217,10 @@ def build():
     board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
     board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_MIXED)
     outline(board)
+    # drill/place origin at the bottom left corner: Gerber, drill and placement files all
+    # use it, so the CPL reads 0..100 x 0..76 mm with Y up, as assembly houses expect
+    board.GetDesignSettings().SetAuxOrigin(V(0, H))
+    board.GetDesignSettings().SetGridOrigin(V(0, H))
 
     nets = {}
     for name in sorted(design.nets()):

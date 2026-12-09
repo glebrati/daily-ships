@@ -2584,7 +2584,7 @@
         hide
       )
     )
-    (property "MPN" "MF-MSMF050/60X"
+    (property "MPN" "MF-MSMF050/60X-2"
       (at 54.61 26.67 90)
       (effects
         (font (size 1.27 1.27))
@@ -4564,7 +4564,7 @@
         hide
       )
     )
-    (property "MPN" "XAL4030-682MEB"
+    (property "MPN" "XAL4030-682MEC"
       (at 309.88 67.31 90)
       (effects
         (font (size 1.27 1.27))
@@ -5204,7 +5204,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Diode_SMD:D_SOD-123F"
+    (property "Footprint" "Diode_SMD:Nexperia_CFP3_SOD-123W"
       (at 29.21 90.17 0)
       (effects
         (font (size 1.27 1.27))
@@ -5327,7 +5327,7 @@
         hide
       )
     )
-    (property "MPN" "MF-NSMF050"
+    (property "MPN" "MF-NSMF050-2"
       (at 64.77 90.17 90)
       (effects
         (font (size 1.27 1.27))
@@ -5422,7 +5422,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Diode_SMD:D_SOD-123F"
+    (property "Footprint" "Diode_SMD:Nexperia_CFP3_SOD-123W"
       (at 100.33 90.17 0)
       (effects
         (font (size 1.27 1.27))
@@ -8150,7 +8150,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "1.5k"
+    (property "Value" "100"
       (at 142.24 177.8 90)
       (effects
         (font (size 1.27 1.27))
@@ -8170,7 +8170,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-071K5L"
+    (property "MPN" "RC0603FR-07100RL"
       (at 142.24 173.99 90)
       (effects
         (font (size 1.27 1.27))
@@ -8184,7 +8184,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 1.5k 1% 0603"
+    (property "Description" "Resistor 100 1% 0603"
       (at 142.24 173.99 90)
       (effects
         (font (size 1.27 1.27))

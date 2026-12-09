@@ -24,7 +24,7 @@ KiCad 7 has no command line ERC or DRC. The board DRC runs through `pcbnew.Write
 
 | Block | Parts | Key decisions |
 |---|---|---|
-| Input protection | J1 (Phoenix MSTBA 5.08), F1 MF-MSMF050/60X PTC, D1 SMBJ24CA, Q1 AO3401A + D2 10 V zener + R1 | 9 to 24 V input. PTC rated 60 V so a TVS clamp event cannot exceed the fuse rating. P-FET ideal diode style reverse protection: no 0.4 V diode drop, zener keeps Vgs inside the +/-12 V rating at 24 V input. |
+| Input protection | J1 (Phoenix MSTBA 5.08), F1 MF-MSMF050/60X-2 PTC, D1 SMBJ24CA, Q1 AO3401A + D2 10 V zener + R1 | 9 to 24 V input. PTC rated 60 V so a TVS clamp event cannot exceed the fuse rating. P-FET ideal diode style reverse protection: no 0.4 V diode drop, zener keeps Vgs inside the +/-12 V rating at 24 V input. |
 | Power monitor | R2 50 mOhm 1206 Kelvin, U4 INA226 | 1.64 A full scale, 50 uA LSB. Sense traces routed by hand as true Kelvin connections (see Layout). |
 | 5 V | U1 AP63200 buck 500 kHz, L1 XAL4030 6.8 uH, 169k/30k + 100 pF feed forward | 5.31 V out so V5_SYS is about 5.0 V after the OR-ing Schottky. EN divider 100k/22k gives input undervoltage lockout (about 6.5 V on, 6.1 V off). |
 | Power path | D3, D4 PMEG4030ER, F2 USB PTC | DC input and USB VBUS diode OR-ed. USB only operation powers the logic for programming and dashboard work but is below full spec for the 5 V sensor rail (see analysis). |

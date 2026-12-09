@@ -1,0 +1,19 @@
+{
+ "violations": {
+  "silk_edge_clearance:warning": 22,
+  "silk_overlap:warning": 6
+ },
+ "unconnected_pads": 0,
+ "unwaived_errors": 0,
+ "waived": 28,
+ "waiver_rules": [
+  {
+   "match": "^\\[silk_edge_clearance\\][\\s\\S]*Line on F\\.Silkscreen",
+   "reason": "Connector body outlines (J1, J4, J5, J8 to J13) cross the board edge on purpose: these parts overhang the edge to reach the enclosure wall. The fab clips silk at the routed edge."
+  },
+  {
+   "match": "^\\[silk_overlap\\][^\\n]*\\n\\s+Rule[^\\n]*\\n\\s+@[^\\n]*Line on F\\.Silkscreen\\n\\s+@[^\\n]*Line on F\\.Silkscreen\\s*$",
+   "reason": "Two outline lines inside the same stock KiCad connector footprint (J8, J9) touch each other. Library artwork, no text involved, no effect on the print."
+  }
+ ]
+}

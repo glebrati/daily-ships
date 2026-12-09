@@ -28,7 +28,7 @@ import parts_db as db  # noqa: E402
 
 BOM_CSV = f"{gen_bom.BASENAME}_BOM.csv"
 JLC_CSV = f"{gen_bom.BASENAME}_JLCPCB_BOM.csv"
-FORBIDDEN = ("—", "–", " - ")
+FORBIDDEN = ("\u2014", "\u2013", " - ")
 
 
 def read_csv(path):
@@ -252,7 +252,7 @@ class BomTests(unittest.TestCase):
         if os.path.exists(readme):
             with open(readme, encoding="utf-8") as f:
                 text = f.read()
-            for bad in ("—", "–"):
+            for bad in ("\u2014", "\u2013"):
                 self.assertNotIn(bad, text)
             self.assertIsNone(re.search(r"[^\s|] - [^\s|]", text), "README uses ' - ' as punctuation")
 

@@ -143,7 +143,7 @@ PARTS.append(Part("J1", "Connector_Generic:Conn_01x02", "PWR IN 9-24V",
                   desc="MSTBA 2,5/2-G-5,08 pluggable header, 2 pos, 5.08 mm (mates with MSTB 2,5/2-ST-5,08, 1757019)",
                   why="Pluggable, polarised, rated well above 24 V / 1 A; standard on GSE and industrial bench equipment."))
 TWO("F1", "Device:Polyfuse", "0.5A/60V PTC", "Fuse:Fuse_1812_4532Metric", "VIN_RAW", "VIN_F", S, "pwr_in",
-    mpn="MF-MSMF050/60X", mfr="Bourns", desc="PTC resettable fuse 1812, Ihold 0.5 A, Itrip 1.0 A, Vmax 60 V",
+    mpn="MF-MSMF050/60X-2", mfr="Bourns", desc="PTC resettable fuse 1812, Ihold 0.5 A, Itrip 1.0 A, Vmax 60 V",
     why="Resettable over-current protection: bench wiring faults recover without rework.")
 TWO("D1", "Device:D_TVS", "SMBJ24CA", "Diode_SMD:D_SMB", "VIN_F", "GND", S, "pwr_in",
     mpn="SMBJ24CA", mfr="Littelfuse", desc="TVS 600 W, bidirectional, Vrwm 24 V, SMB",
@@ -178,20 +178,20 @@ IC("U1", "Regulator_Switching:AP63200WU", "AP63200WU-7", S, "buck",
    why="Small, integrated FETs, adjustable output lets V5 be set above 5 V to cancel the OR-ing diode drop.")
 C("C4", "100nF", "BUCK_BST", "BUCK_SW", S, "buck", why="Bootstrap capacitor.")
 TWO("L1", "Device:L", "6.8uH", "Inductor_SMD:L_Coilcraft_XAL4030-XXX", "BUCK_SW", "V5_BUCK", S, "buck",
-    mpn="XAL4030-682MEB", mfr="Coilcraft", desc="Shielded power inductor 6.8 uH, 4x4x3.1 mm",
+    mpn="XAL4030-682MEC", mfr="Coilcraft", desc="Shielded power inductor 6.8 uH, 4x4x3.1 mm",
     why="Verified Isat 3.6 A / DCR 67 mOhm. At 500 kHz ripple is 1.2 A p-p at 24 V in, peak 0.9 A at 0.3 A load (calc. in report); shielded to keep flux away from the AFE.")
 R("R5", "169k", "V5_BUCK", "BUCK_FB", S, "buck", why="Vout = 0.8 V x (1 + 169k/30k) = 5.31 V; divider impedance matches the vendor EVM.")
 R("R6", "30k", "BUCK_FB", "GND", S, "buck")
 C("C34", "100pF C0G", "V5_BUCK", "BUCK_FB", S, "buck", why="Feed-forward capacitor as in the AP63200 EVM (improves transient response).")
 C("C5", "22uF", "V5_BUCK", "GND", S, "buck")
 C("C6", "22uF", "V5_BUCK", "GND", S, "buck")
-TWO("D3", "Device:D_Schottky", "PMEG4030ER", "Diode_SMD:D_SOD-123F", "V5_SYS", "V5_BUCK", S, "oring",
+TWO("D3", "Device:D_Schottky", "PMEG4030ER", "Diode_SMD:Nexperia_CFP3_SOD-123W", "V5_SYS", "V5_BUCK", S, "oring",
     mpn="PMEG4030ER", mfr="Nexperia", desc="Schottky 40 V 3 A, SOD-123W",
     why="OR-ing: blocks USB back-feeding the buck output (sync buck high-side body diode would back-power VIN).")
 TWO("F2", "Device:Polyfuse", "0.5A PTC", "Fuse:Fuse_1206_3216Metric", "VBUS", "VBUS_F", S, "oring",
-    mpn="MF-NSMF050", mfr="Bourns", desc="PTC resettable fuse 1206, Ihold 0.5 A, Itrip 1.0 A, Vmax 13.2 V",
+    mpn="MF-NSMF050-2", mfr="Bourns", desc="PTC resettable fuse 1206, Ihold 0.5 A, Itrip 1.0 A, Vmax 13.2 V",
     why="Keeps a board fault from pulling more than the USB 2.0 port budget.")
-TWO("D4", "Device:D_Schottky", "PMEG4030ER", "Diode_SMD:D_SOD-123F", "V5_SYS", "VBUS_F", S, "oring",
+TWO("D4", "Device:D_Schottky", "PMEG4030ER", "Diode_SMD:Nexperia_CFP3_SOD-123W", "V5_SYS", "VBUS_F", S, "oring",
     mpn="PMEG4030ER", mfr="Nexperia", desc="Schottky 40 V 3 A, SOD-123W",
     why="USB OR-ing diode; the buck path (5.28 V - Vf) wins whenever VIN is present.")
 C("C7", "22uF", "V5_SYS", "GND", S, "oring")
@@ -227,7 +227,8 @@ C("C18", "100nF", "V5_SENSE", "GND", S, "hk")
 R("R11", "10k", "5V_EXC", "VEXC_SENSE", S, "hk")
 R("R12", "10k", "VEXC_SENSE", "GND", S, "hk")
 C("C19", "100nF", "VEXC_SENSE", "GND", S, "hk")
-R("R13", "1.5k", "+3V3", "LED_PWR_A", S, "hk")
+R("R13", "100", "+3V3", "LED_PWR_A", S, "hk",
+  why="InGaN green Vf is about 2.7 to 3.0 V at a few mA: 100 Ohm from 3.3 V gives roughly 3 to 6 mA. A 1.5k part would leave well under 1 mA.")
 TWO("D5", "Device:LED", "PWR green", "LED_SMD:LED_0603_1608Metric", "GND", "LED_PWR_A", S, "hk",
     mpn="150060GS75000", mfr="Wurth Elektronik", desc="LED green 0603", why="Hard-wired power-good indicator.")
 for i, net in enumerate(["VIN_BUS", "V5_SYS", "+3V3", "5V_EXC", "5V_A", "GND"], start=1):
@@ -309,10 +310,10 @@ PARTS.append(Part("SW3", "Switch:SW_Push", "ACK", "Button_Switch_SMD:SW_SPST_TL3
 R("R21", "10k", "+3V3", "HW_REV", S, "hmi", why="Hardware revision ID divider: rev A = 1.65 V.")
 R("R22", "10k", "HW_REV", "GND", S, "hmi")
 for ref, rref, net, color, r, mpn in (
-        ("D6", "R23", "LED_RUN", "RUN green", "1k", "150060GS75000"),
-        ("D7", "R24", "LED_CAUTION", "CAUTION amber", "1k", "150060YS75000"),
+        ("D6", "R23", "LED_RUN", "RUN green", "100", "150060GS75000"),
+        ("D7", "R24", "LED_CAUTION", "CAUTION yellow", "1k", "150060YS75000"),
         ("D8", "R25", "LED_WARNING", "WARNING red", "1k", "150060RS75000"),
-        ("D9", "R26", "LED_LOG", "LOG blue", "330", "150060BS75000")):
+        ("D9", "R26", "LED_LOG", "LOG blue", "100", "150060BS75000")):
     R(rref, r, net, net + "_A", S, "hmi")
     TWO(ref, "Device:LED", color, "LED_SMD:LED_0603_1608Metric", "GND", net + "_A", S, "hmi",
         mpn=mpn, mfr="Wurth Elektronik", desc=f"LED {color} 0603",

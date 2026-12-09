@@ -9697,7 +9697,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "1k"
+    (property "Value" "100"
       (at 279.4 113.03 90)
       (effects
         (font (size 1.27 1.27))
@@ -9717,7 +9717,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-071KL"
+    (property "MPN" "RC0603FR-07100RL"
       (at 279.4 109.22 90)
       (effects
         (font (size 1.27 1.27))
@@ -9731,7 +9731,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 1k 1% 0603"
+    (property "Description" "Resistor 100 1% 0603"
       (at 279.4 109.22 90)
       (effects
         (font (size 1.27 1.27))
@@ -10024,7 +10024,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "CAUTION amber"
+    (property "Value" "CAUTION yellow"
       (at 295.91 125.73 0)
       (effects
         (font (size 1.27 1.27))
@@ -10058,7 +10058,7 @@
         hide
       )
     )
-    (property "Description" "LED CAUTION amber 0603"
+    (property "Description" "LED CAUTION yellow 0603"
       (at 295.91 120.65 0)
       (effects
         (font (size 1.27 1.27))
@@ -10351,7 +10351,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "330"
+    (property "Value" "100"
       (at 303.53 137.16 90)
       (effects
         (font (size 1.27 1.27))
@@ -10371,7 +10371,7 @@
         hide
       )
     )
-    (property "MPN" "RC0603FR-07330RL"
+    (property "MPN" "RC0603FR-07100RL"
       (at 303.53 133.35 90)
       (effects
         (font (size 1.27 1.27))
@@ -10385,7 +10385,7 @@
         hide
       )
     )
-    (property "Description" "Resistor 330 1% 0603"
+    (property "Description" "Resistor 100 1% 0603"
       (at 303.53 133.35 90)
       (effects
         (font (size 1.27 1.27))
