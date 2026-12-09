@@ -8,7 +8,8 @@ The requirement table lives here, in one place, so that the requirements
 document, the CSV matrix, the design calculations (analysis/calc.py) and the
 test plan (docs/test_plan.md) cannot drift apart. validate() enforces:
 
-* every requirement has an ID, a method and one of the four allowed statuses;
+* every requirement has an ID, a method and a status allowed for that method;
+* a SIL status carries a dated SIL run record, and a partial one says what is open;
 * "Verified by analysis" cites an AN section and none of its calc checks is negative;
 * "Verified by inspection" states what was inspected;
 * every calc check names a requirement that exists here;
@@ -35,9 +36,12 @@ DOCS = os.path.join(ROOT, "docs")
 sys.path.insert(0, HERE)
 
 VA, VI, SIL, HWT = "Verified by analysis", "Verified by inspection", "Planned: SIL", "Pending hardware test"
-STATUSES = (VA, VI, SIL, HWT)
+VS, PS = "Verified by SIL", "Partly verified by SIL"
+STATUSES = (VA, VI, VS, PS, SIL, HWT)
+SIL_RUN = "SIL run 2026-12-09"
 METHODS = {"A": "Analysis", "I": "Inspection", "T": "Test (hardware)", "S": "Simulation (SIL)"}
 PRIMARY_STATUS = {"A": VA, "I": VI, "S": SIL, "T": HWT}
+ALLOWED_STATUS = {"A": (VA,), "I": (VI,), "S": (VS, PS, SIL), "T": (HWT,)}
 INSPECTED = "Inspection 2026-12-09"
 DASHES = (chr(0x2014), chr(0x2013), " " + "-" + " ")
 
@@ -463,6 +467,86 @@ REQS = [
 ]
 
 
+
+# ------------------------------------------------------------------ SIL results
+# Results of the software test campaign run on 2026-12-09 (make -C firmware test sil,
+# node --test dashboard/test, bridge unit tests, dashboard/tools/sil_smoke.mjs).
+# Each entry was written after reading the test source. "Verified by SIL" means the
+# acceptance criterion is fully exercised in simulated time; "Partly verified by SIL"
+# names what is still open. Nothing here says anything about timing on silicon.
+SIL_RESULTS = {
+    "SAF-007": (PS, "test_sil_faults test_run: an excitation short injected at 45.0 s turns EXC_EN off by 45.05 s "
+                    "and one retry restores it; EXC_OC raised with an EVENT (test_events)",
+                "Input current below the F1 trip current needs hardware (TC-HW-08B)."),
+    "SYS-002": (PS, "test_sil_nominal test_stream_and_health: 5972 TLM in 60 s, every frame with 14 channels, "
+                    "0 sequence gaps, maximum gap 10 ms in simulated time",
+                "Jitter below 1 ms on the target needs TC-FW-09."),
+    "SYS-005": (PS, "test_sil_nominal test_boot (BOOT, BIT, MONITOR), test_sil_record test_record_and_dump "
+                    "(MONITOR to RECORD and back), sil_smoke.mjs (CAL entered and left), test_commands "
+                    "(SAFE not reachable by SET_MODE: BAD_ARG)",
+                "BIT failure leading to SAFE is not exercised in the SIL yet."),
+    "SYS-006": (PS, "test_sil_faults test_alarms and test_events: limit crossings raise caution and warning, "
+                    "with their EVENT, inside the expected windows",
+                "Latency from a step to the EVENT is not measured in the SIL; analysis gives 92 ms (C-23b)."),
+    "SYS-007": (PS, "test_sil_faults test_alarms: TC1 caution then warning with EVENT, value above 200 degC",
+                "Latency from a step to the EVENT is not measured in the SIL; analysis gives 271 ms (C-23c)."),
+    "SYS-009": (VS, "sil_smoke.mjs: all 12 host commands sent from the console and acknowledged, LOG_DUMP to CSV, "
+                    "823 frames 0 errors; screenshot tours show the 14 channels, annunciator, events and faults "
+                    "pages; policy.test.mjs: the command surface is exactly the 12 ICD commands", ""),
+    "SYS-010": (PS, "test_sil_nominal test_boot: BIT runs at boot and HEALTH.bit_result reports pass for every "
+                    "device and rail",
+                "Detection of each BIT failure (one device or rail at a time) is not exercised yet."),
+    "SYS-011": (VS, "test_core_proto (C core, used by firmware and SIL), icd_vectors.test.mjs (dashboard), "
+                    "test_bridge test_unframe_every_golden_vector (bridge): all 12 golden vectors identical", ""),
+    "SYS-012": (PS, "test_sil_nominal test_boot: MONITOR reached and asserted at 3.0 s of simulated time",
+                "Power up time from VIN and USB only operation need hardware (TC-HW-07, TC-FW-04)."),
+    "FW-003": (VS, "test_core_framing (501 checks: COBS, CRC, malformed frames); test_sil_record "
+                   "test_rx_errors_counted (bad CRC, bad COBS, short frame counted, no ACK; wrong length gets "
+                   "BAD_LEN) and test_commands (UNKNOWN, BAD_LEN)", ""),
+    "FW-004": (PS, "test_core_filter: median of 3, IIR at fc 10 Hz and fs 200 Hz against the sampled RC "
+                   "response, median then IIR, moving average of 4",
+                "The effect of SET_CAL gain and offset on engineering values is not checked by a test."),
+    "FW-005": (PS, "test_core_fault_alarm: count and time debounce, set and clear edges, fault classes; "
+                   "test_sil_faults test_events: every fault edge seen in TLM has its EVENT within 50 ms",
+                ("The SIL fault profile raises TC2_OPEN, AIN4_RANGE and EXC_OC (plus STALE and the AIN range bits during the "
+                 "excitation cut); the detection conditions of the other fault bits are not exercised by a test, only "
+                 "the debounce mechanism is unit tested.")),
+    "FW-006": (VS, "test_core_fault_alarm: persistence and hysteresis, low limits, latch until ACK, NaN and "
+                   "invalid samples, inhibit, master state; test_sil_faults test_alarms: latched warnings "
+                   "cleared by ACK at 58.0 s", ""),
+    "FW-007": (PS, "test_core_storage (3416 checks: page assembly, pre erase ordering, full log, recovery); "
+                   "test_sil_record test_record_and_dump: every record written in RECORD read back by LOG_DUMP; "
+                   "no tick overrun in the SIL runs",
+                "Dump pacing on the UART at full log size needs TC-FW-07."),
+    "FW-008": (PS, "sil_smoke.mjs: each of the 12 commands answered by one ACK; test_sil_record test_commands: "
+                   "SET_CAL outside CAL gets BAD_STATE, UNKNOWN and BAD_LEN result codes",
+                "The full command by mode matrix is TC-FW-10."),
+    "FW-009": (VS, "test_core_storage test_cfg_flash_ab and test_cfg_select: two slots with sequence number "
+                   "and CRC, corruption and power loss during a save keep the previous valid configuration", ""),
+    "FW-010": (PS, "test_sil_nominal: excitation on in MONITOR; test_sil_faults test_run: off within 50 ms of "
+                   "the fault, one retry; sil_smoke.mjs: EXC_ENABLE 0 makes channel P1 invalid",
+                "Off from reset until BIT passed and off at entry to SAFE are not asserted by a test."),
+    "FW-011": (PS, "test_sil_nominal: tx_dropped 0, loop_overruns 0, worst ui_render 6786 B (2.71 ms at 20 MHz); "
+                   "test_sil_ui test_budget_worst_case",
+                "Dropping and counting frames when the link is busy is not exercised; tick time on silicon is TC-FW-01."),
+    "GSE-002": (PS, "screenshot tours and sil_smoke.mjs: 14 channels with units, annunciator, faults, events and "
+                    "link state shown with no console error",
+                "The refresh rate of at least 10 per second is not measured by a test."),
+    "GSE-003": (PS, "test_bridge test_recorder_and_hub and test_command_round_trip_and_recording (frames "
+                    "recorded), test_sse_relays_every_byte_paced and test_frame_times (replay paced on device time)",
+                "Replay timing accuracy against the original is not measured."),
+    "GSE-005": (SIL, "dashboard/js/app.js LINK_STALE_MS = 500 (set to the requirement on 2026-12-09)",
+                "No automated test drives the stale threshold yet."),
+}
+for _r in REQS:
+    if _r["id"] in SIL_RESULTS:
+        _st, _ev, _note = SIL_RESULTS[_r["id"]]
+        _r["status"] = _st
+        _ev = f"{SIL_RUN}: {_ev}" if _st in (VS, PS) else _ev
+        _r["evidence"] = f"{_ev}; {_r['evidence']}" if _r["evidence"] else _ev
+        if _note:
+            _r["notes"] = f"{_note} {_r['notes']}".strip()
+
 # ------------------------------------------------------------------ checks
 def calc_checks():
     import calc
@@ -498,8 +582,12 @@ def validate(checks=None):
             errs.append(f"{rid}: status {r['status']!r} not allowed")
         if r["method"] not in METHODS:
             errs.append(f"{rid}: method {r['method']!r} unknown")
-        elif PRIMARY_STATUS[r["method"]] != r["status"]:
+        elif r["status"] not in ALLOWED_STATUS[r["method"]]:
             errs.append(f"{rid}: status {r['status']!r} does not follow primary method {r['method']}")
+        if r["status"] in (VS, PS) and not r["evidence"].startswith(SIL_RUN):
+            errs.append(f"{rid}: SIL status without a dated SIL run record")
+        if r["status"] == PS and not r["notes"]:
+            errs.append(f"{rid}: partly verified without saying what is open")
         if r["status"] == VA:
             if "AN-" not in r["evidence"]:
                 errs.append(f"{rid}: verified by analysis without an AN reference")
@@ -566,7 +654,8 @@ def write_md(by_req, path):
     a("")
     a("No REMS hardware has been built. Requirements are verified by analysis (analysis/calc.py, written out as "
       "[analysis/design_calculations.md](../analysis/design_calculations.md)) and by inspection of the design "
-      "sources, or are planned for software in the loop simulation (SIL) or for hardware test "
+      "sources, or by the software tests (unit tests, software in the loop simulation (SIL), dashboard tests), or "
+      "are planned for hardware test "
       "([test_plan.md](test_plan.md)).")
     a("")
     a("## 2. Verification methods and status")
@@ -582,8 +671,10 @@ def write_md(by_req, path):
     a("")
     a(f"* **{VA}**: the analysis is complete, cited, and none of its checks has a negative margin.")
     a(f"* **{VI}**: the inspection was done on the date given, against the sources named.")
-    a(f"* **{SIL}**: verification will run in SIL once the SIL campaign is confirmed; analysis evidence that "
-      "already exists is listed.")
+    a(f"* **{VS}**: an executed unit, SIL or dashboard test covers the whole acceptance criterion, in "
+      "simulated time; the evidence names the test.")
+    a(f"* **{PS}**: executed tests cover part of the criterion; the notes say what is still open.")
+    a(f"* **{SIL}**: no executed test covers it yet; analysis evidence that already exists is listed.")
     a(f"* **{HWT}**: needs measurement on hardware; analysis predictions are listed so the test has an expected "
       "value.")
     a("")

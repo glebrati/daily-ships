@@ -33,9 +33,12 @@
                                only AF listed for I2C2                       */
 #define BRD_AF_SPI1     5u  /* GPIO_AF5_SPI1                 138  verified,
                                only AF listed for SPI1                       */
-#define BRD_AF_SPI2     5u  /* GPIO_AF5_SPI2                 139  PARTIAL:
-                               GPIO_AF6_SPI2 also exists (line 155); AF5 on
-                               PB13/PB15 is from the datasheet, UNVERIFIED   */
+#define BRD_AF_SPI2     5u  /* GPIO_AF5_SPI2                 139  verified:
+                               GPIO_AF6_SPI2 also exists (line 155), but the
+                               STM32G474RE AF table (embassy-rs
+                               stm32-data-generated, built from ST's CubeMX
+                               database, read 2026-12-09) gives AF5 for PB13
+                               SCK and PB15 MOSI; AF6 is only PC6 I2S2_MCK  */
 #define BRD_AF_SPI3     6u  /* GPIO_AF6_SPI3                 156  verified,
                                only AF listed for SPI3                       */
 #define BRD_AF_USART2   7u  /* GPIO_AF7_USART2               175  verified,

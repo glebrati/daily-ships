@@ -6894,7 +6894,7 @@
         hide
       )
     )
-    (property "Description" "Tactile switch 4.2x3.2 mm SMD"
+    (property "Description" "Tactile switch 5.2x5.2 mm SMD, low profile"
       (at 254 27.94 0)
       (effects
         (font (size 1.27 1.27))
@@ -7112,7 +7112,7 @@
         hide
       )
     )
-    (property "Description" "Tactile switch 4.2x3.2 mm SMD"
+    (property "Description" "Tactile switch 5.2x5.2 mm SMD, low profile"
       (at 316.23 27.94 0)
       (effects
         (font (size 1.27 1.27))
@@ -9404,7 +9404,7 @@
         hide
       )
     )
-    (property "Description" "Tactile switch 4.2x3.2 mm SMD"
+    (property "Description" "Tactile switch 5.2x5.2 mm SMD, low profile"
       (at 293.37 97.79 0)
       (effects
         (font (size 1.27 1.27))

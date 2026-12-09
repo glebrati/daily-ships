@@ -101,8 +101,8 @@ AF numbers are checked against `stm32g4xx_hal_driver/Inc/stm32g4xx_hal_gpio_ex.h
 | PA5 | SPI1_SCK | AF push pull, medium | 5 | `GPIO_AF5_SPI1`, 138 | verified (only SPI1 AF) |
 | PA6 | SPI1_MISO | AF, pull up | 5 | `GPIO_AF5_SPI1`, 138 | verified |
 | PA7 | SPI1_MOSI | AF push pull | 5 | `GPIO_AF5_SPI1`, 138 | verified |
-| PB13 | LCD_SCK (SPI2_SCK) | AF push pull, high | 5 | `GPIO_AF5_SPI2`, 139 | partial: `GPIO_AF6_SPI2` (155) also exists, AF5 for PB13 is from the datasheet, unverified |
-| PB15 | LCD_MOSI (SPI2_MOSI) | AF push pull, high | 5 | `GPIO_AF5_SPI2`, 139 | partial, as PB13 |
+| PB13 | LCD_SCK (SPI2_SCK) | AF push pull, high | 5 | `GPIO_AF5_SPI2`, 139 | verified: `GPIO_AF6_SPI2` (155) also exists, but the STM32G474RE AF table gives AF5 for PB13 and PB15 (see section 11) |
+| PB15 | LCD_MOSI (SPI2_MOSI) | AF push pull, high | 5 | `GPIO_AF5_SPI2`, 139 | verified, as PB13 |
 | PC10 | SPI3_SCK | AF push pull, high | 6 | `GPIO_AF6_SPI3`, 156 | verified (only SPI3 AF) |
 | PC11 | SPI3_MISO | AF, pull up | 6 | `GPIO_AF6_SPI3`, 156 | verified |
 | PC12 | SPI3_MOSI | AF push pull, high | 6 | `GPIO_AF6_SPI3`, 156 | verified |
@@ -242,8 +242,8 @@ Checked against the local ST and ARM sources while writing, and re-checked by `m
 
 ## 11. Unverified items
 
-1. SPI2 AF5 on PB13 and PB15 (the header also lists AF6 for SPI2; per pin choice needs the datasheet).
-2. ~~Pin to signal mappings~~: now verified against the KiCad STM32G474RETx symbol by `tools/check_pinmap.py` (PASS). Still unverified: the AF number for SPI2 on PB13/PB15 (AF5 assumed; the header lists AF5 and AF6 for SPI2).
+1. ~~SPI2 AF5 on PB13 and PB15~~: checked against the STM32G474RE AF table (CubeMX derived, second source), AF5 confirmed.
+2. ~~Pin to signal mappings~~: now verified against the KiCad STM32G474RETx symbol by `tools/check_pinmap.py` (PASS). The AF numbers of all 14 alternate function pins (SPI1, SPI2, SPI3, I2C2, USART2, FDCAN2) were also checked against the STM32G474RE table of embassy-rs stm32-data-generated (generated from ST's STM32CubeMX database, read 2026-12-09): 14 of 14 match, including AF5 for SPI2 on PB13 and PB15. This is a second source, not the ST datasheet itself.
 3. ~~ADC channels for PC0, PC1, PC2~~: verified as ADC1_IN6, IN7, IN8 by the same check.
 4. I2C2 `TIMINGR = 0x1032040A`: computed from remembered RM0440 rules; check with the CubeMX timing tool and a scope.
 5. Minimum ADC sampling times for VREFINT and the temperature sensor (247.5 cycles at 40 MHz = 6.2 us chosen with margin) and the ADC maximum clock (40 MHz used).
@@ -251,7 +251,7 @@ Checked against the local ST and ARM sources while writing, and re-checked by `m
 7. LSI tolerance, hence the real IWDG timeout range around 250 ms.
 8. HSI16 accuracy when the HSE fallback is active (CAN timing margin in that case).
 9. USB DFU support of the system bootloader and BOOT0 handling (AN2606).
-10. HSE start up within 100 ms with the ABM8 16 MHz crystal and 27 pF load capacitors (oscillator margin not analysed here).
+10. HSE start up within 100 ms with the ABM8 16 MHz crystal and 27 pF load capacitors. The oscillator gain margin is analysed in analysis/design_calculations.md (F-10): it holds only if the crystal C0 is below about 4.5 pF, which is open item OI-01.
 11. SPI maximum clock at 20 MHz with the chosen GPIO speeds, and the ST7789 and W25Q128JV timing at that clock (driver datasheets, not checked here).
 12. VID/PID `0xCAFE/0x4010` is a test only placeholder, not an assigned identifier.
 

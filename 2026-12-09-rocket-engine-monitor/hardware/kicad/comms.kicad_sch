@@ -2795,7 +2795,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Footprint" "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W8.61mm_P2.54mm"
+    (property "Footprint" "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile"
       (at 80.01 80.01 0)
       (effects
         (font (size 1.27 1.27))
@@ -2823,7 +2823,7 @@
         hide
       )
     )
-    (property "Description" "DIP switch 2 pos SMD"
+    (property "Description" "DIP switch 2 pos SMD, low profile, 6.7x6.64 mm body"
       (at 80.01 80.01 0)
       (effects
         (font (size 1.27 1.27))

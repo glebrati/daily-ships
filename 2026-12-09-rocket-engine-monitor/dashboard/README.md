@@ -23,6 +23,10 @@ commands: PING, GET_INFO, SET_MODE (MONITOR, RECORD, CAL only), ACK_ALARMS, SET_
 RUN_BIT and SAVE_CONFIG. Every command gets exactly one ACK, which the console correlates by sequence
 number and shows with its round trip time.
 
+![Replay of the demonstration recording: TC1 warning latched, TC2 caution](screenshots/02_warning.png)
+
+![Live against the SIL simulator through the bridge: every host command acknowledged](screenshots/10_sil_live_commands.png)
+
 ## Run it
 
 All commands are run from the repository root.

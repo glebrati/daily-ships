@@ -115,8 +115,14 @@ class TestVerification(unittest.TestCase):
 
     def test_statuses_and_safety_text(self):
         import verification
-        allowed = {"Verified by analysis", "Verified by inspection", "Planned: SIL", "Pending hardware test"}
+        allowed = {"Verified by analysis", "Verified by inspection", "Verified by SIL", "Partly verified by SIL",
+                   "Planned: SIL", "Pending hardware test"}
         self.assertTrue(all(r["status"] in allowed for r in verification.REQS))
+        # no hardware exists: nothing may claim verification by hardware test
+        self.assertFalse(any("test" in r["status"].lower() and r["status"] != "Pending hardware test"
+                             for r in verification.REQS))
+        # a SIL status may only sit on a requirement whose primary method is simulation
+        self.assertTrue(all(r["method"] == "S" for r in verification.REQS if "SIL" in r["status"]))
         saf = [r for r in verification.REQS if r["id"] == "SAF-001"][0]
         self.assertIn("All testing must be performed using safe electrical inputs", saf["text"])
 

@@ -58,7 +58,8 @@ th { background: #e8eef4; }
 tr { page-break-inside: avoid; }
 code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #f2f4f6; padding: 0 2px; }
 pre { background: #f2f4f6; padding: 6px; font-size: 7.8pt; white-space: pre-wrap; page-break-inside: avoid; }
-img { max-width: 100%; max-height: 225mm; display: block; margin: 6px auto; page-break-inside: avoid; }
+img { max-width: 100%; max-height: 120mm; display: block; margin: 6px auto; page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; break-after: avoid; }
 .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
 .cover h1 { font-size: 30pt; border: none; }
 .cover .sub { font-size: 14pt; color: #23415a; }

@@ -12,6 +12,10 @@ combustion chamber, propellant system, igniter or pressure vessel.
 
 ![assembly](renders/assembly_iso.png)
 
+![exploded view](renders/exploded.png)
+
+![interior with the lid off, built around the board STEP](renders/interior_lid_off.png)
+
 ## Contents
 
 | Path | What |

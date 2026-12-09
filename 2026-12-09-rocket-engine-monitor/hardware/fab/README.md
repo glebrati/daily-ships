@@ -32,6 +32,17 @@ placement change.
 
 All these numbers are read back from the routed board, not estimated.
 
+## Renders
+
+Rendered by KiCad from the routed board (copper, mask and silk layers as
+fabricated). The 3D view of the assembled board is in `3d/REMS-DAQ-01.step`.
+
+![Top side: F.Cu, mask and silk](renders/REMS-DAQ-01-top.png)
+
+![Bottom side: B.Cu](renders/REMS-DAQ-01-bottom.png)
+
+![Inner layer In2.Cu (signals); In1.Cu is a solid GND plane](renders/REMS-DAQ-01-in2.png)
+
 ## How the board was laid out
 
 **Placement** is explicit for everything that touches the outside world or matters

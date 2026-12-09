@@ -142,10 +142,10 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 | 59 | 2 | R51, R52 | 60.4 | Yageo | RC0603FR-0760R4L | 0603 | 0.0300 | 0.06 | partial |
 | 60 | 2 | R56, R57 | 33 | Yageo | RC0603FR-0733RL | 0603 | 0.0300 | 0.06 | partial |
 | 61 | 2 | R59, R60 | 2.2k | Yageo | RC0603FR-072K2L | 0603 | 0.0300 | 0.06 | partial |
-| 62 | 1 | SW1 | RESET | E-Switch | TL3342F160QG | SMD tactile (size conflict, see note) | 0.3500 | 0.35 | partial |
-| 63 | 1 | SW2 | BOOT/DFU | E-Switch | TL3342F160QG | SMD tactile (size conflict, see note) | 0.3500 | 0.35 | partial |
-| 64 | 1 | SW3 | ACK | E-Switch | TL3342F160QG | SMD tactile (size conflict, see note) | 0.3500 | 0.35 | partial |
-| 65 | 1 | SW4 | CAN TERM | CTS | 219-2MST | SMD DIP, 2 pos, 2.54 mm (body size conflict) | 1.0000 | 1.00 | partial |
+| 62 | 1 | SW1 | RESET | E-Switch | TL3342F160QG | SMD tactile, 5.2x5.2 mm body | 0.3500 | 0.35 | partial |
+| 63 | 1 | SW2 | BOOT/DFU | E-Switch | TL3342F160QG | SMD tactile, 5.2x5.2 mm body | 0.3500 | 0.35 | partial |
+| 64 | 1 | SW3 | ACK | E-Switch | TL3342F160QG | SMD tactile, 5.2x5.2 mm body | 0.3500 | 0.35 | partial |
+| 65 | 1 | SW4 | CAN TERM | CTS | 219-2MST | SMD DIP, 2 pos, 2.54 mm, low profile 6.7x6.64 mm body | 1.0000 | 1.00 | partial |
 | 66 | 1 | TP1 | VIN_BUS | Keystone Electronics | 5015 | SMD micro miniature | 0.4800 | 0.48 | Y |
 | 67 | 1 | TP2 | V5_SYS | Keystone Electronics | 5015 | SMD micro miniature | 0.4800 | 0.48 | Y |
 | 68 | 1 | TP3 | +3V3 | Keystone Electronics | 5015 | SMD micro miniature | 0.4800 | 0.48 | Y |
@@ -857,46 +857,46 @@ Full columns (description, links, alternates, sources) are in the CSV and XLSX. 
 
 **Line 62: TL3342F160QG** (SW1)
 
-* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
+* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey); the KiCad SW_SPST_TL3342 footprint, drawn from the E-Switch TL3342 drawing, has a 5.2 mm body outline
 * Selection reason: Hardware reset (internal, reachable through a pinhole).
 * Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
-* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. OPEN: body size conflicts with design.py description; lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
+* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. Size conflict resolved: the 4.2x3.2 mm text in design.py was wrong, the footprint was right. OPEN: lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
 
 **Line 63: TL3342F160QG** (SW2)
 
-* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
+* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey); the KiCad SW_SPST_TL3342 footprint, drawn from the E-Switch TL3342 drawing, has a 5.2 mm body outline
 * Selection reason: Hold while pressing RESET to enter the ROM USB DFU bootloader (no debugger required).
 * Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
-* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. OPEN: body size conflicts with design.py description; lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
+* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. Size conflict resolved: the 4.2x3.2 mm text in design.py was wrong, the footprint was right. OPEN: lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
 
 **Line 64: TL3342F160QG** (SW3)
 
-* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey) vs 4.2x3.2 mm in design.py
+* Key specs: Tactile SPST-NO, 160 gf, 50 mA at 12 VDC, 100k cycles, gull wing SMD; body 5.2x5.2 mm (LCSC) or 4.9x4.9 mm (DigiKey); the KiCad SW_SPST_TL3342 footprint, drawn from the E-Switch TL3342 drawing, has a 5.2 mm body outline
 * Selection reason: Front-panel alarm acknowledge (master caution/warning reset).
 * Price qty 10: USD 0.3500; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.2625; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)
 * Alternates: TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).
 * LCSC: C2886898 (verified listing)
-* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. OPEN: body size conflicts with design.py description; lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
+* Verified: partial. Source/note: LCSC C2886898, DigiKey, E-Switch product page listings, search 2026-12-09. Size conflict resolved: the 4.2x3.2 mm text in design.py was wrong, the footprint was right. OPEN: lifecycle conflicts (Octopart obsolete, Future and E-Switch active).
 
 **Line 65: 219-2MST** (SW4)
 
 * Key specs: DIP switch SPST x2, raised slide, 2.54 mm, gull wing SMD, 0.1 A, 20 VDC (DigiKey 219-2MSTR) or 50 VDC (element14); body 6.55x6.7 mm (Avnet)
-* Selection reason: Both poles switch the split terminator, so the bus stays symmetric when off.
+* Selection reason: Both poles switch the split terminator, so the bus stays symmetric when off. Footprint is the KiCad CTS 219 series land pattern (gull wing, 8.61 mm row span); the earlier 9.78x7.26 mm footprint is the CTS 204 series with the same pads (BOM I-05).
 * Price qty 10: USD 1.0000; source: estimate for the part class (no price seen for this MPN)
 * Price qty 100: USD 0.7500; source: model: qty 10 price x 0.75 (assumed price break, not seen)
 * Lifecycle: Listed (Future, element14, Newark; seen)
 * Alternates: 219-2MSTR (tape and reel, LCSC C2961978 seen).
-* Verified: partial. Source/note: Future Electronics, element14, Avnet and DigiKey (219-2MSTR) listings, search 2026-12-09. OPEN: KiCad footprint name SW_DIP_SPSTx02_Slide_9.78x7.26mm does not match the 6.55 mm body length listed.
+* Verified: partial. Source/note: Future Electronics, element14, Avnet and DigiKey (219-2MSTR) listings, search 2026-12-09. Footprint changed to the KiCad CTS 219 land pattern SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile (same pads as before). OPEN: confirm the gull wing lead form and the 8.61 mm row span on the CTS 219 drawing.
 
 **Line 66: 5015** (TP1)
 

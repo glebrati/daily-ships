@@ -11,3 +11,5 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+# report build intermediate (PDF is the deliverable)
+docs/report/REMS_Engineering_Report.html

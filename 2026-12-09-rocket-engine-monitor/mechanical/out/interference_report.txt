@@ -67,4 +67,4 @@ pairs with overlapping bounding boxes checked by boolean intersection: 297
    tallest_part_to_lid_underside            16.35
    floor_to_board_bottom                    6.0
 
-VERDICT: PASS  (71.0 s)
+VERDICT: PASS  (69.0 s)

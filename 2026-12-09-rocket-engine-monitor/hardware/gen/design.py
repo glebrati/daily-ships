@@ -268,11 +268,11 @@ C("C27", "100nF", "3V3_A", "GND", S, "mcu_dec")
 C("C28", "100nF", "3V3_A", "GND", S, "mcu_dec", why="VREF+ decoupling.")
 C("C29", "100nF", "NRST", "GND", S, "reset")
 PARTS.append(Part("SW1", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "NRST", "2": "GND"},
-                  S, "reset", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 4.2x3.2 mm SMD",
+                  S, "reset", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 5.2x5.2 mm SMD, low profile",
                   why="Hardware reset (internal, reachable through a pinhole)."))
 R("R14", "10k", "BOOT0", "GND", S, "reset", why="BOOT0 low = boot from flash.")
 PARTS.append(Part("SW2", "Switch:SW_Push", "BOOT/DFU", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "+3V3", "2": "BOOT0"},
-                  S, "reset", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 4.2x3.2 mm SMD",
+                  S, "reset", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 5.2x5.2 mm SMD, low profile",
                   why="Hold while pressing RESET to enter the ROM USB DFU bootloader (no debugger required)."))
 PARTS.append(Part("Y1", "Device:Crystal_GND24", "16MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
                   {"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"}, S, "clock",
@@ -306,7 +306,7 @@ R("R19", "33k", "VBUS_DET", "GND", S, "usb")
 R("R20", "10k", "+3V3", "USER_BTN_N", S, "hmi")
 C("C33", "100nF", "USER_BTN_N", "GND", S, "hmi", why="RC debounce (1 ms) and ESD shunt on the panel button line.")
 PARTS.append(Part("SW3", "Switch:SW_Push", "ACK", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "USER_BTN_N", "2": "GND"},
-                  S, "hmi", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 4.2x3.2 mm SMD",
+                  S, "hmi", mpn="TL3342F160QG", mfr="E-Switch", desc="Tactile switch 5.2x5.2 mm SMD, low profile",
                   why="Front-panel alarm acknowledge (master caution/warning reset)."))
 R("R21", "10k", "+3V3", "HW_REV", S, "hmi", why="Hardware revision ID divider: rev A = 1.65 V.")
 R("R22", "10k", "HW_REV", "GND", S, "hmi")
@@ -405,9 +405,12 @@ C("C61", "100nF", "+3V3", "GND", S, "can")
 R("R50", "10k", "+3V3", "CAN_STBY", S, "can")
 IC("D40", "Power_Protection:NUP2105L", "NUP2105L", S, "can", {"#1": "CANH", "#2": "CANL", "#3": "GND"},
    mpn="NUP2105LT1G", mfr="onsemi", desc="Dual-line CAN bus ESD/TVS, SOT-23", why="Purpose-built CAN bus protector.")
-PARTS.append(Part("SW4", "Switch:SW_DIP_x02", "CAN TERM", "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W8.61mm_P2.54mm",
+PARTS.append(Part("SW4", "Switch:SW_DIP_x02", "CAN TERM", "Button_Switch_SMD:SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile",
                   {"1": "CANH", "2": "CAN_TH", "3": "CANL", "4": "CAN_TL"}, S, "can", mpn="219-2MST", mfr="CTS",
-                  desc="DIP switch 2 pos SMD", why="Both poles switch the split terminator, so the bus stays symmetric when off."))
+                  desc="DIP switch 2 pos SMD, low profile, 6.7x6.64 mm body",
+                  why="Both poles switch the split terminator, so the bus stays symmetric when off. "
+                      "Footprint is the KiCad CTS 219 series land pattern (gull wing, 8.61 mm row span); "
+                      "the earlier 9.78x7.26 mm footprint is the CTS 204 series with the same pads (BOM I-05)."))
 R("R51", "60.4", "CAN_TH", "CAN_MID", S, "can", why="Split termination 2 x 60.4 Ohm = 120.8 Ohm.")
 R("R52", "60.4", "CAN_MID", "CAN_TL", S, "can")
 C("C62", "4.7nF C0G", "CAN_MID", "GND", S, "can", why="Common-mode filter of split termination.")
