@@ -130,6 +130,59 @@ SOURCING = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Economy assembly variant: REMS-DAQ-01_JLCPCB_BOM_eco.csv and _CPL_eco.csv.
+# JLCPCB charges a loading fee for every distinct "extended" part (about 3 USD
+# each when this was written; the quote shows it as the extended components
+# fee). With 60 distinct extended parts that fee is the largest single line
+# of a small order. The variant changes no design value: it only
+#   * uses a JLCPCB basic part where one exists with the same value, package
+#     and ratings (read from the JLCPCB parts API on ECO_SNAPSHOT), and
+#   * leaves a few parts off the machine assembly, to be soldered by hand.
+# ---------------------------------------------------------------------------
+ECO_SNAPSHOT = "2026-12-10"
+
+# design MPN -> JLCPCB basic part with identical value, package and ratings
+BASIC_EQUIV = {
+    "CL10B104KB8NNNC": _e("C14663", "substitute", 36267836, lib="basic", mpn="CC0603KRX7R9BB104", mfr="YAGEO",
+                          note="100 nF, 50 V, X7R, 10 %, 0603: same ratings as the design part."),
+    "GRM1885C1H101JA01D": _e("C14858", "substitute", 3867255, lib="basic", mpn="CL10C101JB8NNNC", mfr="Samsung",
+                             note="100 pF, 50 V, C0G, 5 %, 0603: same ratings as the design part."),
+    "150060RS75000": _e("C2286", "substitute", 9823675, lib="basic", mpn="KT-0603R", mfr="Hubei KENTO",
+                        note="Red 0603 LED, 615 to 630 nm, Vf 1.8 to 2.4 V: same colour, package and drive."),
+}
+for _mpn, _lcsc, _stock, _sub, _val, _pw in (
+        ("RC0603FR-0747KL", "C25819", 4069843, "0603WAF4702T5E", "47 kOhm", "0.1 W"),
+        ("RC0603FR-07100KL", "C25803", 18518654, "0603WAF1003T5E", "100 kOhm", "0.1 W"),
+        ("RC0603FR-0722KL", "C31850", 1624088, "0603WAF2202T5E", "22 kOhm", "0.1 W"),
+        ("RC0603FR-0730KL", "C22984", 1672101, "0603WAF3002T5E", "30 kOhm", "0.1 W"),
+        ("RC0603FR-0710KL", "C25804", 47393572, "0603WAF1002T5E", "10 kOhm", "0.1 W"),
+        ("RC0603FR-07100RL", "C22775", 12187688, "0603WAF1000T5E", "100 Ohm", "0.1 W"),
+        ("RC0603FR-075K1L", "C23186", 14291632, "0603WAF5101T5E", "5.1 kOhm", "0.1 W"),
+        ("RC0603FR-071ML", "C22935", 4910787, "0603WAF1004T5E", "1 MOhm", "0.1 W"),
+        ("RC0603FR-0733KL", "C4216", 2174246, "0603WAF3302T5E", "33 kOhm", "0.1 W"),
+        ("RC0603FR-071KL", "C21190", 36343841, "0603WAF1001T5E", "1 kOhm", "0.1 W"),
+        ("RC0603FR-0733RL", "C23140", 3875689, "0603WAF330JT5E", "33 Ohm", "0.1 W"),
+        ("RC0603FR-072K2L", "C4190", 4608150, "0603WAF2201T5E", "2.2 kOhm", "0.1 W"),
+        ("RC1206FR-074K7L", "C17936", 1881418, "1206W4F4701T5E", "4.7 kOhm", "0.25 W, 200 V")):
+    BASIC_EQUIV[_mpn] = _e(_lcsc, "substitute", _stock, lib="basic", mpn=_sub, mfr="UNI-ROYAL",
+                           note=f"{_val}, 1 %, {_pw}, 100 ppm/K thick film, same package: same ratings as the "
+                                f"design part.")
+
+# references left off the economy assembly, to solder by hand
+_THT = "through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+ECO_HAND = {
+    "U2": "0 in stock at JLCPCB on 2026-12-10 (BOM issue I-22); SOT-223, easy to hand solder",
+    "J7": "Qwiic expansion connector, optional (no firmware function needs it); JLCPCB minimum order is 43 pieces",
+    **{r: _THT for r in ("J1", "J3", "J5", "J6", "J8", "J9", "J10", "J11", "J12", "J13")},
+}
+
+
+def eco_source(mpn: str):
+    """Sourcing entry used by the economy variant for a design MPN."""
+    return BASIC_EQUIV.get(mpn) or SOURCING.get(mpn)
+
+
 def lcsc_for(mpn: str) -> str:
     e = SOURCING.get(mpn)
     return e["lcsc"] if e else ""

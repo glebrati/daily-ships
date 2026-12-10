@@ -10,7 +10,7 @@ Le projet ne contient aucun moteur, aucun ergol, aucun allumeur et aucun systèm
 
 | Poste | Où | Estimation |
 |---|---|---|
-| 5 circuits imprimés 4 couches ENIG, dont 2 assemblés | JLCPCB | le devis JLCPCB donne le prix exact ; 60 références sur 66 sont de type « extended » : JLCPCB facture un forfait de chargement pour chacune, c'est une part importante du prix |
+| 5 circuits imprimés 4 couches, dont 1 ou 2 assemblés | JLCPCB | le devis JLCPCB donne le prix exact. La plus grosse ligne est le forfait « extended » (environ 3 USD par référence) : la variante économique de la section 1.7 le fait passer de 60 à 37 références |
 | Kit de banc (capteurs, fiches, alimentation, écran, visserie) | `hardware/bom/bench_kit.md` | environ 143 USD, plus 50 USD d'options |
 | Sonde ST-LINK (seulement si le flash par USB échoue) | ST, DigiKey, Mouser | voir section 5 |
 | Filament PETG | | moins de 150 g |
@@ -44,7 +44,7 @@ La dernière ligne doit afficher `RESULT: all lines in stock`. Une ligne marqué
 | Dimensions | 100 x 76 mm (détecté depuis le zip) |
 | PCB Qty | 5 |
 | PCB Thickness | 1.6 mm |
-| Surface Finish | ENIG (indispensable pour les boîtiers au pas de 0,5 mm) |
+| Surface Finish | ENIG conseillé (surface plate pour U5 et U4 au pas de 0,5 mm). HASL sans plomb coûte moins cher et passe en général à ce pas, avec un peu plus de risque de pont de soudure |
 | Couleur du masque, sérigraphie | vert, blanc |
 | Outer / inner copper | 1 oz / 0.5 oz (valeurs par défaut) |
 | Via Covering | Tented |
@@ -71,6 +71,31 @@ Le routage a été fait par un routeur automatique. Il respecte toutes les règl
 
 * **U2 (AP7361C-33E-13)** : 5 pièces en stock le 2026-12-09, **0 le 2026-12-10**. S'il manque toujours, retire U2 de l'assemblage (décoche sa ligne dans la BOM JLCPCB, le reste de la carte est monté normalement). Achète le même composant chez DigiKey ou Mouser et soude ce composant à la main : c'est un boîtier SOT-223, gros et facile.
 * Pour toute autre pièce : relance `jlcpcb.py --check`, puis cherche le même MPN dans l'outil de choix de pièces de JLCPCB. Ne remplace jamais une pièce par une autre de brochage différent sans relire le schéma.
+
+### 1.7 Variante économique (recommandée si le devis est trop cher)
+
+Trois fichiers remplacent la BOM et le CPL de la section 1.2. Aucune valeur du schéma ne change.
+
+| Étape JLCPCB | Fichier |
+|---|---|
+| BOM (assemblage) | `hardware/bom/REMS-DAQ-01_JLCPCB_BOM_eco.csv` |
+| CPL (placement) | `hardware/bom/REMS-DAQ-01_JLCPCB_CPL_eco.csv` |
+| Pièces à souder à la main | `hardware/bom/REMS-DAQ-01_hand_solder_eco.csv` |
+
+Ce qui change :
+
+* **16 références remplacées par une pièce « basic » JLCPCB** de même valeur, même boîtier, même tolérance et même puissance ou tension (13 résistances, le condensateur 100 nF X7R, le 100 pF C0G, la LED rouge). Les pièces basic n'ont pas de forfait. Le détail et la raison de chaque remplacement sont dans `hardware/bom/jlcpcb.py` (`BASIC_EQUIV`).
+* **12 pièces à souder à la main**, retirées de l'assemblage : les 10 connecteurs traversants (J1, J3, J5, J6, J8 à J13, les soudures les plus faciles de la carte), U2 (en rupture, boîtier SOT-223) et J7, le connecteur Qwiic optionnel (aucune fonction du firmware n'en dépend ; JLCPCB impose d'en acheter 43). Commande-les chez LCSC, DigiKey ou Mouser avec les codes du fichier ; pour 1 carte, les connecteurs coûtent environ 7 USD.
+* **Assemble 1 carte au lieu de 2** si le budget est serré : les 4 autres circuits restent nus, tu pourras en assembler une plus tard.
+
+Estimation avec les prix JLCPCB du 2026-12-10, pièces assemblées plus forfait extended à 3 USD, sans le circuit nu, le montage ni le port :
+
+| Commande | 2 cartes assemblées | 1 carte assemblée |
+|---|---|---|
+| BOM complète (section 1.2) | environ 328 USD | environ 282 USD |
+| Variante économique | environ 226 USD | environ 183 USD |
+
+Le reste du coût d'une carte vient surtout des circuits intégrés (MCU, ADC, convertisseurs thermocouple) : il ne baisse plus sans changer le schéma.
 
 ## 2. Acheter le reste
 

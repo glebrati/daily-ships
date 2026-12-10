@@ -37,7 +37,7 @@ sources de ce qui reste à mesurer.
 | Carte | 100 x 76 mm, 4 couches, 184 composants, 1493 segments, 293 vias |
 | DRC KiCad 7 | 0 erreur, 0 connexion manquante, 28 avertissements de sérigraphie justifiés |
 | Cohérence schéma et carte | 525 broches comparées, 0 écart |
-| Coût BOM | 90,38 USD par carte pour 5 cartes (estimations signalées comme telles) ; chaque ligne JLCPCB a un code LCSC, tout était en stock le 2026-12-10 |
+| Coût BOM | 90,38 USD par carte pour 5 cartes (estimations signalées comme telles) ; chaque ligne JLCPCB a un code LCSC ; le 2026-12-10 tout était en stock sauf U2. Variante d'assemblage économique (37 références extended au lieu de 60) : section 1.7 du guide |
 | Firmware | C11, boucle 100 Hz non bloquante ; cible : 39 252 o de flash sur 128 Ko, 0 warning ; binaire prêt à flasher dans `firmware/release/` |
 | Tests logiciels | 15 exécutables firmware (5317 vérifications), 155 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
 | Exigences | 72 : 22 vérifiées par analyse, 13 par inspection, 5 par simulation, 15 partiellement par simulation, 1 prévue en simulation, 16 en attente de matériel |

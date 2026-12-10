@@ -31,7 +31,7 @@ and every number was copied from its output.
 | PCB | Footprints against the KiCad libraries | Inspection | 184 of 184 match |
 | Firmware to board | `tools/check_pinmap.py`: every `board.h` pin against the schematic net and the MCU symbol | Inspection | PASS, 43 pin defines and 7 reset state pins |
 | Firmware to MCU | Alternate function numbers against a CubeMX derived STM32G474RE table | Inspection | 14 of 14 match |
-| BOM | `hardware/bom/test_bom.py` | Inspection | 22 tests OK (including JLCPCB sourcing complete and BOM matching the CPL) |
+| BOM | `hardware/bom/test_bom.py` | Inspection | 23 tests OK (including JLCPCB sourcing complete, BOM matching the CPL, and the economy variant keeping every part and position) |
 | Design calculations | `analysis/calc.py --check` | Analysis | 90 checks: 66 OK, 20 tight, 4 negative and each waived by a finding |
 | Requirements | `analysis/verification.py --check` | Inspection | 72 requirements consistent with calculations and test plan |
 | Firmware | `make -C firmware test sil`, 15 executables with sanitizers | Simulation | 5317 checks, 0 failed |

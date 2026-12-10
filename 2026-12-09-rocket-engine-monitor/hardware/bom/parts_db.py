@@ -912,7 +912,7 @@ ISSUES: list[dict] = [
     dict(id="I-21", refs="U5, D1, F1, SW1, SW2, SW3, SW4, J2, U8, U9", status="note",
          text="JLCPCB stock on 2026-12-09 forced these assembly choices (jlcpcb.py): U5 STM32G474RBT6 instead of RET6 (same datasheet and pinout, 128 KB flash, firmware 39 KB); D1 ST SMBJ24CA-TR instead of the Littelfuse code (same JEDEC type); F1 Littelfuse 1812L050/60MR instead of Bourns MF-MSMF050/60X-2 (same ratings); SW1 to SW3 TL3342F260QG (260 gf); SW4, J2, U8 and U9 the same parts on tape and reel. Run python3 jlcpcb.py --check N before ordering."),
     dict(id="I-22", refs="U2", status="open, stock",
-         text="AP7361C-33E-13 had only 5 in stock at JLCPCB on 2026-12-09 and no pin compatible replacement was found there (its SOT-223 pinout is IN, GND tab, OUT; 1117 type regulators are GND, OUT tab, IN). If short at order time, leave U2 unplaced and solder it by hand from a DigiKey or Mouser order."),
+         text="AP7361C-33E-13 had only 5 in stock at JLCPCB on 2026-12-09 and 0 on 2026-12-10 (`jlcpcb.py --check 2` reports it SHORT), and no pin compatible replacement was found there (its SOT-223 pinout is IN, GND tab, OUT; 1117 type regulators are GND, OUT tab, IN). If short at order time, leave U2 unplaced and solder it by hand from a DigiKey or Mouser order. The economy assembly files (REMS-DAQ-01_JLCPCB_BOM_eco.csv) already leave it off."),
     dict(id="I-23", refs="Y1, C30, C31", status="closed",
          text="Crystal changed from ABM8-16.000MHZ-B2-T (CL 18 pF, ESR 70 Ohm, C0 7 pF max: critical gm 1.77 mA/V, above the STM32G474 Gmcritmax 1.5 mA/V) to YXC X322516MLB4SI (CL 9 pF, ESR 50 Ohm, C0 3 pF max: 0.30 mA/V) with 8.2 pF C0G load capacitors. Same 3225 footprint and pin use. Analysis F-10, AN-17.")
 ]

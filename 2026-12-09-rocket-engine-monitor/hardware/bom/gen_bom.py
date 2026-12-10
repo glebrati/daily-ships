@@ -10,6 +10,8 @@ Outputs (hardware/bom/):
   REMS-DAQ-01_BOM.xlsx         sheets: BOM, Bench kit, Summary, Assembly (JLCPCB), Issues
   REMS-DAQ-01_BOM.md           readable BOM with cost summary and line notes
   REMS-DAQ-01_JLCPCB_BOM.csv   assembly BOM: Comment, Designator, Footprint, LCSC Part #
+  REMS-DAQ-01_JLCPCB_BOM_eco.csv, REMS-DAQ-01_JLCPCB_CPL_eco.csv, REMS-DAQ-01_hand_solder_eco.csv
+                               economy assembly variant (jlcpcb.BASIC_EQUIV, jlcpcb.ECO_HAND)
   bench_kit.csv / bench_kit.md off-board demonstrator kit
   ISSUES.md                    issues for the lead (auto checks plus curated list)
 
@@ -289,6 +291,47 @@ def jlc_rows(lines):
         src = jlcpcb.SOURCING.get(ln["mpn"])
         comment = ln["value"] if not src or src["kind"] == "exact" else f"{ln['value']} ({src['mpn']})"
         rows.append([comment, ",".join(ln["refs"]), fp, src["lcsc"] if src else ln["lcsc"]])
+    return rows
+
+
+def jlc_rows_eco(lines):
+    """Economy variant: basic equivalents where they exist, hand soldered parts left off."""
+    rows = []
+    for ln in lines:
+        if ln["pcb_feature"] or ln["dnp"] == "Y":
+            continue
+        if all(r.startswith("TP") for r in ln["refs"]):
+            continue
+        refs = [r for r in ln["refs"] if r not in jlcpcb.ECO_HAND]
+        if not refs:
+            continue
+        fp = ln["fp"].split(":", 1)[-1]
+        src = jlcpcb.eco_source(ln["mpn"])
+        comment = ln["value"] if not src or src["kind"] == "exact" else f"{ln['value']} ({src['mpn']})"
+        rows.append([comment, ",".join(refs), fp, src["lcsc"] if src else ln["lcsc"]])
+    return rows
+
+
+def cpl_rows_eco(cpl_path, keep):
+    with open(cpl_path, newline="", encoding="utf-8") as f:
+        rd = csv.reader(f)
+        header = next(rd)
+        rows = [r for r in rd if r[0] in keep]
+    return header, rows
+
+
+HAND_COLUMNS = ["Designator", "Qty per board", "Value", "Manufacturer", "MPN", "LCSC Part #", "Why by hand"]
+
+
+def hand_rows_eco(lines):
+    rows = []
+    for ln in lines:
+        refs = [r for r in ln["refs"] if r in jlcpcb.ECO_HAND]
+        if not refs:
+            continue
+        src = jlcpcb.SOURCING.get(ln["mpn"])
+        rows.append([",".join(refs), len(refs), ln["value"], ln["mfr"], ln["mpn"],
+                     src["lcsc"] if src else ln["lcsc"], jlcpcb.ECO_HAND[refs[0]]])
     return rows
 
 
@@ -703,6 +746,12 @@ def write_all(outdir=HERE, data=None):
     p = lambda name: os.path.join(outdir, name)  # noqa: E731
     write_csv(p(f"{BASENAME}_BOM.csv"), BOM_COLUMNS, [bom_row(ln) for ln in data["lines"]])
     write_csv(p(f"{BASENAME}_JLCPCB_BOM.csv"), JLC_COLUMNS, jlc_rows(data["lines"]))
+    eco = jlc_rows_eco(data["lines"])
+    write_csv(p(f"{BASENAME}_JLCPCB_BOM_eco.csv"), JLC_COLUMNS, eco)
+    keep = {r for row in eco for r in row[1].split(",")}
+    cpl_head, cpl = cpl_rows_eco(os.path.join(ROOT, "hardware", "fab", "assembly", f"{BASENAME}_JLCPCB_CPL.csv"), keep)
+    write_csv(p(f"{BASENAME}_JLCPCB_CPL_eco.csv"), cpl_head, cpl)
+    write_csv(p(f"{BASENAME}_hand_solder_eco.csv"), HAND_COLUMNS, hand_rows_eco(data["lines"]))
     write_csv(p("bench_kit.csv"), KIT_COLUMNS, [kit_row(k) for k in data["kit"]])
     write_md(p(f"{BASENAME}_BOM.md"), data)
     write_kit_md(p("bench_kit.md"), data)

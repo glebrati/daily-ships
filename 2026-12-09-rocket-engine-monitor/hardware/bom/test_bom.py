@@ -28,6 +28,9 @@ import parts_db as db  # noqa: E402
 
 BOM_CSV = f"{gen_bom.BASENAME}_BOM.csv"
 JLC_CSV = f"{gen_bom.BASENAME}_JLCPCB_BOM.csv"
+ECO_BOM = f"{gen_bom.BASENAME}_JLCPCB_BOM_eco.csv"
+ECO_CPL = f"{gen_bom.BASENAME}_JLCPCB_CPL_eco.csv"
+ECO_HAND = f"{gen_bom.BASENAME}_hand_solder_eco.csv"
 FORBIDDEN = ("\u2014", "\u2013", " - ")
 
 
@@ -226,6 +229,46 @@ class BomTests(unittest.TestCase):
             if e["kind"] != "exact":
                 self.assertTrue(e["mpn"] and e["note"], mpn)
 
+    def test_eco_variant(self):
+        """Economy files: same parts and positions, basic equivalents only where ratings match, rest by hand."""
+        import jlcpcb
+        eco = read_csv(os.path.join(self.tmp, ECO_BOM))
+        hand = read_csv(os.path.join(self.tmp, ECO_HAND))
+        eco_refs = [x for row in eco for x in row["Designator"].split(",")]
+        hand_refs = [x for row in hand for x in row["Designator"].split(",")]
+        full_refs = [x for row in self.jlc for x in row["Designator"].split(",")]
+        self.assertEqual(len(eco_refs), len(set(eco_refs)))
+        self.assertEqual(set(hand_refs), set(jlcpcb.ECO_HAND))
+        self.assertFalse(set(eco_refs) & set(hand_refs))
+        self.assertEqual(sorted(eco_refs + hand_refs), sorted(full_refs))
+        # the CPL keeps exactly the eco parts, with the positions of the full CPL
+        full_cpl = os.path.join(HERE, "..", "fab", "assembly", "REMS-DAQ-01_JLCPCB_CPL.csv")
+        full_pos = {r["Designator"]: r for r in read_csv(full_cpl)}
+        eco_cpl = read_csv(os.path.join(self.tmp, ECO_CPL))
+        self.assertEqual({r["Designator"] for r in eco_cpl}, set(eco_refs))
+        for r in eco_cpl:
+            self.assertEqual(r, full_pos[r["Designator"]])
+        # each basic equivalent replaces a sourced design part, is basic and says why
+        for mpn, e in jlcpcb.BASIC_EQUIV.items():
+            self.assertIn(mpn, jlcpcb.SOURCING, mpn)
+            self.assertEqual((e["kind"], e["lib"]), ("substitute", "basic"), mpn)
+            self.assertTrue(e["mpn"] and e["mfr"] and e["note"], mpn)
+            self.assertRegex(e["lcsc"], r"^C\d+$")
+        # same footprint on every line, and the swap is the only code change
+        full_by_ref = {x: row for row in self.jlc for x in row["Designator"].split(",")}
+        swapped = {jlcpcb.SOURCING[m]["lcsc"]: e["lcsc"] for m, e in jlcpcb.BASIC_EQUIV.items()}
+        for row in eco:
+            ref = row["Designator"].split(",")[0]
+            old = full_by_ref[ref]
+            self.assertEqual(row["Footprint"], old["Footprint"], ref)
+            self.assertEqual(row["LCSC Part #"], swapped.get(old["LCSC Part #"], old["LCSC Part #"]), ref)
+        # fewer distinct extended parts than the full assembly
+        basic = {e["lcsc"] for e in list(jlcpcb.SOURCING.values()) + list(jlcpcb.BASIC_EQUIV.values())
+                 if e["lib"] == "basic"}
+        n_full = len({r["LCSC Part #"] for r in self.jlc} - basic)
+        n_eco = len({r["LCSC Part #"] for r in eco} - basic)
+        self.assertLessEqual(n_eco, n_full - 20)
+
     # ---- bench kit -------------------------------------------------------------
     def test_bench_kit_mates_every_pluggable_connector(self):
         kit_mpns = Counter()
@@ -261,7 +304,8 @@ class BomTests(unittest.TestCase):
         self.assertAlmostEqual(ws.cell(row=ws.max_row, column=11).value, self.data["summary"]["per_board_q10"])
 
     def test_house_style_no_dashes(self):
-        names = [BOM_CSV, JLC_CSV, f"{gen_bom.BASENAME}_BOM.md", "bench_kit.csv", "bench_kit.md", "ISSUES.md"]
+        names = [BOM_CSV, JLC_CSV, ECO_BOM, ECO_CPL, ECO_HAND, f"{gen_bom.BASENAME}_BOM.md", "bench_kit.csv",
+                 "bench_kit.md", "ISSUES.md"]
         for name in names:
             with open(os.path.join(self.tmp, name), encoding="utf-8") as f:
                 text = f.read()
@@ -277,7 +321,7 @@ class BomTests(unittest.TestCase):
 
     def test_committed_outputs_up_to_date(self):
         """The CSVs in hardware/bom must match a fresh run. If this fails, run gen_bom.py."""
-        for name in (BOM_CSV, JLC_CSV, "bench_kit.csv"):
+        for name in (BOM_CSV, JLC_CSV, ECO_BOM, ECO_CPL, ECO_HAND, "bench_kit.csv"):
             committed = os.path.join(HERE, name)
             self.assertTrue(os.path.exists(committed), f"{name} missing: run python3 hardware/bom/gen_bom.py")
             with open(committed, encoding="utf-8") as a, open(os.path.join(self.tmp, name), encoding="utf-8") as b:

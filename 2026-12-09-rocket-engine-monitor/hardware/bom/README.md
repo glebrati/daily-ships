@@ -24,11 +24,12 @@ in this folder are stale.
 |------|------------|
 | `gen_bom.py` | Generator. Groups the parts, joins them with `parts_db.py`, computes totals, writes all outputs. |
 | `parts_db.py` | Hand curated component data: key specs, sources, verification status, prices, LCSC numbers, alternates, bench kit, PCB fab estimate, issues list. |
-| `test_bom.py` | Unit tests (coverage, quantities, honesty columns, totals, links, assembly BOM, bench kit, house style). |
+| `test_bom.py` | Unit tests (coverage, quantities, honesty columns, totals, links, assembly BOM, economy variant, bench kit, house style). |
 | `REMS-DAQ-01_BOM.csv` | Full BOM, one row per line. |
 | `REMS-DAQ-01_BOM.xlsx` | Same BOM, formatted. Sheets: BOM, Bench kit, Summary, Assembly (JLCPCB), Issues. |
 | `REMS-DAQ-01_BOM.md` | Readable BOM with cost summary, caveats, purchase roll up by MPN and per line notes. |
 | `REMS-DAQ-01_JLCPCB_BOM.csv` | Assembly BOM in the JLCPCB format (Comment, Designator, Footprint, LCSC Part #). Every line has an LCSC code; test pads are left out to match the CPL. |
+| `REMS-DAQ-01_JLCPCB_BOM_eco.csv`, `REMS-DAQ-01_JLCPCB_CPL_eco.csv`, `REMS-DAQ-01_hand_solder_eco.csv` | Economy assembly variant: JLCPCB basic parts where one has the same value, package and ratings (`jlcpcb.BASIC_EQUIV`, 16 codes), and 12 parts left for hand soldering (`jlcpcb.ECO_HAND`: through hole connectors, U2 out of stock, optional Qwiic J7). Distinct extended parts drop from 60 to 37. Same positions as the full CPL; no design value changes. |
 | `jlcpcb.py` | JLCPCB sourcing table (LCSC code per design MPN: exact, packaging variant or stock substitute, with the reason) and `python3 jlcpcb.py --check N`, a live stock check for N assembled boards. |
 | `bench_kit.csv`, `bench_kit.md` | Off board bench kit: safe sensors, simulation parts, cables, mating plugs. |
 | `ISSUES.md` | Findings for the design lead (I-01 and up), plus automatic checks. |

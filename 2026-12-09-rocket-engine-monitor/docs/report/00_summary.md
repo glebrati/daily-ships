@@ -78,7 +78,7 @@ test policy chapter and checked by a script.
 | STM32G474 build | 0 warnings, 39 252 B flash (30 % of 128 KiB), 18 312 B RAM; prebuilt image with SHA256 sums in `firmware/release/` |
 | Dashboard and bridge | 155 and 16 tests pass; end to end against the simulator: 12 of 12 commands acknowledged |
 | Enclosure interference | 297 solid pairs without overlap, 37 clearances within limits |
-| BOM | 22 tests pass; 90.38 USD per board for 5 boards (estimates marked as such); every JLCPCB line has an LCSC code and was in stock on 2026-12-10 |
+| BOM | 23 tests pass; 90.38 USD per board for 5 boards (estimates marked as such); every JLCPCB line has an LCSC code; on 2026-12-10 all were in stock except U2; an economy assembly variant cuts distinct extended parts from 60 to 37 |
 
 ## Status, stated plainly
 

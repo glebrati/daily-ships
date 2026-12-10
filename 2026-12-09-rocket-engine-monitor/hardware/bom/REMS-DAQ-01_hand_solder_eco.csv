@@ -1,0 +1,13 @@
+Designator,Qty per board,Value,Manufacturer,MPN,LCSC Part #,Why by hand
+J1,1,PWR IN 9-24V,Phoenix Contact,1757242,C90074,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J3,1,UART,Samtec,TSW-103-07-G-S,C3335811,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J5,1,CAN,Phoenix Contact,1844223,C3580576,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J6,1,DISPLAY,Samtec,TSW-108-07-G-S,C3335496,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J7,1,QWIIC,JST,SM04B-SRSS-TB(LF)(SN),C160404,"Qwiic expansion connector, optional (no firmware function needs it); JLCPCB minimum order is 43 pieces"
+J8,1,TC1 (K),Phoenix Contact,1844210,C3584780,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J9,1,TC2 (K),Phoenix Contact,1844210,C3584780,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J10,1,AIN1,Phoenix Contact,1844223,C3580576,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J11,1,AIN2,Phoenix Contact,1844223,C3580576,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J12,1,AIN3,Phoenix Contact,1844223,C3580576,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+J13,1,AIN4,Phoenix Contact,1844223,C3580576,"through hole connector, the easiest joints on the board; leaving it off avoids the through hole assembly charges"
+U2,1,AP7361C-33E,Diodes Inc,AP7361C-33E-13,C500795,"0 in stock at JLCPCB on 2026-12-10 (BOM issue I-22); SOT-223, easy to hand solder"
