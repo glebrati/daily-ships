@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<title>REMS data flow and timing</title>
+<defs><marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3e4c59"/></marker><marker id="as-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3e4c59"/></marker><marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="as-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="ah-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker><marker id="as-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="as-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker><marker id="as-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker><marker id="ah-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker><marker id="as-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker><marker id="ah-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b21b6"/></marker><marker id="as-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b21b6"/></marker><marker id="ah-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334e68"/></marker><marker id="as-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#334e68"/></marker><marker id="ah-magenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d174d"/></marker><marker id="as-magenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9d174d"/></marker><marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker><marker id="as-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker></defs>
+<rect width="1500" height="1060" fill="#ffffff"/>
+<text x="40" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#1f2933" text-anchor="start">REMS data flow and timing</text>
+<text x="40" y="78" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#52606d" text-anchor="start">Rates from docs/ICD.md section 7; latencies from analysis AN-23. Example phases shown.</text>
+<text x="1460" y="50" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="500" fill="#52606d" text-anchor="end">100 ms window, 10 ticks</text>
+<line x1="40" y1="94" x2="1460" y2="94" stroke="#cbd2d9" stroke-width="1.2"/>
+<rect x="40" y="112" width="160" height="54" rx="8" fill="#e3f6f3" stroke="#0f766e" stroke-width="1.4"/>
+<text x="120.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">Sensors</text>
+<text x="120.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">continuous</text>
+<path d="M 200.0 139.0 L 218.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="220" y="112" width="160" height="54" rx="8" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="300.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">Converters</text>
+<text x="300.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">1 kSPS, 113 Hz, 10 Hz</text>
+<path d="M 380.0 139.0 L 398.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="400" y="112" width="160" height="54" rx="8" fill="#efeaff" stroke="#5b21b6" stroke-width="1.4"/>
+<text x="480.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">Drivers</text>
+<text x="480.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">DRDY, poll</text>
+<path d="M 560.0 139.0 L 578.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="580" y="112" width="160" height="54" rx="8" fill="#efeaff" stroke="#5b21b6" stroke-width="1.4"/>
+<text x="660.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">Filters</text>
+<text x="660.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">IIR 10 Hz</text>
+<path d="M 740.0 139.0 L 758.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="760" y="112" width="160" height="54" rx="8" fill="#fff3e0" stroke="#b45309" stroke-width="1.4"/>
+<text x="840.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">Faults, alarms</text>
+<text x="840.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">100 Hz</text>
+<path d="M 920.0 139.0 L 938.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="940" y="112" width="160" height="54" rx="8" fill="#e6f6ea" stroke="#15803d" stroke-width="1.4"/>
+<text x="1020.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">TLM, CAN</text>
+<text x="1020.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">100 Hz, 10 Hz</text>
+<path d="M 1100.0 139.0 L 1118.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="1120" y="112" width="160" height="54" rx="8" fill="#fbeaf2" stroke="#9d174d" stroke-width="1.4"/>
+<text x="1200.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#9d174d" text-anchor="middle">Log</text>
+<text x="1200.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">100 Hz, 32 B</text>
+<path d="M 1280.0 139.0 L 1298.0 139.0" fill="none" stroke="#3e4c59" stroke-width="1.6" marker-end="url(#ah-ink)" stroke-linejoin="round"/>
+<rect x="1300" y="112" width="160" height="54" rx="8" fill="#edf1f5" stroke="#334e68" stroke-width="1.4"/>
+<text x="1380.0" y="134" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#334e68" text-anchor="middle">Dashboard</text>
+<text x="1380.0" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">render</text>
+<text x="40" y="190" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Schedule over 100 ms</text>
+<rect x="40" y="200" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="231" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">100 Hz tick</text>
+<text x="56" y="283" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">ADS1220 AIN1..4</text>
+<rect x="40" y="304" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="335" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">MAX31856 TC1</text>
+<text x="56" y="387" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">MAX31856 TC2</text>
+<rect x="40" y="408" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="439" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">INA226</text>
+<text x="56" y="491" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">MCU ADC</text>
+<rect x="40" y="512" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="543" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">CPU processing</text>
+<text x="56" y="595" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">TLM (UART)</text>
+<rect x="40" y="616" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="647" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">Log flash</text>
+<text x="56" y="699" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">CAN frames</text>
+<rect x="40" y="720" width="1420" height="52" rx="0" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<text x="56" y="751" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">Display, HEALTH</text>
+<line x1="250.0" y1="200" x2="250.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="250.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">0 ms</text>
+<line x1="370.0" y1="200" x2="370.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="370.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">10 ms</text>
+<line x1="490.0" y1="200" x2="490.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="490.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">20 ms</text>
+<line x1="610.0" y1="200" x2="610.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="610.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">30 ms</text>
+<line x1="730.0" y1="200" x2="730.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="730.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">40 ms</text>
+<line x1="850.0" y1="200" x2="850.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="850.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">50 ms</text>
+<line x1="970.0" y1="200" x2="970.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="970.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">60 ms</text>
+<line x1="1090.0" y1="200" x2="1090.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="1090.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">70 ms</text>
+<line x1="1210.0" y1="200" x2="1210.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="1210.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">80 ms</text>
+<line x1="1330.0" y1="200" x2="1330.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="1330.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">90 ms</text>
+<line x1="1450.0" y1="200" x2="1450.0" y2="772" stroke="#d9e2ec" stroke-width="1"/>
+<text x="1450.0" y="790" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#52606d" text-anchor="middle">100 ms</text>
+<rect x="248.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="368.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="488.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="608.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="728.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="848.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="968.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1088.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1208.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1328.0" y="212" width="4" height="28" rx="1" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="250.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="265.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="280.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="295.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="310.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="325.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="340.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="355.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="370.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="385.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="400.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="415.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="430.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="445.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="460.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="475.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="490.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="505.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="520.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="535.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="550.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="565.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="580.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="595.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="610.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="625.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="640.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="655.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="670.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="685.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="700.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="715.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="730.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="745.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="760.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="775.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="790.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="805.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="820.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="835.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="850.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="865.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="880.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="895.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="910.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="925.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="940.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="955.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="970.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="985.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1000.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1015.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1030.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1045.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1060.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1075.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1090.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1105.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1120.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1135.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1150.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1165.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1180.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1195.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1210.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1225.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1240.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1255.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1270.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1285.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1300.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1315.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1330.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1345.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1360.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1375.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="1390.5" y="266" width="14.0" height="24" rx="2" fill="#1d4ed8" stroke="none" stroke-width="0"/>
+<rect x="1405.5" y="266" width="14.0" height="24" rx="2" fill="#3b82f6" stroke="none" stroke-width="0"/>
+<rect x="1420.5" y="266" width="14.0" height="24" rx="2" fill="#60a5fa" stroke="none" stroke-width="0"/>
+<rect x="1435.5" y="266" width="14.0" height="24" rx="2" fill="#93c5fd" stroke="none" stroke-width="0"/>
+<rect x="306.0" y="249.5" width="388.0" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="310.0" y="261" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8" text-anchor="start">AIN1 AIN2 AIN3 AIN4: 1.25 ms each, about 200 Hz per channel</text>
+<rect x="251.0" y="320" width="1198.0" height="20" rx="3" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.0"/>
+<rect x="1442.0" y="314" width="4" height="32" rx="1" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="1405.4" y="307.0" width="32.6" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1438.0" y="318" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#b45309" text-anchor="end">DRDY</text>
+<rect x="251.0" y="372" width="598.0" height="20" rx="3" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.0"/>
+<rect x="851.0" y="372" width="598.0" height="20" rx="3" fill="#e7efff" stroke="#1d4ed8" stroke-width="1.0"/>
+<rect x="848.0" y="366" width="4" height="32" rx="1" fill="#b45309" stroke="none" stroke-width="0"/>
+<rect x="811.4" y="359.0" width="32.6" height="16.0" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="844.0" y="370" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#b45309" text-anchor="end">DRDY</text>
+<text x="274.0" y="335" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#1d4ed8" text-anchor="start">auto conversion about 100 ms, 50 Hz rejection</text>
+<rect x="248.5" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="354.1" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="459.70000000000005" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="565.3" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="670.9000000000001" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="776.5" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="882.0999999999999" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="987.6999999999999" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="1093.3" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="1198.8999999999999" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="1304.4999999999998" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="1410.1" y="424" width="3" height="24" rx="1" fill="#0f766e" stroke="none" stroke-width="0"/>
+<rect x="906.0" y="405.5" width="239.8" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="910.0" y="417" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f766e" text-anchor="start">update every 8.8 ms (AVG 4 x 2.2 ms)</text>
+<rect x="251.0" y="476" width="4.800000000000001" height="20" rx="2" fill="#0f766e" stroke="none" stroke-width="0"/>
+<text x="274.0" y="492" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0f766e" text-anchor="start">V5, VEXC, VDDA, die: every 100 ms, moving average 4</text>
+<rect x="251.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="371.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="491.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="611.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="731.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="851.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="971.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1091.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1211.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="1331.0" y="528" width="10.03914" height="24" rx="2" fill="#5b21b6" stroke="none" stroke-width="0"/>
+<rect x="264.0" y="509.5" width="259.2" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="268.0" y="521" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5b21b6" text-anchor="start">about 8 % average busy, 40 % worst tick</text>
+<rect x="259.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="379.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="499.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="619.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="739.5999999999999" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="859.5999999999999" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="979.5999999999999" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="1099.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="1219.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="1339.6" y="580" width="10.44" height="24" rx="2" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="387.6" y="561.5" width="323.6" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="391.6" y="573" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="start">80 B frame, 0.87 ms at 921600 baud, 9.3 % of UART</text>
+<rect x="260.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="380.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="500.79999999999995" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="620.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="740.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="860.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="980.8" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="1100.8000000000002" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="1220.8000000000002" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="1340.8000000000002" y="632" width="3" height="20" rx="1" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="1220.8000000000002" y="632" width="36.0" height="22" rx="2" fill="#9d174d" stroke="none" stroke-width="0"/>
+<rect x="490.0" y="656" width="540.0" height="6" rx="2" fill="#f9a8d4" stroke="none" stroke-width="0"/>
+<rect x="1101.9" y="613.5" width="156.1" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="1258.0" y="625" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9d174d" text-anchor="end">page program, 8 records</text>
+<rect x="492.0" y="613.5" width="439.5" height="16.5" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="496.0" y="625" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#9d174d" text-anchor="start">record to RAM each tick; sector pre erase in background (45 ms typ)</text>
+<rect x="262.0" y="682" width="3.24" height="24" rx="1" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="265.6" y="682" width="3.24" height="24" rx="1" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="269.2" y="682" width="3.24" height="24" rx="1" fill="#15803d" stroke="none" stroke-width="0"/>
+<rect x="272.8" y="682" width="3.24" height="24" rx="1" fill="#15803d" stroke="none" stroke-width="0"/>
+<text x="292.0" y="700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#15803d" text-anchor="start">0x101..0x104, 270 us each, every 100 ms: 1.08 % bus load</text>
+<rect x="274.0" y="734" width="24.0" height="24" rx="2" fill="#fbeaf2" stroke="#9d174d" stroke-width="1.0"/>
+<text x="310.0" y="752" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#9d174d" text-anchor="start">display dirty regions every 200 ms (2 ms), HEALTH every 1 s, EVENT on change</text>
+<text x="40" y="828" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2933" text-anchor="start">Alarm latency budget (worst case, AN-23)</text>
+<text x="56" y="874" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">AIN step</text>
+<rect x="250.0" y="856" width="15.0" height="26" rx="3" fill="#93c5fd" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="265.0" y="856" width="3.75" height="26" rx="3" fill="#60a5fa" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="268.75" y="856" width="30.0" height="26" rx="3" fill="#a78bfa" stroke="#ffffff" stroke-width="0.8"/>
+<rect x="298.75" y="856" width="45.0" height="26" rx="3" fill="#8b5cf6" stroke="#ffffff" stroke-width="0.8"/>
+<text x="321.25" y="874" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">IIR</text>
+<rect x="343.75" y="856" width="150.0" height="26" rx="3" fill="#f59e0b" stroke="#ffffff" stroke-width="0.8"/>
+<text x="418.75" y="874" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">persist 5 x 10 ms</text>
+<rect x="493.75" y="856" width="30.0" height="26" rx="3" fill="#34d399" stroke="#ffffff" stroke-width="0.8"/>
+<text x="508.75" y="874" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">tick</text>
+<rect x="523.75" y="856" width="2.61" height="26" rx="3" fill="#15803d" stroke="#ffffff" stroke-width="0.8"/>
+<text x="525.055" y="874" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle"></text>
+<line x1="550.0" y1="850" x2="550.0" y2="888" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5 3"/>
+<text x="558.0" y="866" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">limit 100 ms</text>
+<text x="558.0" y="882" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">worst case 92 ms</text>
+<text x="250.0" y="900" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="500" fill="#52606d" text-anchor="start">sample age 5, conversion 1.25, median 10, IIR 15, persist 50, tick 10, frame 0.9 (ms)</text>
+<text x="56" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="start">TC step</text>
+<rect x="250.0" y="918" width="300.0" height="26" rx="3" fill="#93c5fd" stroke="#ffffff" stroke-width="0.8"/>
+<text x="400.0" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">conversion in progress</text>
+<rect x="550.0" y="918" width="300.0" height="26" rx="3" fill="#60a5fa" stroke="#ffffff" stroke-width="0.8"/>
+<text x="700.0" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">next full conversion</text>
+<rect x="850.0" y="918" width="30.0" height="26" rx="3" fill="#a78bfa" stroke="#ffffff" stroke-width="0.8"/>
+<text x="865.0" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">read</text>
+<rect x="880.0" y="918" width="150.0" height="26" rx="3" fill="#f59e0b" stroke="#ffffff" stroke-width="0.8"/>
+<text x="955.0" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">persist 5 x 10 ms</text>
+<rect x="1030.0" y="918" width="30.0" height="26" rx="3" fill="#34d399" stroke="#ffffff" stroke-width="0.8"/>
+<text x="1045.0" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle">tick</text>
+<rect x="1060.0" y="918" width="2.61" height="26" rx="3" fill="#15803d" stroke="#ffffff" stroke-width="0.8"/>
+<text x="1061.305" y="936" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2933" text-anchor="middle"></text>
+<line x1="1300.0" y1="912" x2="1300.0" y2="950" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5 3"/>
+<text x="1308.0" y="928" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">limit 350 ms</text>
+<text x="1308.0" y="944" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2933" text-anchor="start">worst case 271 ms</text>
+<text x="250.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">0 ms</text>
+<text x="400.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">50 ms</text>
+<text x="550.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">100 ms</text>
+<text x="700.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">150 ms</text>
+<text x="850.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">200 ms</text>
+<text x="1000.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">250 ms</text>
+<text x="1150.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">300 ms</text>
+<text x="1300.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">350 ms</text>
+<text x="1450.0" y="974" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#52606d" text-anchor="middle">400 ms</text>
+<line x1="40" y1="1020" x2="1460" y2="1020" stroke="#cbd2d9" stroke-width="1"/>
+<text x="40" y="1042" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#52606d" text-anchor="start">Sources: docs/ICD.md section 7 (rates), firmware/include/rems_icd.h (frames), analysis/calc.py AN-18 to AN-23</text>
+<text x="1460" y="1042" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#52606d" text-anchor="end">REMS-DAQ-01 rev A, docs/architecture</text>
+</svg>

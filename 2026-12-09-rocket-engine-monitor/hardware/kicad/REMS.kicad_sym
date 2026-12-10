@@ -1,0 +1,490 @@
+(kicad_symbol_lib
+  (version 20220914)
+  (generator rems_gen)
+  (symbol "3V3_A"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "3V3_A"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "3V3_A_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "3V3_A_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "3V3_A"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+  (symbol "5V_A"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "5V_A"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "5V_A_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "5V_A_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "5V_A"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+  (symbol "5V_EXC"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "5V_EXC"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "5V_EXC_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "5V_EXC_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "5V_EXC"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+  (symbol "V5_SYS"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "V5_SYS"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "V5_SYS_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "V5_SYS_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "V5_SYS"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+  (symbol "VBUS"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "VBUS"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "VBUS_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "VBUS_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "VBUS"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+  (symbol "VIN_BUS"
+    (power)
+    (pin_names (offset 0))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "#PWR"
+      (at 0 -3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Value" "VIN_BUS"
+      (at 0 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_keywords" "global power"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (property "ki_description" "Power symbol creates a global label with name \"VCC\""
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        hide
+      )
+    )
+    (symbol "VIN_BUS_0_1"
+      (polyline
+        (pts (xy -0.762 1.27) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 0) (xy 0 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts (xy 0 2.54) (xy 0.762 1.27))
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+    )
+    (symbol "VIN_BUS_1_1"
+      (pin power_in line
+        (at 0 0 90)
+        (length 0)
+        hide
+        (name "VIN_BUS"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+        (number "1"
+          (effects
+            (font (size 1.27 1.27))
+          )
+        )
+      )
+    )
+  )
+)

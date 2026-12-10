@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>REMS Ground Console</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/console.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <div class="brand-mark">REMS</div>
+    <div class="brand-sub">GROUND CONSOLE<span>monitoring only</span></div>
+  </div>
+  <div class="tb-block tb-link">
+    <div class="tb-label">LINK</div>
+    <div class="tb-value"><span class="lamp" id="link-lamp"></span><span id="link-text">NO LINK</span></div>
+    <div class="tb-sub" id="link-sub">not connected</div>
+  </div>
+  <div class="tb-block tb-source">
+    <div class="tb-label">DATA SOURCE</div>
+    <div class="tb-value" id="source-text">NONE</div>
+    <div class="tb-sub" id="source-sub">no hardware exists yet</div>
+  </div>
+  <div class="tb-block tb-mode">
+    <div class="tb-label">MODE</div>
+    <div class="tb-value" id="mode-text">----</div>
+    <div class="tb-sub" id="mode-sub">&nbsp;</div>
+  </div>
+  <div class="annunciator st-nodata" id="master" role="status" aria-live="assertive" aria-atomic="true">
+    <div class="ann-label">MASTER</div>
+    <div class="ann-text" id="master-text">NO DATA</div>
+    <div class="ann-sub" id="master-sub">&nbsp;</div>
+  </div>
+  <button class="ack-btn" id="ack-btn" type="button" title="Acknowledge alarms (key A)">MASTER ACK <kbd>A</kbd></button>
+  <div class="tb-block tb-rec">
+    <div class="tb-label">RECORDING</div>
+    <div class="rec-row"><span class="lamp rec" id="rec-nor"></span><span>NOR LOG</span></div>
+    <div class="rec-row"><span class="lamp rec" id="rec-cap"></span><span id="rec-cap-text">CAPTURE</span></div>
+  </div>
+  <div class="tb-block tb-clock">
+    <div class="clock-row"><span class="tb-label">UTC</span><span class="clock" id="clock-utc">--:--:--</span></div>
+    <div class="clock-row"><span class="tb-label">MET</span><span class="clock" id="clock-met">T+--:--:--.-</span></div>
+  </div>
+</header>
+
+<nav class="pagebar" aria-label="Pages">
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-page="monitor" type="button">MONITOR <kbd>1</kbd></button>
+    <button class="tab" role="tab" data-page="faults" type="button">FAULTS &amp; ALARMS <span class="badge" id="badge-faults"></span><kbd>2</kbd></button>
+    <button class="tab" role="tab" data-page="events" type="button">EVENT LOG <kbd>3</kbd></button>
+    <button class="tab" role="tab" data-page="system" type="button">SYSTEM HEALTH <kbd>4</kbd></button>
+    <button class="tab" role="tab" data-page="command" type="button">COMMANDS <kbd>5</kbd></button>
+    <button class="tab" role="tab" data-page="config" type="button">CONFIG <kbd>6</kbd></button>
+    <button class="tab" role="tab" data-page="board" type="button">BOARD <kbd>7</kbd></button>
+  </div>
+  <div class="conn">
+    <button class="cbtn" id="btn-bridge" type="button" disabled>BRIDGE</button>
+    <button class="cbtn" id="btn-serial" type="button">WEB SERIAL</button>
+    <label class="cbtn file-btn" id="btn-open">OPEN .REMS<input type="file" id="file-in" accept=".rems,.bin,application/octet-stream"></label>
+    <button class="cbtn" id="btn-demo" type="button">DEMO REPLAY</button>
+    <button class="cbtn" id="btn-capture" type="button" disabled title="Save the bytes received in this session as a .rems file">SAVE CAPTURE</button>
+    <button class="cbtn ghost" id="btn-disconnect" type="button" disabled>DISCONNECT</button>
+  </div>
+</nav>
+
+<section class="tiles" id="tiles" aria-label="Channels"></section>
+
+<main id="pages">
+  <section class="page page-monitor active" id="page-monitor">
+    <div class="panel charts">
+      <div class="panel-head">
+        <h2>STRIP CHARTS</h2>
+        <div class="seg" id="win-seg" role="group" aria-label="Time window">
+          <button type="button" data-win="30" class="active">30 s</button>
+          <button type="button" data-win="120">2 min</button>
+          <button type="button" data-win="600">10 min</button>
+        </div>
+        <span class="muted small" id="chart-note">100 Hz input, decimated per pixel column</span>
+      </div>
+      <div class="chart-box"><div class="chart-title">TEMPERATURE <span>degC</span></div><canvas id="chart-temp" aria-label="Temperature strip chart"></canvas></div>
+      <div class="chart-box"><div class="chart-title">PRESSURE AND ANALOG <span>kPa, %</span></div><canvas id="chart-press" aria-label="Pressure and analog strip chart"></canvas></div>
+      <div class="chart-box lanes"><div class="chart-title">POWER <span>one lane and scale per channel</span></div><canvas id="chart-power" aria-label="Power strip chart"></canvas></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <div class="panel-head"><h2>FAULT ANNUNCIATOR</h2><span class="legend-inline"><i class="li on-c"></i>caution <i class="li on-w"></i>warning <i class="li st"></i>sticky</span></div>
+        <div class="fault-matrix" id="fault-matrix"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>ACTIVE ALARMS</h2></div>
+        <div class="active-alarms" id="active-alarms"></div>
+      </div>
+      <div class="panel grow">
+        <div class="panel-head"><h2>RECENT EVENTS</h2><button class="mini" type="button" data-goto="events">FULL LOG</button></div>
+        <div class="scroll" id="recent-events"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page page-faults" id="page-faults">
+    <div class="panel">
+      <div class="panel-head"><h2>FAULTS (26 BITS)</h2><span class="muted small fault-summary"></span></div>
+      <div class="scroll" id="fault-table"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>ALARM HISTORY</h2><span class="muted small">from TLM caution, warning and fault masks; newest first</span></div>
+      <div class="scroll" id="alarm-history"></div>
+    </div>
+  </section>
+
+  <section class="page page-events" id="page-events">
+    <div class="panel grow">
+      <div class="panel-head">
+        <h2>EVENT LOG</h2>
+        <div class="filters">
+          <label class="chk sev-info"><input type="checkbox" data-sev="0" checked>INFO</label>
+          <label class="chk sev-caution"><input type="checkbox" data-sev="1" checked>CAUTION</label>
+          <label class="chk sev-warning"><input type="checkbox" data-sev="2" checked>WARNING</label>
+          <span class="sep"></span>
+          <label class="chk"><input type="checkbox" data-src="DEV" checked>DEVICE</label>
+          <label class="chk"><input type="checkbox" data-src="HOST" checked>CONSOLE</label>
+          <input type="search" id="ev-search" placeholder="filter text" aria-label="Filter text">
+        </div>
+        <span class="muted small" id="ev-count"></span>
+        <button class="cmd" type="button" id="ev-export">EXPORT CSV</button>
+      </div>
+      <div class="scroll" id="event-log"></div>
+    </div>
+  </section>
+
+  <section class="page page-system" id="page-system">
+    <div class="panel grow">
+      <div class="panel-head"><h2>SYSTEM HEALTH</h2><span class="muted small" id="health-age"></span></div>
+      <div class="scroll" id="health"></div>
+    </div>
+  </section>
+
+  <section class="page page-command" id="page-command">
+    <div class="panel">
+      <div class="panel-head"><h2>HOST COMMANDS (ICD)</h2></div>
+      <div class="scroll" id="commands"></div>
+    </div>
+    <div class="side">
+      <div class="panel grow">
+        <div class="panel-head"><h2>COMMAND HISTORY AND ACK</h2></div>
+        <div class="scroll" id="cmd-history"></div>
+      </div>
+      <div class="panel card-panel" id="logdump"></div>
+    </div>
+  </section>
+
+  <section class="page page-board" id="page-board">
+    <div id="board" class="board-root"></div>
+  </section>
+
+  <section class="page page-config" id="page-config">
+    <div class="panel grow">
+      <div class="panel-head"><h2>CHANNEL CONFIGURATION</h2><span class="muted small">click a row to edit; values from GET_CONFIG when available</span></div>
+      <div class="scroll cfg-scroll" id="config"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar">
+  <div class="replay" id="replay-bar" hidden>
+    <span class="tb-label">REPLAY</span>
+    <button class="mini" id="rp-play" type="button">PAUSE</button>
+    <div class="seg small" id="rp-speed" role="group" aria-label="Replay speed">
+      <button type="button" data-speed="1" class="active">1x</button>
+      <button type="button" data-speed="10">10x</button>
+    </div>
+    <button class="mini" id="rp-restart" type="button">RESTART</button>
+    <div class="rp-progress"><div id="rp-fill"></div></div>
+    <span class="mono small" id="rp-pos">0.0 / 0.0 s</span>
+    <span class="muted small" id="rp-name"></span>
+  </div>
+  <div class="hint" id="hint">Connect: BRIDGE (local bridge with the SIL or a serial port), WEB SERIAL (Chromium), or open a .rems recording. No hardware exists yet: live data comes from the SIL simulator.</div>
+  <div class="counters mono small" id="counters"></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-inner">
+    <h2 id="dlg-title">Confirm</h2>
+    <div id="dlg-body"></div>
+    <label id="dlg-typed-wrap" class="field" hidden><span id="dlg-typed-label"></span><input id="dlg-typed" type="text" autocomplete="off" spellcheck="false"></label>
+    <div class="btn-row right">
+      <button type="button" class="cmd ghost" id="dlg-cancel">CANCEL</button>
+      <button type="button" class="cmd" id="dlg-ok">CONFIRM</button>
+    </div>
+  </div>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+<noscript><p class="noscript">This console needs JavaScript (ES modules). Open it through the bridge or use rems_console_standalone.html.</p></noscript>
+</body>
+</html>

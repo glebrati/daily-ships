@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>REMS enclosure render</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.min.js" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from './vendor/three/examples/jsm/environments/RoomEnvironment.js';
+
+// View spec comes from the query string as JSON (set by render.mjs).
+const spec = JSON.parse(decodeURIComponent(new URLSearchParams(location.search).get('spec')));
+const W = spec.width || 1600, H = spec.height || 1000;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+// soft studio backdrop: vertical gradient
+const bg = document.createElement('canvas'); bg.width = 2; bg.height = 256;
+const g = bg.getContext('2d'); const grd = g.createLinearGradient(0, 0, 0, 256);
+grd.addColorStop(0, spec.bgTop || '#f4f6f8'); grd.addColorStop(1, spec.bgBottom || '#d9dde2');
+g.fillStyle = grd; g.fillRect(0, 0, 2, 256);
+scene.background = new THREE.CanvasTexture(bg); scene.background.colorSpace = THREE.SRGBColorSpace;
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.85;
+
+const root = new THREE.Group();
+root.rotation.x = Math.PI / 2;      // glTF is Y up, the CAD is Z up
+scene.add(root);
+
+function tune(mesh) {
+  const m = mesh.material;
+  const name = (mesh.name + ' ' + (mesh.parent ? mesh.parent.name : '')).toLowerCase();
+  const c = m.color;
+  m.metalness = 0.0; m.roughness = 0.6;
+  const isBrass = c.r > 0.5 && c.g > 0.3 && c.b < 0.2 && c.r - c.b > 0.4 && !name.includes('plunger') && !name.includes('accessor');
+  const isSilver = Math.abs(c.r - c.g) < 0.03 && Math.abs(c.g - c.b) < 0.05 && c.r > 0.45 && c.r < 0.8;
+  if (isBrass || name.includes('standoff') || name.includes('insert')) { m.metalness = 0.9; m.roughness = 0.32; }
+  else if (isSilver) { m.metalness = 0.85; m.roughness = 0.3; }
+  else if (name.includes('light_pipe') || m.opacity < 0.99) {
+    m.transparent = true; m.opacity = 0.55; m.roughness = 0.08; m.depthWrite = false;
+  }
+  else if (name.includes('glass')) { m.roughness = 0.05; m.metalness = 0.2; }
+  else if (name.includes('labels')) { m.roughness = 0.7; m.emissive = new THREE.Color(0x222222); }
+  else if (name.includes('base') || name.includes('lid') || name.includes('panel')) { m.roughness = 0.62; }
+  else if (name.includes('pcb')) { m.roughness = 0.45; }
+  m.envMapIntensity = 1.0;
+  mesh.castShadow = true; mesh.receiveShadow = true;
+}
+
+function hidden(obj) {
+  let o = obj;
+  while (o) {
+    for (const h of (spec.hide || [])) if (o.name && o.name.toLowerCase().startsWith(h.toLowerCase())) return true;
+    o = o.parent;
+  }
+  return false;
+}
+
+new GLTFLoader().load(spec.scene, (gltf) => {
+  root.add(gltf.scene);
+  const toRemove = [];
+  gltf.scene.traverse((o) => {
+    if (o.isMesh) {
+      if (hidden(o)) { toRemove.push(o); return; }
+      o.material = o.material.clone();
+      tune(o);
+      if (spec.edges) {
+        const n = (o.name + ' ' + (o.parent ? o.parent.name : '')).toLowerCase();
+        if (/(base|lid|panel|plunger|bracket|clamp|pot_box|din)/.test(n) && !n.includes('labels')) {
+          const eg = new THREE.EdgesGeometry(o.geometry, 35);
+          const ln = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x0b0c0e, transparent: true, opacity: 0.35 }));
+          o.add(ln);
+        }
+      }
+    }
+  });
+  for (const o of toRemove) o.parent.remove(o);
+  scene.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3()); const ctr = box.getCenter(new THREE.Vector3());
+  if (spec.target) ctr.set(...spec.target);
+
+  // ground plane shadow catcher just under the model
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.18 }));
+  ground.position.set(ctr.x, ctr.y, box.min.z - 0.05); ground.receiveShadow = true; scene.add(ground);
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(ctr.x - 150, ctr.y - 250, ctr.z + 400); key.target.position.copy(ctr);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  const s = Math.max(size.x, size.y, size.z) * 1.2;
+  Object.assign(key.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 1, far: 2000 });
+  key.shadow.bias = -0.0004; key.shadow.radius = 4;
+  scene.add(key); scene.add(key.target);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.6); fill.position.set(ctr.x + 300, ctr.y - 100, ctr.z + 120); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(ctr.x + 100, ctr.y + 400, ctr.z + 200); scene.add(rim);
+
+  const cam = new THREE.PerspectiveCamera(spec.fov || 28, W / H, 1, 5000);
+  cam.up.set(0, 0, 1);
+  const dir = new THREE.Vector3(...spec.dir).normalize();
+  const radius = spec.radius || size.length() / 2;
+  const dist = radius / Math.sin(THREE.MathUtils.degToRad((spec.fov || 28) / 2)) * (spec.zoom || 1.0);
+  cam.position.copy(ctr).addScaledVector(dir, dist);
+  cam.lookAt(ctr);
+  renderer.render(scene, cam);
+  window.__done = true;
+}, undefined, (err) => { window.__error = String(err); });
+</script>
+</body>
+</html>

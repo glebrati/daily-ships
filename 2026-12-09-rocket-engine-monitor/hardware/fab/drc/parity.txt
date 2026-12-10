@@ -1,0 +1,6 @@
+References: 184 unique of 184 parts
+ERC-style: 106 nets checked, 6 explicit no-connects, 1 waived multi-driver nets
+  waiver: SPI1_MISO: [('U7', '15'), ('U8', '11'), ('U9', '11')] (tri-state while CS high)
+schematic parity: 106 nets / 525 pin connections compared against KiCad 7.0.11 netlist export
+PCB parity: 525 pad nets compared, 0 mismatches
+RESULT: PASS

@@ -1,0 +1,135 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid d4004a3d-0df3-5178-aa4d-c4ef1633e813)
+  (paper "A3")
+  (title_block
+    (title "REMS-DAQ-01 Rocket Engine Monitoring System - Data Acquisition Board")
+    (date "2026-12-09")
+    (rev "A")
+    (company "REMS project - electronics demonstrator (no propulsion hardware)")
+    (comment 1 "Top level: hierarchy and system block diagram")
+    (comment 2 "Generated from hardware/gen/design.py - do not hand-edit, regenerate")
+    (comment 3 "Sheet 1 of 5")
+  )
+  (lib_symbols)
+  (sheet
+    (at 30 40)
+    (size 150 70)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid aadd4e9d-56a2-5118-bced-d5e69871ee93)
+    (property "Sheetname" "POWER: Power entry, protection and regulation"
+      (at 30 39.3 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "power.kicad_sch"
+      (at 30 110.6 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left top)
+      )
+    )
+    (instances
+      (project "REMS-DAQ-01"
+        (path "/d4004a3d-0df3-5178-aa4d-c4ef1633e813" (page "2"))
+      )
+    )
+  )
+  (sheet
+    (at 220 40)
+    (size 150 70)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid a1449ee0-7a6a-573e-a5bd-c316f06bfb15)
+    (property "Sheetname" "MCU: MCU, clock, debug, USB, HMI"
+      (at 220 39.3 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "mcu.kicad_sch"
+      (at 220 110.6 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left top)
+      )
+    )
+    (instances
+      (project "REMS-DAQ-01"
+        (path "/d4004a3d-0df3-5178-aa4d-c4ef1633e813" (page "3"))
+      )
+    )
+  )
+  (sheet
+    (at 30 135)
+    (size 150 70)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 82a76238-3d80-50da-97af-368d717e15e9)
+    (property "Sheetname" "AFE: Analog front end: thermocouples and ratiometric inputs"
+      (at 30 134.3 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "afe.kicad_sch"
+      (at 30 205.6 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left top)
+      )
+    )
+    (instances
+      (project "REMS-DAQ-01"
+        (path "/d4004a3d-0df3-5178-aa4d-c4ef1633e813" (page "4"))
+      )
+    )
+  )
+  (sheet
+    (at 220 135)
+    (size 150 70)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 5016a3a2-17c1-534b-9f8f-72ccd8864f5f)
+    (property "Sheetname" "COMMS: CAN-FD, data-log flash, display, I2C expansion"
+      (at 220 134.3 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "comms.kicad_sch"
+      (at 220 205.6 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left top)
+      )
+    )
+    (instances
+      (project "REMS-DAQ-01"
+        (path "/d4004a3d-0df3-5178-aa4d-c4ef1633e813" (page "5"))
+      )
+    )
+  )
+  (text "REMS-DAQ-01: thermocouple, ratiometric pressure, bus voltage/current acquisition with CAN-FD, USB and on-board logging.\nSafe bench demonstrator: low-voltage inputs and simulated sensor signals only."
+    (at 30 230 0)
+    (effects
+      (font (size 1.8 1.8))
+      (justify left bottom)
+    )
+    (uuid 31200d7a-417c-5c81-9080-76f0a0c73b31)
+  )
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

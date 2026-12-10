@@ -1,0 +1,386 @@
+{
+ "board_source": "official_step",
+ "placeholders": {
+  "BZ1": {
+   "footprint": "Buzzer_CUI_CPT-9019S-SMT",
+   "plan_mm": [
+    9.0,
+    9.0
+   ],
+   "height_mm_assumed": 1.9
+  },
+  "F1": {
+   "footprint": "Fuse_1812_4532Metric",
+   "plan_mm": [
+    4.5,
+    3.2
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "J4": {
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "plan_mm": [
+    8.94,
+    7.3
+   ],
+   "height_mm_assumed": 3.26
+  },
+  "J7": {
+   "footprint": "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+   "plan_mm": [
+    6.0,
+    4.25
+   ],
+   "height_mm_assumed": 2.95
+  },
+  "TP1": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP2": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP3": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP4": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP5": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP6": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP7": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP8": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "U11": {
+   "footprint": "SOIC-8_5.23x5.23mm_P1.27mm",
+   "plan_mm": [
+    8.0,
+    5.23
+   ],
+   "height_mm_assumed": 2.16
+  }
+ },
+ "pairs_checked": 297,
+ "overlaps": [],
+ "clearances": [
+  {
+   "check": "plug J8 (TC1) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J8 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J9 (TC2) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J9 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J10 (AIN1) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J10 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J11 (AIN2) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J11 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J12 (AIN3) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J12 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J13 (AIN4) to front panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "header J13 body to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J1 (9-24V) to rear panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "connector J1 body to rear panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J4 (USB) to rear panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "connector J4 body to rear panel",
+   "min_dist_mm": 2.157,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "plug J5 (CAN) to rear panel cutout",
+   "min_dist_mm": 0.4,
+   "required_mm": 0.35000000000000003,
+   "ok": true,
+   "note": "envelope assumed, see README"
+  },
+  {
+   "check": "connector J5 body to rear panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "USB-C overmold (11 x 6.5) to CAN plug",
+   "min_dist_mm": 0.55,
+   "required_mm": 0.0,
+   "ok": true,
+   "note": "board layout: receptacle and CAN header are 1.4 mm apart"
+  },
+  {
+   "check": "PCB to base (bosses touch, walls clear)",
+   "min_dist_mm": 0.0,
+   "required_mm": 0.0,
+   "ok": true,
+   "note": "0 = seated on bosses"
+  },
+  {
+   "check": "PCB to front panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "PCB to rear panel",
+   "min_dist_mm": 1.7,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "PCB to lid",
+   "min_dist_mm": 2.55,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "all board parts to lid",
+   "min_dist_mm": 1.001,
+   "required_mm": 0.5,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "all board parts to base",
+   "min_dist_mm": 1.6,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": "THT leads above the floor and ribs"
+  },
+  {
+   "check": "all board parts to display module",
+   "min_dist_mm": 12.01,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "LED D5 (PWR) to light pipe",
+   "min_dist_mm": 0.6,
+   "required_mm": 0.59,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "LED D6 (RUN) to light pipe",
+   "min_dist_mm": 0.6,
+   "required_mm": 0.59,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "LED D7 (CAUT) to light pipe",
+   "min_dist_mm": 0.6,
+   "required_mm": 0.59,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "LED D8 (WARN) to light pipe",
+   "min_dist_mm": 0.6,
+   "required_mm": 0.59,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "LED D9 (LOG) to light pipe",
+   "min_dist_mm": 0.6,
+   "required_mm": 0.59,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "SW3 (ACK) to plunger stem",
+   "min_dist_mm": 0.0,
+   "required_mm": 0.0,
+   "ok": true,
+   "note": "0 = resting on the actuator"
+  },
+  {
+   "check": "SW1 (RST) to pinhole guide tube",
+   "min_dist_mm": 1.001,
+   "required_mm": 0.5,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "SW2 (BOOT) to pinhole guide tube",
+   "min_dist_mm": 1.001,
+   "required_mm": 0.5,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "J6 jumper housing to display module",
+   "min_dist_mm": 5.745,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "J6 jumper housing to lid",
+   "min_dist_mm": 6.548,
+   "required_mm": 1.0,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "check": "standoffs to board parts",
+   "min_dist_mm": 1.2,
+   "required_mm": 0.3,
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "analytic": {
+  "board_edge_to_left_wall": 1.0,
+  "board_edge_to_right_wall": 1.0,
+  "widest_part_to_side_walls": [
+   3.5,
+   2.005
+  ],
+  "board_front_edge_to_front_panel": 1.7,
+  "board_rear_edge_to_rear_panel": 1.7,
+  "tallest_part_to_lid_underside": 16.35,
+  "floor_to_board_bottom": 6.0
+ },
+ "verdict": "PASS",
+ "seconds": 69.0
+}

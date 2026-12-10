@@ -1,0 +1,544 @@
+{
+ "board_source": "official_step",
+ "board_notes": [
+  "board geometry from hardware/fab/3d/REMS-DAQ-01.step",
+  "placeholder bodies (no KiCad 3D model; plan from fab layer, height assumed): BZ1, F1, J4, J7, TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP8, U11"
+ ],
+ "board_W": 100.0,
+ "board_H": 76.0,
+ "placeholders": {
+  "BZ1": {
+   "footprint": "Buzzer_CUI_CPT-9019S-SMT",
+   "plan_mm": [
+    9.0,
+    9.0
+   ],
+   "height_mm_assumed": 1.9
+  },
+  "F1": {
+   "footprint": "Fuse_1812_4532Metric",
+   "plan_mm": [
+    4.5,
+    3.2
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "J4": {
+   "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "plan_mm": [
+    8.94,
+    7.3
+   ],
+   "height_mm_assumed": 3.26
+  },
+  "J7": {
+   "footprint": "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+   "plan_mm": [
+    6.0,
+    4.25
+   ],
+   "height_mm_assumed": 2.95
+  },
+  "TP1": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP2": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP3": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP4": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP5": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP6": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP7": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "TP8": {
+   "footprint": "TestPoint_Keystone_5015_Micro-Minature",
+   "plan_mm": [
+    3.4,
+    1.8
+   ],
+   "height_mm_assumed": 2.0
+  },
+  "U11": {
+   "footprint": "SOIC-8_5.23x5.23mm_P1.27mm",
+   "plan_mm": [
+    8.0,
+    5.23
+   ],
+   "height_mm_assumed": 2.16
+  }
+ },
+ "warnings": [
+  "rear panel: cutouts for J4+J5 merged (web below 1.6 mm)"
+ ],
+ "summary": {
+  "outer_mm": {
+   "x": 108.0,
+   "y": 89.0,
+   "z": 37.6
+  },
+  "board_bottom_z": 8.0,
+  "board_top_z": 9.6,
+  "lid_underside_z": 34.6,
+  "lid_top_z": 37.6,
+  "inner_x": [
+   -1.0,
+   101.0
+  ],
+  "front_panel_y": [
+   -4.7,
+   -1.7
+  ],
+  "rear_panel_y": [
+   77.7,
+   80.7
+  ],
+  "base_y": [
+   -6.5,
+   82.5
+  ],
+  "mount": "tabs",
+  "light_pipe_d": 3.0,
+  "led_pitch": 3.999999999999993
+ },
+ "params": {
+  "clr": 0.2,
+  "floor_t": 2.0,
+  "wall_t": 3.0,
+  "corner_r": 3.0,
+  "bottom_chamfer": 0.5,
+  "boss_h": 6.0,
+  "boss_d": 7.0,
+  "boss_top_d": 6.0,
+  "boss_top_h": 1.2,
+  "insert_hole_d": 4.0,
+  "insert_depth": 6.2,
+  "side_gap": 1.0,
+  "panel_gap": 0.6,
+  "support_ribs": true,
+  "rib_land": 1.2,
+  "clear_h": 25.0,
+  "lid_t": 3.0,
+  "panel_t": 3.0,
+  "frame_t": 1.6,
+  "rib_t": 1.2,
+  "rib_w": 2.0,
+  "groove_depth": 1.5,
+  "cut_clr": 0.4,
+  "cut_r": 0.4,
+  "min_web": 1.6,
+  "plug_len": 15.0,
+  "plug_z0": 0.6,
+  "plug_h": 12.0,
+  "mstb_plug_len": 18.0,
+  "mstb_plug_h": 13.5,
+  "usb_overmold": [
+   11.0,
+   6.5
+  ],
+  "label_h": 3.5,
+  "pin_label_h": 2.2,
+  "engrave": 0.5,
+  "shelf": true,
+  "shelf_depth": 22.0,
+  "shelf_t": 3.5,
+  "ziptie_w": 2.6,
+  "ziptie_t": 1.6,
+  "lid_rib_h": 2.0,
+  "lid_rib_t": 1.2,
+  "lid_label_h": 2.8,
+  "lid_engrave": 0.4,
+  "lp_d": 3.0,
+  "lp_hole_clr": 0.05,
+  "lp_gap": 0.6,
+  "lp_wall": 1.2,
+  "lp_block_gap": 1.4,
+  "plunger_cap_d": 6.0,
+  "plunger_flange_d": 8.0,
+  "plunger_stem_d": 3.5,
+  "plunger_protrude": 1.5,
+  "plunger_seat_gap": 0.3,
+  "plunger_tube_l": 6.0,
+  "pinholes": true,
+  "pinhole_d": 2.0,
+  "pinhole_tube_od": 4.4,
+  "buzzer_grille": true,
+  "grille_hole_d": 1.5,
+  "title": "REMS  DAQ-01",
+  "disp_center": [
+   50.0,
+   40.0
+  ],
+  "disp_pcb": [
+   60.0,
+   37.0,
+   1.6
+  ],
+  "disp_holes": [
+   54.0,
+   31.0
+  ],
+  "disp_pilot_d": 1.6,
+  "disp_boss_d": 5.0,
+  "disp_lcm": [
+   46.6,
+   34.6,
+   2.5
+  ],
+  "disp_active": [
+   40.8,
+   30.6
+  ],
+  "disp_active_off": -1.5,
+  "disp_recess": 1.2,
+  "disp_window_margin": 0.5,
+  "disp_bezel": 1.2,
+  "mount": "tabs",
+  "tab_len": 12.0,
+  "tab_w": 26.0,
+  "tab_t": 3.5,
+  "tab_slot_d": 4.5,
+  "tab_slot_l": 6.0,
+  "din_hole_pitch": 25.0,
+  "feet": true,
+  "foot_d": 10.0,
+  "foot_recess_d": 10.6,
+  "foot_recess": 1.0,
+  "foot_h": 3.0,
+  "vents": true,
+  "qwiic_slot": true,
+  "density": 1.27
+ },
+ "front_connectors": [
+  {
+   "ref": "J8",
+   "label": "TC1",
+   "pins": [
+    "+",
+    "-"
+   ],
+   "pin_x": [
+    85.55,
+    89.05
+   ],
+   "x0": 82.7,
+   "x1": 91.9,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 87.3
+  },
+  {
+   "ref": "J9",
+   "label": "TC2",
+   "pins": [
+    "+",
+    "-"
+   ],
+   "pin_x": [
+    74.55,
+    78.05
+   ],
+   "x0": 71.7,
+   "x1": 80.9,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 76.3
+  },
+  {
+   "ref": "J10",
+   "label": "AIN1",
+   "pins": [
+    "E",
+    "S",
+    "G"
+   ],
+   "pin_x": [
+    59.55,
+    63.05,
+    66.55
+   ],
+   "x0": 56.7,
+   "x1": 69.4,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 63.05
+  },
+  {
+   "ref": "J11",
+   "label": "AIN2",
+   "pins": [
+    "E",
+    "S",
+    "G"
+   ],
+   "pin_x": [
+    45.05,
+    48.55,
+    52.05
+   ],
+   "x0": 42.2,
+   "x1": 54.9,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 48.55
+  },
+  {
+   "ref": "J12",
+   "label": "AIN3",
+   "pins": [
+    "E",
+    "S",
+    "G"
+   ],
+   "pin_x": [
+    30.549999999999997,
+    34.05,
+    37.55
+   ],
+   "x0": 27.7,
+   "x1": 40.4,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 34.05
+  },
+  {
+   "ref": "J13",
+   "label": "AIN4",
+   "pins": [
+    "E",
+    "S",
+    "G"
+   ],
+   "pin_x": [
+    16.05000100000001,
+    19.55000100000001,
+    23.05000100000001
+   ],
+   "x0": 13.2,
+   "x1": 25.9,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 19.55
+  }
+ ],
+ "rear_connectors": [
+  {
+   "ref": "J1",
+   "label": "9-24V",
+   "pins": [
+    "+",
+    "-"
+   ],
+   "pin_x": [
+    17.5,
+    12.420000000000002
+   ],
+   "kind": "mstb",
+   "x0": 8.48,
+   "x1": 21.44,
+   "z0": 9.8,
+   "z1": 23.5,
+   "xc": 14.96
+  },
+  {
+   "ref": "J4",
+   "label": "USB",
+   "pins": [],
+   "pin_x": [],
+   "kind": "usb",
+   "x0": 67.6,
+   "x1": 79.4,
+   "z0": 7.58,
+   "z1": 14.88,
+   "xc": 73.5
+  },
+  {
+   "ref": "J5",
+   "label": "CAN",
+   "pins": [
+    "H",
+    "L",
+    "G"
+   ],
+   "pin_x": [
+    89.0,
+    85.5,
+    82.0
+   ],
+   "kind": "mc",
+   "x0": 79.15,
+   "x1": 91.85,
+   "z0": 9.8,
+   "z1": 22.0,
+   "xc": 85.5
+  }
+ ],
+ "lid_layout": {
+  "leds": [
+   {
+    "ref": "D5",
+    "label": "PWR",
+    "x": 3.0,
+    "y": 12.000000000000014,
+    "ztop": 10.75
+   },
+   {
+    "ref": "D6",
+    "label": "RUN",
+    "x": 3.0,
+    "y": 16.000000000000014,
+    "ztop": 10.75
+   },
+   {
+    "ref": "D7",
+    "label": "CAUT",
+    "x": 3.0,
+    "y": 20.000000000000014,
+    "ztop": 10.75
+   },
+   {
+    "ref": "D8",
+    "label": "WARN",
+    "x": 3.0,
+    "y": 24.000000000000007,
+    "ztop": 10.75
+   },
+   {
+    "ref": "D9",
+    "label": "LOG",
+    "x": 3.0,
+    "y": 28.000000000000007,
+    "ztop": 10.75
+   }
+  ],
+  "led_pitch": 3.999999999999993,
+  "lp_d": 3.0,
+  "ack": {
+   "x": 6.400000000000006,
+   "y": 35.6,
+   "ztop": 11.190000000000001
+  },
+  "pinholes": [
+   {
+    "ref": "SW1",
+    "label": "RST",
+    "x": 40.000000000000014,
+    "y": 72.6,
+    "ztop": 11.190000000000001
+   },
+   {
+    "ref": "SW2",
+    "label": "BOOT",
+    "x": 40.000000000000014,
+    "y": 64.6,
+    "ztop": 11.190000000000001
+   }
+  ],
+  "buzzer": {
+   "x": 7.0,
+   "y": 46.20000000000002
+  },
+  "disp": {
+   "x": 50.0,
+   "y": 40.0
+  }
+ },
+ "display": {
+  "x": 50.0,
+  "y": 40.0,
+  "lcm": [
+   26.7,
+   73.3,
+   22.7,
+   57.3
+  ],
+  "lcm_z": [
+   33.300000000000004,
+   35.800000000000004
+  ],
+  "window": [
+   27.6,
+   69.4,
+   24.2,
+   55.8
+  ],
+  "active": [
+   28.1,
+   68.9,
+   24.7,
+   55.3
+  ],
+  "pcb": [
+   20.0,
+   80.0,
+   21.5,
+   58.5
+  ],
+  "pcb_z": [
+   31.700000000000003,
+   33.300000000000004
+  ],
+  "holes": [
+   [
+    23.0,
+    24.5
+   ],
+   [
+    23.0,
+    55.5
+   ],
+   [
+    77.0,
+    24.5
+   ],
+   [
+    77.0,
+    55.5
+   ]
+  ]
+ }
+}

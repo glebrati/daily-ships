@@ -1,0 +1,203 @@
+Loading board
+Determining PCB data
+Board Thickness from stackup: 1.600 mm
+Build STEP data
+Add component J3.
+Add component R10.
+Add component U3.
+Add component R4.
+Add component R37.
+Add component R5.
+Add component R43.
+Add component J1.
+Add component C52.
+Add component R22.
+Add component C51.
+Could not add 3D model to TP1.
+File not found: 
+Add component J5.
+Add component C16.
+Add component C7.
+Add component C12.
+Add component C13.
+Add component R60.
+Add component C43.
+Add component C17.
+Add component C14.
+Add component R58.
+Add component FB2.
+Add component D13.
+Add component C5.
+Add component C44.
+Add component R21.
+Add component D24.
+Add component C56.
+Add component C60.
+Add component C47.
+Add component C30.
+Add component U8.
+Could not add 3D model to J7.
+File not found: 
+Add component C53.
+Add component U2.
+Add component U6.
+Add component SW1.
+Add component U10.
+Add component D34.
+Add component C20.
+Add component D21.
+Add component R3.
+Add component R50.
+Add component F2.
+Add component C29.
+Could not add 3D model to TP5.
+File not found: 
+Add component J6.
+Add component C33.
+Could not add 3D model to TP7.
+File not found: 
+Could not add 3D model to BZ1.
+File not found: 
+Add component C34.
+Add component C9.
+Could not add 3D model to TP8.
+File not found: 
+Add component J11.
+Add component C3.
+Add component C31.
+Add component C6.
+Add component R53.
+Add component C54.
+Add component R16.
+Add component R26.
+Could not add 3D model to F1.
+File not found: 
+Add component D9.
+Add component FB1.
+Add component R59.
+Add component J12.
+Add component C21.
+Add component D11.
+Add component C26.
+Add component R17.
+Add component D4.
+Add component D3.
+Add component R30.
+Add component J2.
+Add component D7.
+Add component R40.
+Add component D33.
+Add component Y1.
+Add component C63.
+Add component U9.
+Add component R45.
+Add component C23.
+Add component R39.
+Add component U1.
+Add component C25.
+Add component R7.
+Add component R25.
+Add component C64.
+Add component D14.
+Add component R32.
+Add component C27.
+Add component D22.
+Add component R14.
+Add component C62.
+Add component D12.
+Add component R9.
+Add component R24.
+Add component D23.
+Add component Q1.
+Add component C15.
+Add component C57.
+Add component J10.
+Add component C10.
+Add component C48.
+Add component C2.
+Add component U7.
+Add component D32.
+Add component U4.
+Add component R8.
+Could not add 3D model to TP4.
+File not found: 
+Add component R54.
+Could not add 3D model to TP2.
+File not found: 
+Add component D31.
+Add component R2.
+Add component Q3.
+Add component R13.
+Add component C4.
+Add component C59.
+Add component C28.
+Add component C40.
+Add component C42.
+Add component C19.
+Add component C22.
+Could not add 3D model to U11.
+File not found: 
+Add component R28.
+Add component D1.
+Add component R51.
+Add component R35.
+Add component R18.
+Add component U5.
+Add component C24.
+Add component SW3.
+Add component C45.
+Add component R11.
+Add component D5.
+Add component C55.
+Add component D2.
+Add component R23.
+Add component R1.
+Add component C8.
+Add component R52.
+Could not add 3D model to TP3.
+File not found: 
+Add component C18.
+Add component R56.
+Add component C61.
+Could not add 3D model to TP6.
+File not found: 
+Add component J8.
+Add component SW4.
+Add component R6.
+Add component C46.
+Add component D8.
+Add component R27.
+Add component C58.
+Add component R15.
+Add component L1.
+Add component R20.
+Could not add 3D model to J4.
+File not found: 
+Add component R41.
+Add component C41.
+Add component R12.
+Add component R31.
+Add component C32.
+Add component R33.
+Add component C11.
+Add component Q2.
+Add component J9.
+Add component J13.
+Add component C1.
+Add component D6.
+Add component D40.
+Add component R55.
+Add component R19.
+Add component R36.
+Add component SW2.
+Add component R57.
+Add component R44.
+Create PCB solid model
+Board outline: find 48 initial points
+Build board main outline 1 with 48 points.
+Build board cutouts and holes (74 hole(s)).
+
+Generate board full shape.
+Writing STEP file
+
+STEP file '/home/user/daily-ships/2026-12-09-rocket-engine-monitor/hardware/fab/3d/REMS-DAQ-01.step' created.
