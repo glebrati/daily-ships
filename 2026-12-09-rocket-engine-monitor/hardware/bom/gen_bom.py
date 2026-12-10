@@ -33,6 +33,7 @@ for _p in (HERE, GEN_DIR):
         sys.path.insert(0, _p)
 
 import design  # noqa: E402  (hardware/gen/design.py, read only)
+import jlcpcb  # noqa: E402  (JLCPCB sourcing snapshot)
 import parts_db as db  # noqa: E402
 
 BASENAME = "REMS-DAQ-01"
@@ -282,8 +283,12 @@ def jlc_rows(lines):
     for ln in lines:
         if ln["pcb_feature"] or ln["dnp"] == "Y":
             continue
+        if all(r.startswith("TP") for r in ln["refs"]):
+            continue    # test points stay bare pads: not in the JLCPCB CPL either (fab.py jlc_cpl)
         fp = ln["fp"].split(":", 1)[-1]
-        rows.append([ln["value"], ",".join(ln["refs"]), fp, ln["lcsc"]])
+        src = jlcpcb.SOURCING.get(ln["mpn"])
+        comment = ln["value"] if not src or src["kind"] == "exact" else f"{ln['value']} ({src['mpn']})"
+        rows.append([comment, ",".join(ln["refs"]), fp, src["lcsc"] if src else ln["lcsc"]])
     return rows
 
 

@@ -7207,21 +7207,21 @@
         hide
       )
     )
-    (property "MPN" "ABM8-16.000MHZ-B2-T"
+    (property "MPN" "X322516MLB4SI"
       (at 227.33 63.5 0)
       (effects
         (font (size 1.27 1.27))
         hide
       )
     )
-    (property "Manufacturer" "Abracon"
+    (property "Manufacturer" "YXC"
       (at 227.33 63.5 0)
       (effects
         (font (size 1.27 1.27))
         hide
       )
     )
-    (property "Description" "Crystal 16 MHz, 3.2x2.5 mm"
+    (property "Description" "Crystal 16 MHz, CL 9 pF, ESR 50 Ohm max, 3.2x2.5 mm"
       (at 227.33 63.5 0)
       (effects
         (font (size 1.27 1.27))
@@ -7355,7 +7355,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "27pF"
+    (property "Value" "8.2pF"
       (at 262.89 54.61 90)
       (effects
         (font (size 1.27 1.27))
@@ -7375,7 +7375,7 @@
         hide
       )
     )
-    (property "MPN" "GRM1885C1H270JA01D"
+    (property "MPN" "GRM1885C1H8R2CA01D"
       (at 262.89 50.8 90)
       (effects
         (font (size 1.27 1.27))
@@ -7389,7 +7389,7 @@
         hide
       )
     )
-    (property "Description" "27 pF 50 V C0G 0603"
+    (property "Description" "8.2 pF 50 V C0G 0603"
       (at 262.89 50.8 90)
       (effects
         (font (size 1.27 1.27))
@@ -7464,7 +7464,7 @@
         (font (size 1.27 1.27))
       )
     )
-    (property "Value" "27pF"
+    (property "Value" "8.2pF"
       (at 293.37 54.61 90)
       (effects
         (font (size 1.27 1.27))
@@ -7484,7 +7484,7 @@
         hide
       )
     )
-    (property "MPN" "GRM1885C1H270JA01D"
+    (property "MPN" "GRM1885C1H8R2CA01D"
       (at 293.37 50.8 90)
       (effects
         (font (size 1.27 1.27))
@@ -7498,7 +7498,7 @@
         hide
       )
     )
-    (property "Description" "27 pF 50 V C0G 0603"
+    (property "Description" "8.2 pF 50 V C0G 0603"
       (at 293.37 50.8 90)
       (effects
         (font (size 1.27 1.27))

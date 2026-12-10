@@ -198,7 +198,7 @@ class BomTests(unittest.TestCase):
 
     # ---- assembly BOM ----------------------------------------------------------
     def test_jlc_bom(self):
-        placed = {p.ref for p in self.parts if p.mpn and not p.dnp}
+        placed = {p.ref for p in self.parts if p.mpn and not p.dnp and not p.ref.startswith("TP")}
         refs = [x for row in self.jlc for x in row["Designator"].split(",")]
         self.assertEqual(sorted(refs), sorted(placed))
         for row in self.jlc:
@@ -206,6 +206,25 @@ class BomTests(unittest.TestCase):
             self.assertNotIn(":", row["Footprint"])
             if row["LCSC Part #"]:
                 self.assertRegex(row["LCSC Part #"], r"^C\d+$")
+
+    def test_jlc_sourcing_complete(self):
+        """Every placed part has a JLCPCB code, and substitutes say why."""
+        import jlcpcb
+        for row in self.jlc:
+            self.assertRegex(row["LCSC Part #"], r"^C\d+$", row["Designator"])
+        for p in self.parts:
+            if p.mpn and not p.dnp:
+                self.assertIn(p.mpn, jlcpcb.SOURCING, p.ref)
+        # the assembly BOM and the JLCPCB CPL name the same parts
+        cpl = os.path.join(HERE, "..", "fab", "assembly", "REMS-DAQ-01_JLCPCB_CPL.csv")
+        with open(cpl, encoding="utf-8") as f:
+            cpl_refs = {r["Designator"] for r in csv.DictReader(f)}
+        bom_refs = {x for row in self.jlc for x in row["Designator"].split(",")}
+        self.assertEqual(bom_refs, cpl_refs)
+        for mpn, e in jlcpcb.SOURCING.items():
+            self.assertIn(e["kind"], ("exact", "packaging", "substitute"), mpn)
+            if e["kind"] != "exact":
+                self.assertTrue(e["mpn"] and e["note"], mpn)
 
     # ---- bench kit -------------------------------------------------------------
     def test_bench_kit_mates_every_pluggable_connector(self):

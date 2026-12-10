@@ -2,10 +2,15 @@
  * stm32g474re_flash.ld : GNU ld script for the STM32G474RET6 on REMS-DAQ-01.
  *
  * Memory sizes and where they come from:
- *   FLASH 512 KiB at 0x08000000
+ *   FLASH linked for 128 KiB at 0x08000000
  *     stm32g474xx.h: FLASH_BASE 0x08000000 "FLASH (up to 512 kB)".
  *     cmsis_device_g4 Source/Templates/iar/linker/stm32g474xx_flash.icf:
- *     ROM 0x08000000 .. 0x0807FFFF. The "E" in RET6 is the 512 KiB option.
+ *     ROM 0x08000000 .. 0x0807FFFF. The "E" in RET6 is the 512 KiB option,
+ *     "B" in RBT6 the 128 KiB option (same DS12288 datasheet and pinout).
+ *     JLCPCB assembly fits the RBT6 (the RET6 had no stock, BOM issue
+ *     I-21), so the image is linked for 128 KiB: the link fails if the
+ *     code ever outgrows the smaller part, and one image runs on both.
+ *     The firmware never writes the internal flash.
  *     At boot the BSP copies the factory flash size word (FLASHSIZE_BASE,
  *     0x1FFF75E0, in KiB) into bsp_flash_kib so a debugger can confirm it.
  *   RAM 128 KiB at 0x20000000, one contiguous block:
@@ -25,7 +30,7 @@ ENTRY(Reset_Handler)
 
 MEMORY
 {
-  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
+  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 128K   /* RBT6 and RET6, see above */
   RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
 }
 

@@ -59,7 +59,7 @@ BASE_VAL = {
     "C5": "22uF", "C6": "22uF", "C1": "47uF", "L1": "6.8uH", "R9": "10k", "R10": "10k", "R11": "10k",
     "R12": "10k", "R13": "100", "R18": "22k", "R19": "33k", "R20": "10k", "R21": "10k", "R22": "10k",
     "R23": "100", "R24": "1k", "R25": "1k", "R26": "100", "R28": "1k", "R30": "100", "C43": "1uF",
-    "C29": "100nF", "C33": "100nF", "C30": "27pF", "C31": "27pF", "R51": "60.4", "R52": "60.4",
+    "C29": "100nF", "C33": "100nF", "C30": "8.2pF", "C31": "8.2pF", "R51": "60.4", "R52": "60.4",
     "R59": "2.2k", "R60": "2.2k", "R50": "10k", "R58": "10k", "R7": "10k",
     "R31": "1M", "R32": "4.7k", "R33": "1k", "C45": "10nF",
     "R35": "1M", "R36": "4.7k", "R37": "1k", "C46": "10nF",
@@ -75,7 +75,7 @@ BASE_MPN = {
     "U5": "STM32G474RET6", "U7": "ADS1220IPWR", "U8": "MAX31856MUD+", "U10": "MCP2562FD-E/SN",
     "U11": "W25Q128JVSIQ", "L1": "XAL4030-682MEC", "D1": "SMBJ24CA", "D2": "BZT52C10-7-F",
     "D3": "PMEG4030ER", "D4": "PMEG4030ER", "F1": "MF-MSMF050/60X-2", "F2": "MF-NSMF050-2",
-    "Q1": "AO3401A", "Y1": "ABM8-16.000MHZ-B2-T", "D11": "CDSOD323-T24C", "D21": "BAT54S,215",
+    "Q1": "AO3401A", "Y1": "X322516MLB4SI", "D11": "CDSOD323-T24C", "D21": "BAT54S,215",
     "D5": "150060GS75000", "D6": "150060GS75000", "D7": "150060YS75000", "D8": "150060RS75000",
     "D9": "150060BS75000", "R2": "WSL1206R0500FEA", "D40": "NUP2105LT1G", "BZ1": "CPT-9019S-SMT-TR",
 }
@@ -115,7 +115,7 @@ ASSUMPTIONS = {
     "A-18": "Sensor ground return: 10 mA through 20 mOhm of shared connector and trace resistance.",
     "A-19": "MAX31856: conversion and linearisation error 0.15 % of reading (type K); cold junction +/-0.7 degC from -20 to 85 degC; auto conversion period 100 ms with 50 Hz rejection. Terminal to die gradient +/-0.5 degC (layout dependent).",
     "A-20": "Thermocouple tolerance IEC 60584-1 class 2, type K: +/-2.5 degC or +/-0.75 % of abs(t), whichever is larger.",
-    "A-21": "Crystal ABM8-16.000MHZ-B2-T: CL 18 pF; ESR 70 Ohm max (distributor data); C0 not published for this part number, 3 pF assumed (family maximum 7 pF); motional capacitance 4 fF; tolerance and stability +/-20 ppm each, ageing 5 ppm. Stray capacitance 5 pF per pin. STM32G474 HSE Gmcritmax 1.5 mA/V at startup (to confirm).",
+    "A-21": "Crystal YXC X322516MLB4SI: ESR 50 Ohm max (16 to 31 MHz) and C0 3 pF max from the YXC YSX321SL datasheet; CL 9 pF from the LCSC and JLCPCB listings (the datasheet does not decode the part number); motional capacitance 4 fF assumed; tolerance +/-10 ppm and stability +/-20 ppm per the listings, +/-20 ppm each used, ageing 5 ppm. Stray capacitance 5 pF per pin. STM32G474 HSE Gmcritmax 1.5 mA/V at startup (DS12288 Table 41, guaranteed by design).",
     "A-22": "USB full speed CDC practical bulk throughput 500 kB/s (conservative; theoretical 19 x 64 B per 1 ms frame = 1.216 MB/s).",
     "A-23": "LED forward voltage model `Vf(I) = Vf1+n*Vt*ln(I/1 mA)+Rs*(I-1 mA)`. InGaN green (150060GS75000, 3.2 V typ at 20 mA) and blue (150060BS75000): Vf1 2.60/2.75/2.95 V (min/typ/max), n*Vt 50 mV, Rs 15 Ohm (gives 3.19 V typ at 20 mA, inside the 3.5 V datasheet maximum). AlInGaP red (150060RS75000) and yellow 590 nm (150060YS75000, CAUTION): Vf1 1.70/1.80/1.90 V, n*Vt 45 mV, Rs 10 Ohm. Indoor visibility threshold 0.2 mA for these high efficiency parts. STM32G4 GPIO high side modelled as VDD behind 15/25/50 Ohm (min/typ/max); 50 Ohm is the VOH = VDD-0.4 V at 8 mA datasheet limit. Resistors +/-1 %. MPN suffixes -2 (Bourns PTC) and MEC (Coilcraft) are packaging codes: electrical data as for the base part numbers.",
     "A-24": "Piezo CPT-9019S: driven with a 4 kHz square wave (firmware configurable); capacitance 20 nF.",
@@ -126,7 +126,7 @@ ASSUMPTIONS = {
     "A-29": "Load allowances: 50 mA total on 5V_EXC (HW-009), 10 mA on the Qwiic port J7.",
     "A-30": "Output capacitors C5, C6 (22 uF 25 V X5R 0805) keep 45 % of nominal capacitance at 5.3 V DC bias. L1 inductance tolerance +/-20 %, DCR 67 mOhm, Isat 3.6 A.",
     "A-31": "TPS2051C: RDS(on) 0.1 Ohm typ, 0.135 Ohm max; continuous rating 0.5 A; short circuit current limit about 1 A typ; FLT deglitch 6 to 12 ms; quiescent 0.05 mA typ, 0.1 mA max.",
-    "A-32": "Resistor power ratings by size (R_POWER): 0603 0.1 W, 1206 0.25 W. For the F-01 ECO parts (Yageo RC1206FR-074K7L) the 0.25 W series rating is taken from the lead's design note and is not yet verified on the datasheet (OI-13).",
+    "A-32": "Resistor power ratings by size (R_POWER): 0603 0.1 W, 1206 0.25 W. For the F-01 ECO parts (Yageo RC1206FR-074K7L) the 0.25 W rating at 70 degC, 200 V working and 400 V overload were read on the Yageo RC series datasheet on 2026-12-09 (OI-13 closed).",
 }
 
 FINDINGS = {
@@ -139,14 +139,14 @@ FINDINGS = {
     "F-07": "SMBJ24CA clamp voltage at its rated IPP (38.9 V) exceeds the AP63200 VIN absolute maximum (35 V, A-09): the input is protected for surge currents up to about 9 A, which covers bench hot plug and supply transients but not automotive load dump. Acceptable for the bench use case.",
     "F-08": "The excitation terminals (pin 1 of J10 to J13) are outputs without overvoltage protection: an external voltage applied there reaches U3 OUT, U7 REFP0 (through R30) and PC1 (through R11). Controlled by procedure (safety and test policy); ECO option: series PTC and a 6 V TVS on 5V_EXC at the connector bank.",
     "F-09": "USB only operation (V5_SYS 4.4 to 4.9 V) is below the 4.5 V minimum of TPS2051C and MCP2562FD at low VBUS and below the 4.75 V MPX5100 supply range: USB only mode is for programming and dashboard checks, not for specified measurements. A V5 caution, VBUS_UV caution and possibly V5_TOL, BIT RAILS failure and SAFE mode are expected and correct.",
-    "F-10": "Crystal: with the assumed C0 of 3 pF the critical gm is 1.31 mA/V (13 % below Gmcritmax 1.5 mA/V); at the ABM8 family maximum C0 of 7 pF it is 1.84 mA/V and exceeds Gmcritmax; the condition holds only for C0 below about 4.5 pF. Open item OI-01: obtain C0 for the part number, or select a 16 MHz crystal with ESR <= 50 Ohm or CL = 10 pF (load capacitors then 10 pF).",
+    "F-10": "Addressed in the design. The first crystal, ABM8-16.000MHZ-B2-T, has CL 18 pF, ESR 70 Ohm max and C0 7 pF max (Abracon ABM8 datasheet); its critical gm at those values is 1.77 mA/V, above the STM32G474 Gmcritmax of 1.5 mA/V, so start up was not guaranteed. Y1 is now YXC X322516MLB4SI (CL 9 pF, ESR 50 Ohm, C0 3 pF max) with 8.2 pF load capacitors: worst case gm_crit 0.30 mA/V, ratio about 5 (AN-17).",
     "F-11": "Reverse polarity: Q1 sees VDS = -24 V against its -30 V rating (20 % margin); a reverse transient beyond about 30 V would avalanche Q1. Acceptable with a current limited bench supply.",
     "F-12": "Addressed in firmware. A full 240 x 320 RGB565 frame would take 61 ms on SPI2 at 20 MHz (six ticks); the UI now redraws dirty regions only. Worst ui_render measured in SIL: 6786 bytes, 2.71 ms per call, included in the AN-23 tick budget (C-23a).",
     "F-13": "AIN alarm latency (about 92 ms against 100 ms) has little margin; it is dominated by the 5 evaluation persistence (50 ms). Reducing persist on fast channels or raising the IIR cut off would add margin.",
 }
 
 OPEN_ITEMS = {
-    "OI-01": "Crystal C0 and drive level for ABM8-16.000MHZ-B2-T; confirm STM32G474 HSE Gmcritmax (F-10).",
+    "OI-01": "Closed: crystal replaced by X322516MLB4SI with 8.2 pF load capacitors; Gmcritmax 1.5 mA/V confirmed in DS12288 (F-10, AN-17). Drive level is not computed; the YXC datasheet allows up to 200 uW.",
     "OI-02": "ADS1220 input current with the PGA bypassed: measure with and without an added 5.7 kOhm series resistor (TC-HW-10B), update A-16, AN-11 and AN-13.",
     "OI-03": "AP63200: confirm EN pull up current, EN and VIN absolute maximum ratings, and that the high side current limit stays below L1 Isat (3.6 A) during an output short.",
     "OI-04": "Confirm the ADS1220 noise at 1000 SPS, gain 1 in the current datasheet revision (A-14).",
@@ -158,7 +158,7 @@ OPEN_ITEMS = {
     "OI-10": "Protection of the excitation terminals (F-08) and of the AIN series resistors (F-01): ECO decision for rev B.",
     "OI-11": "LED brightness balance and visibility (green and blue at 100 Ohm against yellow and red at 1 kOhm): judge on the first board (TC-HW-17B). The 47 Ohm fallback for R13, R23, R26 raises the GPIO LED current close to the 8 mA VOH limit (AN-21): use it for R13 (supplied from +3V3) first.",
     "OI-12": "F-04 mitigation: trim the V5 channel gain in CAL mode on the first board against a DMM at TP2 and record the trim (owner firmware and test, TC-HW-06A).",
-    "OI-13": "Confirm the 0.25 W rating of the Yageo RC1206FR-074K7L (R32, R36, R40, R44) on the datasheet (A-32).",
+    "OI-13": "Closed: the 0.25 W rating of the Yageo RC1206FR-074K7L (R32, R36, R40, R44) is confirmed on the Yageo RC series datasheet, read 2026-12-09 (A-32).",
 }
 
 # check id -> finding that waives a NEGATIVE margin (the finding stays open)
@@ -1166,13 +1166,14 @@ def an16(rep, D, M):
 
 def an17(rep, D, M):
     s = rep.section("AN-17", "HSE crystal load capacitors and oscillator margin", "HW-018")
-    cl, cs, esr, f, c0, c0max, gmmax = 18e-12, 5e-12, 70.0, 16e6, 3e-12, 7e-12, 1.5e-3
+    cl, cs, esr, f, c0max, gmmax = 9e-12, 5e-12, 50.0, 16e6, 3e-12, 1.5e-3
+    c0 = c0max
     cfit = D.val("C30")
-    s.inputs([("Crystal CL", "18 pF", "A-21, lead figure"), ("Stray per pin", "5 pF", "A-21"),
-              ("ESR max", "70 Ohm", "A-21"), ("C0", "3 pF assumed (family max 7 pF)", "A-21"),
-              ("Gmcritmax STM32G474 HSE", "1.5 mA/V", "A-21"), ("Fitted C30, C31", f"{cfit*1e12:.0f} pF C0G", "design.py")])
+    s.inputs([("Crystal CL", "9 pF", "A-21, LCSC and JLCPCB listings"), ("Stray per pin", "5 pF", "A-21"),
+              ("ESR max", "50 Ohm", "A-21, YXC datasheet"), ("C0 max", "3 pF", "A-21, YXC datasheet"),
+              ("Gmcritmax STM32G474 HSE", "1.5 mA/V", "A-21, DS12288"), ("Fitted C30, C31", f"{cfit*1e12:.1f} pF C0G", "design.py")])
     c_calc = 2*(cl-cs)
-    s.calc("Load capacitor", "2*(CL-Cstray)", f"{c_calc*1e12:.0f} pF (nearest E12: 27 pF)")
+    s.calc("Load capacitor", "2*(CL-Cstray)", f"{c_calc*1e12:.0f} pF (nearest E12: 8.2 pF)")
     cl_eff = cfit/2+cs
     s.calc("Effective CL with fitted parts", "C/2+Cstray", f"{cl_eff*1e12:.1f} pF")
     cm = 4e-15
@@ -1181,16 +1182,18 @@ def an17(rep, D, M):
 
     def gm(c0_):
         return 4*esr*(2*math.pi*f)**2*(c0_+cl_eff)**2
-    g3, g7 = gm(c0), gm(c0max)
+    g3 = gm(c0max)
+    g_cl20 = 4*esr*(2*math.pi*f)**2*(c0max+20e-12)**2
     s.text("Formula (ST AN2867): `gm_crit = 4*ESR*(2*pi*F)^2*(C0+CL)^2`; it must stay below the MCU Gmcritmax. The "
            "classic gain margin is the ratio Gmcritmax/gm_crit (AN2867 recommends the condition is met at worst case ESR).")
-    s.calc("gm_crit at C0 = 3 pF", "4*70*(2*pi*16e6)^2*(3p+18.5p)^2", f"{g3*1e3:.2f} mA/V (ratio {gmmax/g3:.2f})")
-    s.calc("gm_crit at C0 = 7 pF (family max)", "same with C0 = 7 pF", f"{g7*1e3:.2f} mA/V (ratio {gmmax/g7:.2f}, OPEN ITEM OI-01)")
+    s.calc("gm_crit at C0 max 3 pF, ESR max", f"4*50*(2*pi*16e6)^2*(3p+{cl_eff*1e12:.1f}p)^2", f"{g3*1e3:.2f} mA/V (ratio {gmmax/g3:.2f})")
+    s.calc("Sensitivity: gm_crit if the real CL were 20 pF", "4*50*(2*pi*16e6)^2*(3p+20p)^2", f"{g_cl20*1e3:.2f} mA/V (ratio {gmmax/g_cl20:.2f})")
+    s.text("The replaced ABM8-16.000MHZ-B2-T (CL 18 pF, ESR 70 Ohm, C0 7 pF max) gave 1.77 mA/V and failed this check (F-10).")
     c0_lim = math.sqrt(gmmax/(4*esr*(2*math.pi*f)**2))-cl_eff
     s.calc("Largest C0 that still meets Gmcritmax", "sqrt(Gmcritmax/(4*ESR*w^2))-CL", f"{c0_lim*1e12:.2f} pF")
-    s.check(rep, "C-17a", "gm_crit at assumed C0 3 pF vs Gmcritmax", g3*1e3, "<=", gmmax*1e3, "mA/V", "HW-018")
+    s.check(rep, "C-17a", "gm_crit at datasheet C0 max vs Gmcritmax", g3*1e3, "<=", gmmax*1e3, "mA/V", "HW-018")
     s.check(rep, "C-17b", "Fitted load capacitor vs computed value (within 2 pF)", abs(cfit-c_calc)*1e12, "<=", 2.0, "pF", "HW-018")
-    M.gm3, M.gm7, M.xtal_pull = g3, g7, pull
+    M.gm3, M.gm_cl20, M.xtal_pull = g3, g_cl20, pull
 
 
 def an18(rep, D, M):

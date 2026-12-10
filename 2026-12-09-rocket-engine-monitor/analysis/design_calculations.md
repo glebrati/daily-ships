@@ -99,8 +99,8 @@ Margin convention: `(limit-value)/abs(limit)` for an upper limit, `(value-limit)
 | C-16g | TC TVS clamp (about 40 V) vs MAX31856 45 V | 40 V | max 45 V | +11.1 % (+5 V) | OK | HW-019 |
 | C-16h | CAN TVS clamp (about 40 V) vs MCP2562FD 58 V | 40 V | max 58 V | +31.0 % (+18 V) | OK | HW-019 |
 | C-16i | ICD VBUS_OV threshold vs SMBJ24CA VBR min (fault before TVS conduction) | 26 V | max 26.7 V | +2.6 % (+0.7 V) | TIGHT | HW-002 |
-| C-17a | gm_crit at assumed C0 3 pF vs Gmcritmax | 1.31 mA/V | max 1.5 mA/V | +12.8 % (+0.192 mA/V) | OK | HW-018 |
-| C-17b | Fitted load capacitor vs computed value (within 2 pF) | 1 pF | max 2 pF | +50.0 % (+1 pF) | OK | HW-018 |
+| C-17a | gm_crit at datasheet C0 max vs Gmcritmax | 0.296 mA/V | max 1.5 mA/V | +80.3 % (+1.2 mA/V) | OK | HW-018 |
+| C-17b | Fitted load capacitor vs computed value (within 2 pF) | 0.2 pF | max 2 pF | +90.0 % (+1.8 pF) | OK | HW-018 |
 | C-18a | Log duration vs 85 min | 87 min | min 85 min | +2.4 % (+2.04 min) | TIGHT | SYS-008 |
 | C-18b | Sector erase max vs pre erase window | 0.4 s | max 0.64 s | +37.5 % (+0.24 s) | OK | FW-007 |
 | C-18c | Page program max vs one page period (80 ms) | 0.003 s | max 0.08 s | +96.2 % (+0.077 s) | OK | FW-007 |
@@ -110,7 +110,7 @@ Margin convention: `(limit-value)/abs(limit)` for an upper limit, `(value-limit)
 | C-19d | LOG_DUMP at 3 per tick on UART vs 100 % | 87.8 % | max 100 % | +12.2 % (+12.2 %) | OK | FW-007 |
 | C-19e | LOG_DUMP at 4 per tick on USB vs 100 % | 21 % | max 100 % | +79.0 % (+79 %) | OK | FW-007 |
 | C-20a | CAN bus load contribution (worst case) vs 5 % | 1.08 % | max 5 % | +78.4 % (+3.92 %) | OK | SYS-004 |
-| C-20b | Allowed tolerance / node tolerance vs 10x | 103 x | min 10 x | +928.1 % (+92.8 x) | OK | HW-018 |
+| C-20b | Allowed tolerance / node tolerance vs 10x | 105 x | min 10 x | +946.7 % (+94.7 x) | OK | HW-018 |
 | C-21a | D5 PWR green min current vs 0.2 mA visibility | 2.23 mA | min 0.2 mA | +1015.8 % (+2.03 mA) | OK | HW-023 |
 | C-21b | D6 RUN green min current vs 0.2 mA visibility | 1.65 mA | min 0.2 mA | +725.2 % (+1.45 mA) | OK | HW-023 |
 | C-21c | D9 LOG blue min current vs 0.2 mA visibility | 1.65 mA | min 0.2 mA | +725.2 % (+1.45 mA) | OK | HW-023 |
@@ -147,14 +147,14 @@ Findings are open design issues raised by this analysis for the hardware, firmwa
 | F-07 | SMBJ24CA clamp voltage at its rated IPP (38.9 V) exceeds the AP63200 VIN absolute maximum (35 V, A-09): the input is protected for surge currents up to about 9 A, which covers bench hot plug and supply transients but not automotive load dump. Acceptable for the bench use case. | information |
 | F-08 | The excitation terminals (pin 1 of J10 to J13) are outputs without overvoltage protection: an external voltage applied there reaches U3 OUT, U7 REFP0 (through R30) and PC1 (through R11). Controlled by procedure (safety and test policy); ECO option: series PTC and a 6 V TVS on 5V_EXC at the connector bank. | information |
 | F-09 | USB only operation (V5_SYS 4.4 to 4.9 V) is below the 4.5 V minimum of TPS2051C and MCP2562FD at low VBUS and below the 4.75 V MPX5100 supply range: USB only mode is for programming and dashboard checks, not for specified measurements. A V5 caution, VBUS_UV caution and possibly V5_TOL, BIT RAILS failure and SAFE mode are expected and correct. | information |
-| F-10 | Crystal: with the assumed C0 of 3 pF the critical gm is 1.31 mA/V (13 % below Gmcritmax 1.5 mA/V); at the ABM8 family maximum C0 of 7 pF it is 1.84 mA/V and exceeds Gmcritmax; the condition holds only for C0 below about 4.5 pF. Open item OI-01: obtain C0 for the part number, or select a 16 MHz crystal with ESR <= 50 Ohm or CL = 10 pF (load capacitors then 10 pF). | information |
+| F-10 | Addressed in the design. The first crystal, ABM8-16.000MHZ-B2-T, has CL 18 pF, ESR 70 Ohm max and C0 7 pF max (Abracon ABM8 datasheet); its critical gm at those values is 1.77 mA/V, above the STM32G474 Gmcritmax of 1.5 mA/V, so start up was not guaranteed. Y1 is now YXC X322516MLB4SI (CL 9 pF, ESR 50 Ohm, C0 3 pF max) with 8.2 pF load capacitors: worst case gm_crit 0.30 mA/V, ratio about 5 (AN-17). | information |
 | F-11 | Reverse polarity: Q1 sees VDS = -24 V against its -30 V rating (20 % margin); a reverse transient beyond about 30 V would avalanche Q1. Acceptable with a current limited bench supply. | information |
 | F-12 | Addressed in firmware. A full 240 x 320 RGB565 frame would take 61 ms on SPI2 at 20 MHz (six ticks); the UI now redraws dirty regions only. Worst ui_render measured in SIL: 6786 bytes, 2.71 ms per call, included in the AN-23 tick budget (C-23a). | information |
 | F-13 | AIN alarm latency (about 92 ms against 100 ms) has little margin; it is dominated by the 5 evaluation persistence (50 ms). Reducing persist on fast channels or raising the IIR cut off would add margin. | information |
 
 ## Open items
 
-* **OI-01** Crystal C0 and drive level for ABM8-16.000MHZ-B2-T; confirm STM32G474 HSE Gmcritmax (F-10).
+* **OI-01** Closed: crystal replaced by X322516MLB4SI with 8.2 pF load capacitors; Gmcritmax 1.5 mA/V confirmed in DS12288 (F-10, AN-17). Drive level is not computed; the YXC datasheet allows up to 200 uW.
 * **OI-02** ADS1220 input current with the PGA bypassed: measure with and without an added 5.7 kOhm series resistor (TC-HW-10B), update A-16, AN-11 and AN-13.
 * **OI-03** AP63200: confirm EN pull up current, EN and VIN absolute maximum ratings, and that the high side current limit stays below L1 Isat (3.6 A) during an output short.
 * **OI-04** Confirm the ADS1220 noise at 1000 SPS, gain 1 in the current datasheet revision (A-14).
@@ -166,7 +166,7 @@ Findings are open design issues raised by this analysis for the hardware, firmwa
 * **OI-10** Protection of the excitation terminals (F-08) and of the AIN series resistors (F-01): ECO decision for rev B.
 * **OI-11** LED brightness balance and visibility (green and blue at 100 Ohm against yellow and red at 1 kOhm): judge on the first board (TC-HW-17B). The 47 Ohm fallback for R13, R23, R26 raises the GPIO LED current close to the 8 mA VOH limit (AN-21): use it for R13 (supplied from +3V3) first.
 * **OI-12** F-04 mitigation: trim the V5 channel gain in CAL mode on the first board against a DMM at TP2 and record the trim (owner firmware and test, TC-HW-06A).
-* **OI-13** Confirm the 0.25 W rating of the Yageo RC1206FR-074K7L (R32, R36, R40, R44) on the datasheet (A-32).
+* **OI-13** Closed: the 0.25 W rating of the Yageo RC1206FR-074K7L (R32, R36, R40, R44) is confirmed on the Yageo RC series datasheet, read 2026-12-09 (A-32).
 
 ## Assumptions
 
@@ -194,7 +194,7 @@ Values that do not come from `design.py`. Datasheet figures quoted from memory o
 | A-18 | Sensor ground return: 10 mA through 20 mOhm of shared connector and trace resistance. |
 | A-19 | MAX31856: conversion and linearisation error 0.15 % of reading (type K); cold junction +/-0.7 degC from -20 to 85 degC; auto conversion period 100 ms with 50 Hz rejection. Terminal to die gradient +/-0.5 degC (layout dependent). |
 | A-20 | Thermocouple tolerance IEC 60584-1 class 2, type K: +/-2.5 degC or +/-0.75 % of abs(t), whichever is larger. |
-| A-21 | Crystal ABM8-16.000MHZ-B2-T: CL 18 pF; ESR 70 Ohm max (distributor data); C0 not published for this part number, 3 pF assumed (family maximum 7 pF); motional capacitance 4 fF; tolerance and stability +/-20 ppm each, ageing 5 ppm. Stray capacitance 5 pF per pin. STM32G474 HSE Gmcritmax 1.5 mA/V at startup (to confirm). |
+| A-21 | Crystal YXC X322516MLB4SI: ESR 50 Ohm max (16 to 31 MHz) and C0 3 pF max from the YXC YSX321SL datasheet; CL 9 pF from the LCSC and JLCPCB listings (the datasheet does not decode the part number); motional capacitance 4 fF assumed; tolerance +/-10 ppm and stability +/-20 ppm per the listings, +/-20 ppm each used, ageing 5 ppm. Stray capacitance 5 pF per pin. STM32G474 HSE Gmcritmax 1.5 mA/V at startup (DS12288 Table 41, guaranteed by design). |
 | A-22 | USB full speed CDC practical bulk throughput 500 kB/s (conservative; theoretical 19 x 64 B per 1 ms frame = 1.216 MB/s). |
 | A-23 | LED forward voltage model `Vf(I) = Vf1+n*Vt*ln(I/1 mA)+Rs*(I-1 mA)`. InGaN green (150060GS75000, 3.2 V typ at 20 mA) and blue (150060BS75000): Vf1 2.60/2.75/2.95 V (min/typ/max), n*Vt 50 mV, Rs 15 Ohm (gives 3.19 V typ at 20 mA, inside the 3.5 V datasheet maximum). AlInGaP red (150060RS75000) and yellow 590 nm (150060YS75000, CAUTION): Vf1 1.70/1.80/1.90 V, n*Vt 45 mV, Rs 10 Ohm. Indoor visibility threshold 0.2 mA for these high efficiency parts. STM32G4 GPIO high side modelled as VDD behind 15/25/50 Ohm (min/typ/max); 50 Ohm is the VOH = VDD-0.4 V at 8 mA datasheet limit. Resistors +/-1 %. MPN suffixes -2 (Bourns PTC) and MEC (Coilcraft) are packaging codes: electrical data as for the base part numbers. |
 | A-24 | Piezo CPT-9019S: driven with a 4 kHz square wave (firmware configurable); capacitance 20 nF. |
@@ -205,7 +205,7 @@ Values that do not come from `design.py`. Datasheet figures quoted from memory o
 | A-29 | Load allowances: 50 mA total on 5V_EXC (HW-009), 10 mA on the Qwiic port J7. |
 | A-30 | Output capacitors C5, C6 (22 uF 25 V X5R 0805) keep 45 % of nominal capacitance at 5.3 V DC bias. L1 inductance tolerance +/-20 %, DCR 67 mOhm, Isat 3.6 A. |
 | A-31 | TPS2051C: RDS(on) 0.1 Ohm typ, 0.135 Ohm max; continuous rating 0.5 A; short circuit current limit about 1 A typ; FLT deglitch 6 to 12 ms; quiescent 0.05 mA typ, 0.1 mA max. |
-| A-32 | Resistor power ratings by size (R_POWER): 0603 0.1 W, 1206 0.25 W. For the F-01 ECO parts (Yageo RC1206FR-074K7L) the 0.25 W series rating is taken from the lead's design note and is not yet verified on the datasheet (OI-13). |
+| A-32 | Resistor power ratings by size (R_POWER): 0603 0.1 W, 1206 0.25 W. For the F-01 ECO parts (Yageo RC1206FR-074K7L) the 0.25 W rating at 70 degC, 200 V working and 400 V overload were read on the Yageo RC series datasheet on 2026-12-09 (OI-13 closed). |
 
 ## Component values used
 
@@ -215,7 +215,7 @@ Values that do not come from `design.py`. Datasheet figures quoted from memory o
 | C5 | 22uF | C_0805_2012Metric |
 | C6 | 22uF | C_0805_2012Metric |
 | C29 | 100nF | C_0603_1608Metric |
-| C30 | 27pF | C_0603_1608Metric |
+| C30 | 8.2pF | C_0603_1608Metric |
 | C33 | 100nF | C_0603_1608Metric |
 | C34 | 100pF | C_0603_1608Metric |
 | C43 | 1uF | C_0603_1608Metric |
@@ -834,27 +834,30 @@ Requirements: HW-018
 
 | Input | Value | Source |
 |---|---|---|
-| Crystal CL | 18 pF | A-21, lead figure |
+| Crystal CL | 9 pF | A-21, LCSC and JLCPCB listings |
 | Stray per pin | 5 pF | A-21 |
-| ESR max | 70 Ohm | A-21 |
-| C0 | 3 pF assumed (family max 7 pF) | A-21 |
-| Gmcritmax STM32G474 HSE | 1.5 mA/V | A-21 |
-| Fitted C30, C31 | 27 pF C0G | design.py |
+| ESR max | 50 Ohm | A-21, YXC datasheet |
+| C0 max | 3 pF | A-21, YXC datasheet |
+| Gmcritmax STM32G474 HSE | 1.5 mA/V | A-21, DS12288 |
+| Fitted C30, C31 | 8.2 pF C0G | design.py |
 
-* Load capacitor: `2*(CL-Cstray)` = **26 pF (nearest E12: 27 pF)**
-* Effective CL with fitted parts: `C/2+Cstray` = **18.5 pF**
-* Frequency pulling from the CL mismatch (Cm 4 fF): `(Cm/2)*(CL-CLeff)/((C0+CL)*(C0+CLeff))` = **-2.2 ppm**
+* Load capacitor: `2*(CL-Cstray)` = **8 pF (nearest E12: 8.2 pF)**
+* Effective CL with fitted parts: `C/2+Cstray` = **9.1 pF**
+* Frequency pulling from the CL mismatch (Cm 4 fF): `(Cm/2)*(CL-CLeff)/((C0+CL)*(C0+CLeff))` = **-1.4 ppm**
 
 Formula (ST AN2867): `gm_crit = 4*ESR*(2*pi*F)^2*(C0+CL)^2`; it must stay below the MCU Gmcritmax. The classic gain margin is the ratio Gmcritmax/gm_crit (AN2867 recommends the condition is met at worst case ESR).
 
-* gm_crit at C0 = 3 pF: `4*70*(2*pi*16e6)^2*(3p+18.5p)^2` = **1.31 mA/V (ratio 1.15)**
-* gm_crit at C0 = 7 pF (family max): `same with C0 = 7 pF` = **1.84 mA/V (ratio 0.82, OPEN ITEM OI-01)**
-* Largest C0 that still meets Gmcritmax: `sqrt(Gmcritmax/(4*ESR*w^2))-CL` = **4.52 pF**
+* gm_crit at C0 max 3 pF, ESR max: `4*50*(2*pi*16e6)^2*(3p+9.1p)^2` = **0.30 mA/V (ratio 5.07)**
+* Sensitivity: gm_crit if the real CL were 20 pF: `4*50*(2*pi*16e6)^2*(3p+20p)^2` = **1.07 mA/V (ratio 1.40)**
+
+The replaced ABM8-16.000MHZ-B2-T (CL 18 pF, ESR 70 Ohm, C0 7 pF max) gave 1.77 mA/V and failed this check (F-10).
+
+* Largest C0 that still meets Gmcritmax: `sqrt(Gmcritmax/(4*ESR*w^2))-CL` = **18.14 pF**
 
 | Check | Value | Limit | Margin | Status |
 |---|---|---|---|---|
-| C-17a gm_crit at assumed C0 3 pF vs Gmcritmax | 1.31 mA/V | max 1.5 mA/V | +12.8 % (+0.192 mA/V) | OK |
-| C-17b Fitted load capacitor vs computed value (within 2 pF) | 1 pF | max 2 pF | +50.0 % (+1 pF) | OK |
+| C-17a gm_crit at datasheet C0 max vs Gmcritmax | 0.296 mA/V | max 1.5 mA/V | +80.3 % (+1.2 mA/V) | OK |
+| C-17b Fitted load capacitor vs computed value (within 2 pF) | 0.2 pF | max 2 pF | +90.0 % (+1.8 pF) | OK |
 
 ## AN-18 Log capacity, duration and flash timing
 
@@ -932,12 +935,12 @@ Requirements: SYS-004
 * Bus load, worst case: `40 frames/s*135 bit/500k` = **1.08 %**
 * Bit timing (example): `80 MHz/10 = 8 MHz, 16 tq: 1+13+2, SJW 2, sample point 87.5 %` = ****
 * Allowed oscillator tolerance: `min(SJW/(20*NBT), PS/(2*(13*NBT-PS2)))` = **0.485 %**
-* Clock tolerance of this node: `tolerance+stability+ageing+pulling` = **47 ppm**
+* Clock tolerance of this node: `tolerance+stability+ageing+pulling` = **46 ppm**
 
 | Check | Value | Limit | Margin | Status |
 |---|---|---|---|---|
 | C-20a CAN bus load contribution (worst case) vs 5 % | 1.08 % | max 5 % | +78.4 % (+3.92 %) | OK |
-| C-20b Allowed tolerance / node tolerance vs 10x | 103 x | min 10 x | +928.1 % (+92.8 x) | OK |
+| C-20b Allowed tolerance / node tolerance vs 10x | 105 x | min 10 x | +946.7 % (+94.7 x) | OK |
 
 ## AN-21 Buzzer and LED currents
 

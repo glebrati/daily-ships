@@ -7,16 +7,31 @@ changes. Each item points to where it is tracked in detail.
 
 ## 1. Before ordering rev A boards
 
+Still open:
+
 | ID | Item | Why it matters | Action | Tracked in |
 |---|---|---|---|---|
-| OI-01 / F-10 | Crystal C0 of ABM8-16.000MHZ-B2-T | The oscillator gain margin holds only if C0 is below about 4.5 pF; at the family maximum (7 pF) the critical gm exceeds the STM32G474 limit | Get C0 for the exact part number, or choose a 16 MHz crystal with ESR at most 50 Ohm or CL 10 pF | analysis F-10 |
-| I-05 | SW4 lead form | The footprint is now the KiCad CTS 219 land pattern (gull wing, 8.61 mm row span). The J lead variant needs 6.73 mm | Confirm on the CTS 219 drawing for 219-2MST | hardware/bom/ISSUES.md |
-| OI-13 | 0.25 W rating of RC1206FR-074K7L | The ±24 V miswire claim on AIN (F-01) relies on it | Read the Yageo datasheet | analysis A-32 |
-| I-11 | CL21A226MAQNNNE (C5 to C7) | One source calls it obsolete; the effective capacitance at 5 V DC bias was not checked | Check lifecycle and the DC bias curve, or use the Yageo alternative | ISSUES.md |
-| I-04 | TL3342F160QG lifecycle | Distributors disagree (obsolete versus active). The footprint itself is correct | Buy from a distributor that lists it active | ISSUES.md |
-| I-15 | J2 shrouded debug header | The STLINK-V3MINIE cable may not fit a shrouded 10 pin header | Order the STDC14 to 10 pin adapter in the bench kit, or the unshrouded FTSH-105-01-F-DV | ISSUES.md |
-| I-20 | Parts with unverified specifications | Six MPNs were decoded, not checked against a datasheet | Check each datasheet | ISSUES.md |
 | Layout review | The board was autorouted (Freerouting) | The router meets every rule but does not know which nets are sensitive | Have a person review the AIN and thermocouple routing, the SPI1 lines on In2.Cu and the buck loop. Bench checks TC-HW-10E (SPI crosstalk) and TC-HW-10F (buck noise at the ADC) exist for this | hardware/fab/README.md |
+| I-22 | U2 (AP7361C-33E-13) stock at JLCPCB | Only 5 were in stock on 2026-12-09 and no pin compatible part was found there | Run `python3 hardware/bom/jlcpcb.py --check N` on the order day; if short, leave U2 unplaced and solder it by hand from a DigiKey or Mouser order | hardware/bom/ISSUES.md |
+| I-21 | JLCPCB assembly substitutions | Stock forced U5 STM32G474RBT6 (128 KB flash) instead of RET6, and equivalent codes for D1, F1, SW1 to SW4, J2, U8 and U9 | None if the stock check passes; the firmware is linked for 128 KB | hardware/bom/jlcpcb.py |
+| DFU | USB DFU on a factory fresh STM32G474 | The BOOT0 pin is honoured only if option bit nSWBOOT0 is 1; the factory value could not be confirmed from ST sources here | If DFU does not enumerate, flash once with an ST-LINK on J2 and set nSWBOOT0 | firmware/release/README.md |
+| I-11 | CL21A226MAQNNNE (C5 to C7) | Listed obsolete by DigiKey and Mouser, still stocked by JLCPCB; effective capacitance at 5 V DC bias not checked | Low impact: bulk capacitors with margin (AN-05). Use CC0805MKX5R8BB226 if it disappears | ISSUES.md |
+| I-15 | J2 shrouded debug header | The STLINK-V3MINIE cable (STDC14) does not fit a shrouded 10 pin header | Use the STLINK-V3SET MIPI10 cable or the STDC14 to 10 pin adapter in the bench kit; USB DFU needs no probe | ISSUES.md |
+| I-04 | TL3342 lifecycle | Distributors disagree (obsolete versus active); the footprint is correct | Assembly uses TL3342F260QG (in stock, same series); for spares buy from a distributor that lists it active | ISSUES.md |
+
+Closed on 2026-12-09 with manufacturer datasheets:
+
+* **OI-01 / F-10, I-23** Crystal. The ABM8-16.000MHZ-B2-T failed the
+  oscillator check at its datasheet maxima (critical gm 1.77 mA/V against the
+  STM32G474 Gmcritmax of 1.5 mA/V). Y1 is now the YXC X322516MLB4SI (CL 9 pF,
+  ESR 50 Ohm, C0 3 pF max) with 8.2 pF C0G load capacitors: 0.30 mA/V, a ratio
+  of about 5 (AN-17). Same 3225 footprint, placement and copper unchanged.
+* **I-05** SW4 lead form: gull wing, pad rows 8.60 mm apart on the CTS 219
+  drawing, matching the 8.61 mm footprint.
+* **OI-13** RC1206FR-074K7L: 0.25 W at 70 degC on the Yageo datasheet, so the
+  F-01 miswire claim stands.
+* **I-20** The six MPNs that were only decoded are now checked or no longer
+  used.
 
 ## 2. Design findings still open
 
@@ -77,14 +92,15 @@ and every alternate function number (14 of 14 against a CubeMX derived table).
 4. A keyed or different connector for CAN, so a CAN cable cannot go into an
    AIN port (I-17).
 5. Unshrouded debug header if the adapter is awkward (I-15).
-6. Crystal choice settled by OI-01.
-7. Any routing change from the layout review and the bench crosstalk and
+6. Any routing change from the layout review and the bench crosstalk and
    noise checks.
-8. 3D models for the 13 parts without one, so the board STEP is complete.
+7. 3D models for the 13 parts without one, so the board STEP is complete.
+8. Replace U2 and C5 to C7 if their stock or lifecycle status gets worse
+   (I-22, I-11).
 
 ## 6. Hardware test campaign
 
-The test plan (`docs/test_plan.md`) has the procedures. Seventeen
+The test plan (`docs/test_plan.md`) has the procedures. Sixteen
 requirements can only be closed on hardware. The campaign starts with a
 current limited bench supply (0.25 A, 1.0 A only for the excitation short
 test TC-HW-08B), no sensors, and the first power on checklist of the BSP

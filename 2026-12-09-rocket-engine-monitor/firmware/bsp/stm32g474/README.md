@@ -1,6 +1,8 @@
-# REMS-DAQ-01 board support package (STM32G474RET6)
+# REMS-DAQ-01 board support package (STM32G474RET6 or RBT6)
 
 Work package FW-BSP. This directory turns the portable REMS firmware (`firmware/core`, `firmware/app`, `firmware/drivers`) into an image for the REMS-DAQ-01 rev A measurement board. It implements every function of `firmware/include/hal.h` with bare metal CMSIS register code, adds USB CDC through TinyUSB, and provides startup code, linker script, clock tree and build.
+
+The schematic names the STM32G474RET6 (512 KiB flash). JLCPCB assembly fits the STM32G474RBT6 (128 KiB flash, same DS12288 datasheet, pinout and 128 KiB RAM) because the RET6 had no stock on 2026-12-09 (BOM issue I-21). The image is linked for 128 KiB, so one binary runs on both parts and the link fails if the code ever outgrows the smaller one. A prebuilt image with checksums and flashing steps is in `firmware/release/`.
 
 REMS only measures and reports. Nothing in this package drives an actuator; the only outputs are LEDs, a buzzer, the display, the sensor excitation switch and the communication links.
 
@@ -11,7 +13,7 @@ REMS only measures and reports. Nothing in this package drives an actuator; the 
 | File | Content |
 |---|---|
 | `startup_stm32g474.c` | Vector table (16 core + 102 IRQ entries), `Reset_Handler` (FPU on, .data copy, .bss clear, init arrays), fault handler that stores a record in `.noinit` and resets |
-| `stm32g474re_flash.ld` | GNU ld script: 512 KiB flash, 128 KiB contiguous RAM, 8 KiB stack and 2 KiB heap reservation checked at link time |
+| `stm32g474re_flash.ld` | GNU ld script: flash linked for 128 KiB (RBT6 and RET6), 128 KiB contiguous RAM, 8 KiB stack and 2 KiB heap reservation checked at link time |
 | `bsp_clock.c` | `SystemInit`, `SystemCoreClock`, clock tree (HSE, PLL, boost mode, flash latency, HSI48 + CRS, kernel clock muxes) |
 | `hal_stm32.c` | All of `hal.h`: time, GPIO, SPI1/2/3, I2C2, ADC1, host link (USB CDC or USART2), FDCAN2, IWDG, reset cause, UID, hardware revision; `bsp_init()` and `bsp_service()` |
 | `board.h` | Pin map, AF numbers with their source lines, ADC channel numbers |
@@ -198,7 +200,7 @@ Unused vectors point at `Default_Handler`, which records the exception number, s
 
 | Region | Address | Size | Source |
 |---|---|---|---|
-| Flash | `0x08000000` | 512 KiB | `stm32g474xx.h` line 1132 (`FLASH_BASE`, "up to 512 kB"), IAR template lines 7, 8: ROM end `0x0807FFFF` |
+| Flash | `0x08000000` | 128 KiB used by the link (RET6 has 512 KiB, RBT6 128 KiB) | `stm32g474xx.h` line 1132 (`FLASH_BASE`, "up to 512 kB"), IAR template lines 7, 8: ROM end `0x0807FFFF` for the 512 KiB part |
 | RAM | `0x20000000` | 128 KiB contiguous: SRAM1 80 KiB + SRAM2 16 KiB + CCM SRAM alias 32 KiB | `stm32g474xx.h` lines 1133 to 1135 and 1150 to 1152 (SRAM1, SRAM2 at `0x20014000`, CCMSRAM 32 KiB); the ST IAR template `stm32g474xx_flash.icf` lines 9, 10 give RAM `0x20000000` to `0x2001FFFF`, which is where the 32 KiB alias above SRAM2 comes from |
 | Unique ID | `0x1FFF7590` | 96 bit | `UID_BASE`, line 1325 |
 | Flash size word | `0x1FFF75E0` | 16 bit, KiB | `FLASHSIZE_BASE`, line 1326, copied to `bsp_flash_kib` at boot |
@@ -222,7 +224,7 @@ USB DFU through the ST system bootloader: hold BOOT0 (PB8) high while releasing 
 make flash-dfu        # dfu-util -a 0 -s 0x08000000:leave -D build/rems_fw.bin
 ```
 
-The G4 system bootloader offering USB DFU on PA11/PA12 is from ST application note AN2606 as remembered; the note is not available locally and the BOOT0 option byte behaviour (`nSWBOOT0`, `nBOOT0`) must be checked on the first board.
+The G4 system bootloader offering USB DFU on PA11/PA12 is from ST application note AN2606 as remembered; the note is not available locally. The BOOT0 pin is only honoured when option bit `nSWBOOT0` is 1, and the factory value could not be confirmed from the ST sources read here. If DFU does not enumerate on a new part, flash once over SWD and set `nSWBOOT0` in the STM32CubeProgrammer option bytes tab. J2 is a shrouded 2x5 1.27 mm header: the STLINK-V3SET MIPI10 cable fits it; the STLINK-V3MINIE needs an STDC14 to 10 pin adapter (BOM I-15). Step by step instructions in French: `firmware/release/README.md`.
 
 ## 10. Verified items
 
@@ -251,13 +253,13 @@ Checked against the local ST and ARM sources while writing, and re-checked by `m
 7. LSI tolerance, hence the real IWDG timeout range around 250 ms.
 8. HSI16 accuracy when the HSE fallback is active (CAN timing margin in that case).
 9. USB DFU support of the system bootloader and BOOT0 handling (AN2606).
-10. HSE start up within 100 ms with the ABM8 16 MHz crystal and 27 pF load capacitors. The oscillator gain margin is analysed in analysis/design_calculations.md (F-10): it holds only if the crystal C0 is below about 4.5 pF, which is open item OI-01.
+10. HSE start up within 100 ms with the YXC X322516MLB4SI 16 MHz crystal and 8.2 pF load capacitors. The oscillator gain margin is now about 5x (analysis AN-17, F-10, OI-01 closed: critical gm 0.30 mA/V at the datasheet C0 maximum against Gmcritmax 1.5 mA/V); the start up time itself is not computed.
 11. SPI maximum clock at 20 MHz with the chosen GPIO speeds, and the ST7789 and W25Q128JV timing at that clock (driver datasheets, not checked here).
 12. VID/PID `0xCAFE/0x4010` is a test only placeholder, not an assigned identifier.
 
 ## 12. First power on checklist (for when a board exists)
 
-1. Current limited supply, no sensors, no USB. Attach ST-LINK, read IDCODE and `FLASHSIZE` (expect 512).
+1. Current limited supply, no sensors, no USB. Attach ST-LINK, read IDCODE and `FLASHSIZE` (expect 128 on the RBT6 fitted by JLCPCB, 512 on a RET6).
 2. Flash, halt in `main`, step over `bsp_clock_init()`: check `bsp_clock_hse_ok()` is true, `SystemCoreClock` is 160000000, `RCC_CFGR.SWS` is PLL, `FLASH_ACR.LATENCY` is 4.
 3. Measure SPI1 SCK (2.5 MHz), SPI3 and SPI2 SCK (20 MHz) and I2C2 SCL (expect about 380 kHz, tLOW at least 1.3 us) with a scope.
 4. Read VDDA and die temperature via `hal_adc_read()`; VDDA should be within 3.20 to 3.40 V.
@@ -268,11 +270,11 @@ Checked against the local ST and ARM sources while writing, and re-checked by `m
 
 ## 13. Build result
 
-Last full build in this workspace: `make clean && make`, 2026-12-09 22:23 UTC, arm-none-eabi-gcc 13.2.1, against the portable sources as they stood at that moment (the `app` package was still being edited by its owner, so later numbers will differ).
+Last full build in this workspace: `make clean && make`, 2026-12-10, arm-none-eabi-gcc 13.2.1, linked for 128 KiB of flash. The same image is in `firmware/release/` with its SHA256 sums.
 
 * 30 objects (6 BSP, 6 TinyUSB, 18 from `core`, `app`, `drivers`), 0 warnings, link OK.
-* `arm-none-eabi-size`: text 39100, data 124, bss 18188 (dec 57412).
-* Flash 39224 B of 512 KiB (7.48 %); ld reports 39264 B (7.49 %) because it also counts the 40 byte gap between the 472 byte vector table and the 512 byte aligned `.text`. `rems_fw.bin` is 39264 bytes.
+* `arm-none-eabi-size`: text 39128, data 124, bss 18188 (dec 57440).
+* Flash 39252 B of 128 KiB (29.95 %). `rems_fw.bin` is 39292 bytes because it also holds the gap between the vector table and the 512 byte aligned `.text`.
 * Static RAM 18312 B of 128 KiB (13.97 %): `.data` 124 + `.bss` 18156 + `.noinit` 32, plus the 8 KiB stack and 2 KiB heap reservations (per symbol detail in `build/rems_fw.map`).
 
-`make sections` (`arm-none-eabi-objdump -h`): `.isr_vector` VMA = LMA = `0x08000000`, size `0x1d8` (118 words); `.text` at `0x08000200`; `.data` VMA `0x20000000` with LMA `0x080098e4` in flash; `.bss` from `0x2000007c`; `.noinit` at `0x20004768`. Vector word 0 is `0x20020000` (`_estack`), word 1 is `0x08000f11` (`Reset_Handler` with the Thumb bit); the SysTick, USB_HP, USB_LP and USART2 slots hold their handlers and IRQ slot 85 is 0, matching the ST template.
+`make sections` (`arm-none-eabi-objdump -h`): `.isr_vector` VMA = LMA = `0x08000000`, size `0x1d8` (118 words); `.text` at `0x08000200`; `.data` VMA `0x20000000` with LMA `0x08009900` in flash; `.bss` from `0x2000007c`; `.noinit` at `0x20004768`. Vector word 0 is `0x20020000` (`_estack`), word 1 is `0x08000f11` (`Reset_Handler` with the Thumb bit); the SysTick, USB_HP, USB_LP and USART2 slots hold their handlers and IRQ slot 85 is 0, matching the ST template.

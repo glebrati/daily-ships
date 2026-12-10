@@ -42,8 +42,9 @@ test policy chapter and checked by a script.
 ## Key design choices
 
 * **STM32G474** for its FPU, its 12 bit ADC with hardware oversampling, CAN
-  FD and crystal-less capable USB. It has ample margin: the firmware uses 7.5 %
-  of the flash.
+  FD and crystal-less capable USB. The firmware uses 30 % of the 128 KiB
+  flash of the STM32G474RBT6 that JLCPCB fits (the RET6 named in the
+  schematic was out of stock; same datasheet and pinout).
 * **One converter per signal type.** The ADS1220 (24 bit, ratiometric) reads
   bridge style sensors and potentiometers, two MAX31856 read the
   thermocouples with cold junction compensation and open circuit detection,
@@ -74,10 +75,10 @@ test policy chapter and checked by a script.
 | Firmware pin map against the schematic and the MCU | PASS (43 pins), alternate functions 14 of 14 |
 | Design calculations | 90 checks: 66 OK, 20 tight, 4 negative, each tied to a documented finding |
 | Firmware tests (unit and SIL, with sanitizers) | 15 executables, 5317 checks, 0 failed |
-| STM32G474 build | 0 warnings, 39 252 B flash, 18 312 B RAM |
+| STM32G474 build | 0 warnings, 39 252 B flash (30 % of 128 KiB), 18 312 B RAM; prebuilt image with SHA256 sums in `firmware/release/` |
 | Dashboard and bridge | 138 and 16 tests pass; end to end against the simulator: 12 of 12 commands acknowledged |
 | Enclosure interference | 297 solid pairs without overlap, 37 clearances within limits |
-| BOM | 21 tests pass; 90.89 USD per board for 5 boards (estimates marked as such) |
+| BOM | 22 tests pass; 90.38 USD per board for 5 boards (estimates marked as such); every JLCPCB line has an LCSC code and was in stock on 2026-12-10 |
 
 ## Status, stated plainly
 

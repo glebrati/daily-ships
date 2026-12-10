@@ -409,10 +409,9 @@ Each AIN signal input shall survive +/-24 V applied indefinitely with no damage 
 * Rationale: The most likely bench wiring error is a supply lead on a signal terminal.
 * Method: T (Test (hardware))
 * Status: **Pending hardware test**
-* Evidence: AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors)
+* Evidence: AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors; 0.25 W rating of RC1206FR-074K7L confirmed on the Yageo datasheet, OI-13 closed)
 * Calc checks: `C-15a:O C-15b:O C-15c:O C-15d:O C-15e:O`
 * Test cases: TC-HW-12
-* Note: OI-13: the 0.25 W rating of RC1206FR-074K7L is still to be confirmed on the datasheet.
 
 ### HW-014 Thermocouple inputs
 
@@ -464,10 +463,9 @@ The 16 MHz HSE oscillator shall meet the STM32G4 gain margin (gm_crit at or belo
 * Rationale: Reliable start up and CAN timing over temperature.
 * Method: T (Test (hardware))
 * Status: **Pending hardware test**
-* Evidence: AN-17, AN-20: C-17a, C-17b, C-20b OK at the assumed C0 = 3 pF; F-10, OI-01
+* Evidence: AN-17, AN-20: C-17a, C-17b, C-20b OK; X322516MLB4SI at its datasheet C0 maximum gives 0.30 mA/V against 1.5 mA/V (F-10 and OI-01 closed)
 * Calc checks: `C-17a:O C-17b:O C-20b:O`
 * Test cases: TC-HW-15
-* Note: F-10: margin depends on the crystal shunt capacitance C0, not yet confirmed.
 
 ### HW-019 Interface protection
 
@@ -873,12 +871,12 @@ Every line of a connector reachable from outside the closed enclosure (J1, J4, J
 | HW-010 | AIN accuracy | T | Pending hardware test | AN-11, C-11a (0.20 %), C-11b (0.072 %) | C-11a:O C-11b:O | TC-HW-10C, TC-HW-10D, TC-HW-10E, TC-HW-10F |
 | HW-011 | Pressure channel accuracy | T | Pending hardware test | AN-12, C-12a (2.72 kPa, TIGHT), C-12b, C-12c | C-12a:T C-12b:O C-12c:O | TC-HW-11 |
 | HW-012 | AIN open input detection | T | Pending hardware test | AN-13, C-13a, C-13b NEGATIVE (F-02), C-13c OK | C-13a:N C-13b:N C-13c:O | TC-HW-10A, TC-HW-10B |
-| HW-013 | AIN miswire survival | T | Pending hardware test | AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors) | C-15a:O C-15b:O C-15c:O C-15d:O C-15e:O | TC-HW-12 |
+| HW-013 | AIN miswire survival | T | Pending hardware test | AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors; 0.25 W rating of RC1206FR-074K7L confirmed on the Yageo datasheet, OI-13 closed) | C-15a:O C-15b:O C-15c:O C-15d:O C-15e:O | TC-HW-12 |
 | HW-014 | Thermocouple inputs | T | Pending hardware test | AN-16, C-16g |  | TC-HW-13, TC-HW-14 |
 | HW-015 | Thermocouple accuracy | T | Pending hardware test | AN-14, C-14a (1.65 degC), C-14b (4.15 degC) | C-14a:O C-14b:O | TC-HW-13 |
 | HW-016 | Power monitor | T | Pending hardware test | AN-09, C-09a to C-09d | C-09a:O C-09b:O C-09c:O C-09d:O | TC-HW-09 |
 | HW-017 | Shunt rating | A | Verified by analysis | AN-10, C-10a (50 mW of 250 mW) | C-10a:O | TC-HW-09 |
-| HW-018 | Clocks | T | Pending hardware test | AN-17, AN-20: C-17a, C-17b, C-20b OK at the assumed C0 = 3 pF; F-10, OI-01 | C-17a:O C-17b:O C-20b:O | TC-HW-15 |
+| HW-018 | Clocks | T | Pending hardware test | AN-17, AN-20: C-17a, C-17b, C-20b OK; X322516MLB4SI at its datasheet C0 maximum gives 0.30 mA/V against 1.5 mA/V (F-10 and OI-01 closed) | C-17a:O C-17b:O C-20b:O | TC-HW-15 |
 | HW-019 | Interface protection | A | Verified by analysis | AN-16, C-16g, C-16h | C-16g:O C-16h:O | TC-HW-20 |
 | HW-020 | Board format | I | Verified by inspection | Inspection 2026-12-09: hardware/gen/gen_pcb.py (W, H = 100, 76; 4 copper layers); design.py H1 to H4. |  | TC-HW-20 |
 | HW-021 | USB presence detection | A | Verified by analysis | AN-06, AN-22: C-06c, C-22a | C-06c:O C-22a:O | TC-HW-07 |

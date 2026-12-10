@@ -23,7 +23,7 @@ La règle de sécurité est rappelée mot pour mot dans
 `docs/safety_and_test_policy.md`.
 
 **Aucune carte n'a été fabriquée ni testée sur matériel.** Les résultats
-ci dessous viennent de calculs, de vérifications automatiques des fichiers de
+présentés ici viennent de calculs, de vérifications automatiques des fichiers de
 conception et de simulation. Le rapport de test sépare clairement ces trois
 sources de ce qui reste à mesurer.
 
@@ -35,8 +35,8 @@ sources de ce qui reste à mesurer.
 | Carte | 100 x 76 mm, 4 couches, 184 composants, 1493 segments, 293 vias |
 | DRC KiCad 7 | 0 erreur, 0 connexion manquante, 28 avertissements de sérigraphie justifiés |
 | Cohérence schéma et carte | 525 broches comparées, 0 écart |
-| Coût BOM | 90,89 USD par carte pour 5 cartes (estimations signalées comme telles) |
-| Firmware | C11, boucle 100 Hz non bloquante ; cible : 39 252 o de flash, 0 warning |
+| Coût BOM | 90,38 USD par carte pour 5 cartes (estimations signalées comme telles) ; chaque ligne JLCPCB a un code LCSC, tout était en stock le 2026-12-10 |
+| Firmware | C11, boucle 100 Hz non bloquante ; cible : 39 252 o de flash sur 128 Ko, 0 warning ; binaire prêt à flasher dans `firmware/release/` |
 | Tests logiciels | 15 exécutables firmware (5317 vérifications), 138 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
 | Exigences | 72 : 22 vérifiées par analyse, 13 par inspection, 5 par simulation, 15 partiellement par simulation, 1 prévue en simulation, 16 en attente de matériel |
 
@@ -56,6 +56,10 @@ sources de ce qui reste à mesurer.
 | `docs/` | ICD, plan de test, montage et mise en service, rapport de test, rapport PDF |
 
 Le rapport complet est `docs/REMS_Engineering_Report.pdf`.
+
+**Pour construire la carte**, suis `GUIDE_CONSTRUCTION.md` : commande JLCPCB,
+achats, impression du boîtier, montage, flash du firmware prêt à l'emploi,
+console et tests au banc.
 
 ## Lancer
 
@@ -86,10 +90,16 @@ La liste complète des commandes et de leurs résultats est dans
 La liste est détaillée dans `docs/report/09_open_issues.md`. Les points
 principaux avant de commander des cartes :
 
-* capacité C0 du quartz (marge de l'oscillateur) ;
-* forme des pattes de SW4 ;
-* puissance des résistances 1206 ;
-* relecture humaine du routage automatique de la partie analogique.
+* relecture humaine du routage automatique de la partie analogique ;
+* stock de U2 (AP7361C) chez JLCPCB, faible le 2026-12-09 : relancer
+  `python3 hardware/bom/jlcpcb.py --check 2` le jour de la commande ;
+* flash par USB sur un microcontrôleur neuf : dépend du bit d'option
+  nSWBOOT0, dont la valeur d'usine n'est pas confirmée (une sonde ST-LINK
+  règle le problème).
+
+Fermés le 2026-12-09 avec les fiches constructeur : le quartz (remplacé, la
+marge de l'oscillateur passe à environ 5), la forme des pattes de SW4 et la
+puissance des résistances 1206.
 
 Ensuite viennent la campagne de test matériel (`docs/test_plan.md`) et la
 liste des modifications de la révision B.

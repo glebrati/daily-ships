@@ -31,6 +31,8 @@ from __future__ import annotations
 
 import re
 
+import jlcpcb
+
 SNAPSHOT_DATE = "2026-12-09"
 
 # --------------------------------------------------------------------------
@@ -39,6 +41,7 @@ SNAPSHOT_DATE = "2026-12-09"
 LEAD = "verified (lead research, datasheet extracts)"
 LEADP = "DigiKey qty 10, lead snapshot 2026-12, indicative"
 SEEN = "search snippet seen 2026-12-09"
+DS = "datasheet read 2026-12-09 (manufacturer PDF from the LCSC datasheet server)"
 EST = "estimate for the part class (no price seen for this MPN)"
 
 # Model factors for qty 100 when no tier price was seen.
@@ -92,7 +95,7 @@ add("STM32G474RET6", category="IC, MCU",
     lifecycle="Active (ST product page, seen 2026-12-09)",
     p10=8.31, p10_src=LEADP + " (range 7.03..8.31, upper value used); LCSC 1+ USD 5.57..6.08 seen 2026-12-09",
     lcsc="C521608", lcsc_src=SEEN + " (LCSC product page C521608)",
-    alternates="STM32G474RCT6 (256 KB flash, same LQFP-64 family; RS listing seen, firmware size fit unverified); STM32G474RET3 (extended temperature, ST e-store listing seen, specs unverified).")
+    alternates="STM32G474RBT6 (128 KB flash, same DS12288 datasheet, pinout and 128 KB SRAM; JLCPCB C529413, 870 in stock 2026-12-09) is used for JLCPCB assembly because RET6, RET3 and RCT6 had no stock; the firmware needs 39 KB of flash and links for 128 KB.")
 
 add("MAX31856MUD+", category="IC, thermocouple converter",
     package="TSSOP-14",
@@ -287,16 +290,16 @@ add("150060YS75000", category="LED",
 
 add("150060RS75000", category="LED",
     package="0603",
-    key_specs="Red 0603 LED (colour from design.py and MPN; electrical specs unverified)",
-    verified="N",
-    spec_src="Not checked in this session; values from design.py description.",
+    key_specs="Red 0603 LED, 625 nm dominant, Vf 2.0 V typ / 2.4 V max at 20 mA, 120 to 250 mcd at 20 mA, 30 mA continuous",
+    verified="Y",
+    spec_src="Wurth 150060RS75000 datasheet values seen through search 2026-12-09.",
     p10=0.15, p10_src=EST)
 
 add("150060BS75000", category="LED",
     package="0603",
-    key_specs="Blue 0603 LED (colour from design.py and MPN; Vf unverified, typically near 3 V for blue parts)",
-    verified="N",
-    spec_src="Not checked in this session; values from design.py description.",
+    key_specs="Blue 0603 LED, 470 nm dominant, Vf 3.2 V typ / 3.5 V max at 20 mA, 90 to 145 mcd at 20 mA, 30 mA continuous",
+    verified="Y",
+    spec_src="Wurth 150060BS75000 datasheet values seen through search 2026-12-09.",
     p10=0.15, p10_src=EST)
 
 # ---------------- Magnetics / protection ----------------
@@ -328,7 +331,7 @@ add("MF-MSMF050/60X-2", category="Fuse, PTC",
     spec_src=LEAD + " (0.5 A hold, 60 V); Bourns MF-MSMF datasheet row (60 V, 0.50 A, 1.00 A) and DigiKey listing for MF-MSMF050/60X-2 ('1812 resettable SMD PPTC 0.5/60V', 19 week lead time), search 2026-12-09. design.py now carries the orderable code (I-08).",
     lifecycle="Listed by DigiKey with 19 week standard lead time (seen)",
     p10=0.45, p10_src=EST,
-    alternates="Do not substitute MF-MSMF050-2 (15 V) or MF-SM050/60-2 (2920 package).")
+    alternates="Littelfuse 1812L050/60MR (JLCPCB C87383): 0.50 A hold, 1.00 A trip, 60 V, 10 A, 0.15 to 1.0 Ohm per the Littelfuse 1812L datasheet; used for JLCPCB assembly. Do not substitute MF-MSMF050-2 (15 V) or MF-SM050/60-2 (2920 package).")
 
 add("MF-NSMF050-2", category="Fuse, PTC",
     package="1206",
@@ -340,15 +343,15 @@ add("MF-NSMF050-2", category="Fuse, PTC",
     lcsc="C75464", lcsc_src=SEEN + " (LCSC product page C75464)")
 
 # ---------------- Crystal ----------------
-add("ABM8-16.000MHZ-B2-T", category="Crystal",
+add("X322516MLB4SI", category="Crystal",
     package="3.2x2.5 mm 4 pad",
-    key_specs="16 MHz, CL 18 pF, ESR 70 Ohm max, +/-20 ppm, 3225 4 pad",
+    key_specs="16 MHz fundamental, CL 9 pF, ESR 50 Ohm max, C0 3 pF max, +/-10 ppm tolerance, +/-20 ppm stability, -40..85 degC, 3225 4 pad (pins 1, 3 crystal; 2, 4 GND)",
     verified="Y",
-    spec_src=LEAD + "; DigiKey title '16 MHz +/-20ppm 18pF 70 Ohms 4-SMD' and LCSC C179641 listing.",
-    lifecycle="Listed (DigiKey, LCSC, Future Electronics; seen)",
-    p10=0.61, p10_src=LEADP + "; LCSC 1+ USD 0.43..0.47 seen 2026-12-09",
-    lcsc="C179641", lcsc_src=SEEN + " (LCSC product page C179641)",
-    alternates="ABM8-16.000MHZ-10-1-U-T (JLCPCB C1986553 seen; CL and stability unverified, recompute C30/C31).")
+    spec_src="YXC YSX321SL series " + DS + ": ESR 50 Ohm max for 16 to 31 MHz, C0 3 pF max, drive level up to 200 uW, 3.2x2.5x0.7 mm, pins 1 and 3 crystal. CL 9 pF, tolerance and stability from the LCSC and JLCPCB C13738 listings (the datasheet does not decode the part number).",
+    lifecycle="JLCPCB basic part, 418902 in stock (2026-12-09)",
+    p10=0.10, p10_src=EST,
+    alternates="X322516MOB4SI (CL 12 pF, LCSC C12668; use 15 pF load capacitors). Not ABM8-16.000MHZ-B2-T: its C0 7 pF max and ESR 70 Ohm fail the STM32G474 start up check (analysis F-10).",
+    why="Replaces ABM8-16.000MHZ-B2-T after the AN-17 check: low CL and ESR give about 5x start up margin against Gmcritmax.")
 
 # ---------------- Capacitors ----------------
 add("CL10B104KB8NNNC", category="Capacitor",
@@ -430,25 +433,29 @@ add("GRM1885C1H103JA01D", category="Capacitor",
 
 add("GRM1885C1H472JA01D", category="Capacitor",
     package="0603",
-    key_specs="4.7 nF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)",
-    verified="N",
-    spec_src="Not checked in this session; values from design.py and MPN decode.",
+    key_specs="4.7 nF, 50 V, C0G, +/-5 %, 0603, 0.8 mm thick",
+    verified="Y",
+    spec_src="Murata product page (4700 pF +/-5 %, 50 Vdc, C0G, 1.6x0.8x0.8 mm) seen through search 2026-12-09; DigiKey Active.",
+    lifecycle="Active (DigiKey, seen)",
     p10=0.05, p10_src=EST,
     why="C0G common mode filter for the split CAN termination.")
 
-add("GRM1885C1H270JA01D", category="Capacitor",
+add("GRM1885C1H8R2CA01D", category="Capacitor",
     package="0603",
-    key_specs="27 pF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)",
-    verified="N",
-    spec_src="Not checked in this session; values from design.py and MPN decode.",
+    key_specs="8.2 pF, 50 V, C0G, +/-0.25 pF, 0603",
+    verified="partial",
+    spec_src="JLCPCB parts library listing C71660 ('50V 8.2pF C0G 0603'), read 2026-12-09; tolerance from the Murata code C = +/-0.25 pF (not opened on a datasheet).",
+    lifecycle="Stocked at JLCPCB (6593, 2026-12-09)",
     p10=0.05, p10_src=EST,
-    why="C0G crystal load capacitors (stable over temperature).")
+    alternates="FH 0603CG8R2C500NT (LCSC C1685) or Yageo CC0603CRNPO9BN8R2 (C277519), both 8.2 pF 50 V C0G 0603.",
+    why="C0G crystal load capacitors: 2 x (CL 9 pF - 5 pF stray) = 8 pF, nearest E12 8.2 pF (AN-17).")
 
 add("GRM1885C1H101JA01D", category="Capacitor",
     package="0603",
-    key_specs="100 pF, 50 V, C0G, +/-5 %, 0603 (decoded from MPN; unverified)",
-    verified="N",
-    spec_src="Not checked in this session; only a distributor URL containing the MPN was seen.",
+    key_specs="100 pF, 50 V, C0G, +/-5 %, 0603",
+    verified="Y",
+    spec_src="DigiKey listing (100 pF +/-5 % 50 V C0G 0603, Not For New Designs) and Murata datasheet thickness 0.8 mm, seen through search 2026-12-09; JLCPCB C71664 listed.",
+    lifecycle="Not For New Designs (DigiKey, Arrow NRND); stocked at JLCPCB (146426, 2026-12-09)",
     p10=0.05, p10_src=EST,
     why="C0G feed forward capacitor for the buck feedback divider.")
 
@@ -465,9 +472,9 @@ add("1206B472K202NT", category="Capacitor",
 
 add("RC1206FR-074K7L", category="Resistor",
     package="1206",
-    key_specs="4.7 kOhm, 1 %, 1206, thick film, 0.25 W series rating (Yageo RC series, not opened in this session)",
-    verified="N",
-    spec_src="Not checked in this session. 0.25 W is the usual Yageo RC 1206 rating; confirm on the Yageo RC_L datasheet before ordering.",
+    key_specs="4.7 kOhm, 1 %, 1206, thick film, 0.25 W at 70 degC, 200 V working, 400 V overload",
+    verified="Y",
+    spec_src="Yageo RC_L " + DS + ": RC1206 rated 1/4 W (1/2 W only for the 7W power taping code; this part is 07), 200 V max working, 400 V max overload. DigiKey agrees (0.25 W).",
     p10=0.03, p10_src=EST,
     alternates="Any 1 % 1206 thick film resistor rated 0.25 W or more.",
     why="AIN miswire current limiter. A -24 V miswire dissipates about 0.12 W here (analysis F-01), so 1206 at 0.25 W replaces the 0603.")
@@ -535,13 +542,13 @@ add("FTSH-105-01-F-DV-K", category="Connector",
     lifecycle="Listed (LCSC, RS; seen)",
     p10=3.00, p10_src=EST,
     lcsc="C5382952", lcsc_src=SEEN + " (LCSC product page C5382952)",
-    alternates="FTSH-105-01-F-DV (no shroud, DigiKey listing seen) accepts the STLINK-V3 14 pin cable more easily (see ISSUES.md).")
+    alternates="FTSH-105-01-F-DV (no shroud, DigiKey listing seen). JLCPCB assembly uses FTSH-105-01-F-DV-K-TR (C5182377), the same part on tape and reel. A 2x5 1.27 mm IDC cable (for example the MIPI10 cable supplied with the STLINK-V3SET) mates with the shroud; the STLINK-V3MINIE 14 pin cable does not (I-15).")
 
 add("TSW-103-07-G-S", category="Connector",
     package="THT, 1x3, 2.54 mm",
-    key_specs="1x3 pin header, 2.54 mm, THT, gold (decoded from MPN; unverified)",
-    verified="N",
-    spec_src="Not checked in this session; values from design.py.",
+    key_specs="1x3 pin header, 2.54 mm, THT, 10 uin gold, 5.84 mm post, 2.54 mm tail, 10.92 mm overall",
+    verified="Y",
+    spec_src="Samtec product page title and DigiKey listing, seen through search 2026-12-09.",
     p10=0.40, p10_src=EST)
 
 add("TSW-108-07-G-S", category="Connector",
@@ -580,13 +587,13 @@ add("TL3342F160QG", category="Switch",
     lifecycle="Conflicting: Octopart 'Obsolete', Future Electronics and E-Switch 'Active' (seen)",
     p10=0.35, p10_src=EST,
     lcsc="C2886898", lcsc_src=SEEN + " (LCSC product page C2886898)",
-    alternates="TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen).")
+    alternates="TL3342F160QG-TR (tape and reel, LCSC C2918453 / DigiKey seen). JLCPCB assembly uses TL3342F260QG (C2886894), the same switch with 260 gf force (E-Switch TL3342 datasheet), because F160 had no stock.")
 
 add("219-2MST", category="Switch",
     package="SMD DIP, 2 pos, 2.54 mm, low profile 6.7x6.64 mm body",
-    key_specs="DIP switch SPST x2, raised slide, 2.54 mm, gull wing SMD, 0.1 A, 20 VDC (DigiKey 219-2MSTR) or 50 VDC (element14); body 6.55x6.7 mm (Avnet)",
-    verified="partial",
-    spec_src="Future Electronics, element14, Avnet and DigiKey (219-2MSTR) listings, search 2026-12-09. Footprint changed to the KiCad CTS 219 land pattern SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile (same pads as before). OPEN: confirm the gull wing lead form and the 8.61 mm row span on the CTS 219 drawing.",
+    key_specs="DIP switch SPST x2, medium height slide, 2.54 mm, gull wing SMD, pad rows 8.60 mm apart, lead span 9.91 mm, 100 mA non switching, 2000 cycles at 100 mA 20 VDC; body 6.55x6.7 mm",
+    verified="Y",
+    spec_src="CTS Series 219 " + DS + " (Rev. C 2021): no J suffix means gull wing terminals; the gull wing pad layout gives 8.60 mm between pad row centres (KiCad footprint W8.61 mm), 2.44 mm pads, 2.54 mm pitch, lead span 9.91 mm. M = medium actuator, S = bottom seal, T = top tape seal, R = tape and reel.",
     lifecycle="Listed (Future, element14, Newark; seen)",
     p10=1.00, p10_src=EST,
     alternates="219-2MSTR (tape and reel, LCSC C2961978 seen).")
@@ -640,10 +647,15 @@ def lookup(mpn: str) -> dict | None:
     if not mpn:
         return dict(PCB_FEATURE)
     if mpn in DB:
-        return dict(DB[mpn])
-    if _RC_RE.match(mpn):
-        return _rc_entry(mpn)
-    return None
+        e = dict(DB[mpn])
+    elif _RC_RE.match(mpn):
+        e = _rc_entry(mpn)
+    else:
+        return None
+    if not e.get("lcsc") and jlcpcb.exact_code(mpn):
+        e["lcsc"] = jlcpcb.exact_code(mpn)
+        e["lcsc_src"] = f"JLCPCB parts library listing of this MPN, read {jlcpcb.SNAPSHOT} (jlcpcb.py)"
+    return e
 
 
 # --------------------------------------------------------------------------
@@ -797,26 +809,32 @@ BENCH_KIT: list[dict] = [
          verified="N", note="Optional, for I2C expansion boards."),
     dict(item="Light pipe", qty=5, optional=False,
          example_mpn="", mfr="generic",
-         description="Round PCB light pipe about 3 mm, length to suit the enclosure, one per LED D5..D9",
-         key_specs="Length set by the enclosure design (not in this package)",
-         unit_price=0.60, price_src=EST, mates="D5..D9",
-         verified="N", note="Pick the part once enclosure height is known."),
-    dict(item="M3 heat set insert", qty=8, optional=False,
+         description="3 mm light pipe or 3 mm clear PMMA (acrylic) rod cut to 26.2 mm, one per LED D5..D9",
+         key_specs="3 mm diameter, 26.2 mm long (mechanical/README.md)",
+         unit_price=0.60, price_src=EST, mates="D5..D9 through the lid bores",
+         verified="N", note="Length from the enclosure CAD; a rod cut with a fine saw and polished works."),
+    dict(item="M3 heat set insert", qty=4, optional=False,
          example_mpn="", mfr="generic",
-         description="M3 brass heat set insert for 3D printed or plastic enclosure (4 for PCB, 4 for lid)",
-         key_specs="M3",
-         unit_price=0.15, price_src=EST, mates="H1..H4 and lid",
-         verified="N", note="Generic item."),
-    dict(item="M3 x 6 mm screw", qty=8, optional=False,
+         description="M3 brass heat set insert, M3 x 5.7 mm, outer diameter about 4.6 mm, for the base bosses",
+         key_specs="M3 x 5.7, OD about 4.6",
+         unit_price=0.15, price_src=EST, mates="Enclosure base bosses under H1..H4",
+         verified="N", note="Generic item. Sizes from mechanical/README.md (bill of materials)."),
+    dict(item="M3 x 25 hex standoff, male to female", qty=4, optional=False,
          example_mpn="", mfr="generic",
-         description="M3 x 6 mm pan or button head screw, steel",
-         key_specs="M3 x 6",
-         unit_price=0.10, price_src=EST, mates="H1..H4 (plated to GND) and lid",
+         description="M3 x 25 mm hex standoff, male thread to female thread, 5.5 mm across flats",
+         key_specs="M3 x 25, M/F, 5.5 AF",
+         unit_price=0.30, price_src=EST, mates="H1..H4 into the base inserts; the lid screws into the top",
+         verified="N", note="Generic item. Clamps the board (H1..H4 are plated to GND) and supports the lid."),
+    dict(item="M3 x 8 button head screw", qty=4, optional=False,
+         example_mpn="", mfr="generic",
+         description="M3 x 8 mm button head screw, ISO 7380",
+         key_specs="M3 x 8, ISO 7380",
+         unit_price=0.10, price_src=EST, mates="Lid to standoffs",
          verified="N", note="Generic item."),
     dict(item="Rubber feet", qty=4, optional=False,
          example_mpn="", mfr="generic",
-         description="Self adhesive rubber feet about 10 mm",
-         key_specs="about 10 mm",
+         description="Self adhesive rubber feet, diameter 10 mm, 3 mm thick",
+         key_specs="10 x 3 mm",
          unit_price=0.25, price_src=EST, mates="Enclosure base",
          verified="N", note="Generic item."),
 ]
@@ -857,10 +875,10 @@ ISSUES: list[dict] = [
          text="Empty MPN for mounting holes and fiducials. These are PCB features, not purchased parts. They are kept in the BOM for completeness (qty, no cost) and excluded from the assembly BOM. Suggest a field such as fields={'exclude_from_bom': True} or dnp in design.py so every exporter treats them the same way."),
     dict(id="I-03", refs="D3, D4", status="fixed by lead",
          text="PMEG4030ER: Nexperia lists the package as SOD123W and the orderable code as PMEG4030ER,115 (the /8X variant is discontinued). design.py uses footprint Diode_SMD:D_SOD-123F, a different outline name. Check the land pattern against the SOD123W drawing, and consider writing the MPN as PMEG4030ER,115 (LCSC C389355). Resolution: footprint changed to Diode_SMD:Nexperia_CFP3_SOD-123W (KiCad stock footprint drawn from the Nexperia SOD123W outline). Order as PMEG4030ER,115."),
-    dict(id="I-04", refs="SW1, SW2, SW3", status="fixed by lead, lifecycle open",
-         text="TL3342F160QG: design.py says 4.2x3.2 mm, but LCSC/JLCPCB list 5.2x5.2 mm and DigiKey 4.9x4.9 mm. Check footprint Button_Switch_SMD:SW_SPST_TL3342 against the E-Switch drawing. Lifecycle is reported inconsistently (Octopart obsolete, Future and E-Switch active). Resolution: the KiCad footprint SW_SPST_TL3342 is drawn from the E-Switch TL3342 drawing (body outline 5.2 mm, leads to 6.4 mm), so the footprint is right and the design.py description was wrong; it now reads 5.2x5.2 mm. Lifecycle stays open: buy from a distributor that lists it active."),
-    dict(id="I-05", refs="SW4", status="fixed by lead, lead form to confirm",
-         text="219-2MST: footprint SW_DIP_SPSTx02_Slide_9.78x7.26mm_W8.61mm_P2.54mm implies a 9.78 mm body; Avnet lists 6.55 x 6.7 x 3.8 mm and DigiKey 6.55 mm length for 219-2MSTR. Check the CTS drawing before layout release. Ratings 0.1 A / 20 VDC (DigiKey) are adequate for CAN termination either way. Resolution: the 9.78x7.26 mm footprint is the KiCad CTS 204 series pattern; SW4 now uses SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile, the KiCad CTS 219 pattern. The copper pads are identical (checked), so the routing is unchanged. Still to confirm on the CTS 219 drawing: gull wing lead form and 8.61 mm row span (the J lead variant needs W6.73 mm)."),
+    dict(id="I-04", refs="SW1, SW2, SW3", status="closed for assembly",
+         text="TL3342F160QG: design.py says 4.2x3.2 mm, but LCSC/JLCPCB list 5.2x5.2 mm and DigiKey 4.9x4.9 mm. Check footprint Button_Switch_SMD:SW_SPST_TL3342 against the E-Switch drawing. Lifecycle is reported inconsistently (Octopart obsolete, Future and E-Switch active). Resolution: the KiCad footprint SW_SPST_TL3342 is drawn from the E-Switch TL3342 drawing (body outline 5.2 mm, leads to 6.4 mm), so the footprint is right and the design.py description was wrong; it now reads 5.2x5.2 mm. Lifecycle stays open: buy from a distributor that lists it active. Assembly: F160 had zero stock at JLCPCB on 2026-12-09; the JLCPCB BOM uses TL3342F260QG (C2886894), the same E-Switch switch with 260 gf force (TL3342 datasheet lists F160 and F260 as force options), same footprint."),
+    dict(id="I-05", refs="SW4", status="closed",
+         text="219-2MST: footprint SW_DIP_SPSTx02_Slide_9.78x7.26mm_W8.61mm_P2.54mm implies a 9.78 mm body; Avnet lists 6.55 x 6.7 x 3.8 mm and DigiKey 6.55 mm length for 219-2MSTR. Check the CTS drawing before layout release. Ratings 0.1 A / 20 VDC (DigiKey) are adequate for CAN termination either way. Resolution: the 9.78x7.26 mm footprint is the KiCad CTS 204 series pattern; SW4 now uses SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile, the KiCad CTS 219 pattern. The copper pads are identical (checked), so the routing is unchanged. Still to confirm on the CTS 219 drawing: gull wing lead form and 8.61 mm row span (the J lead variant needs W6.73 mm). Closed with the CTS Series 219 datasheet (Rev. C 2021, read 2026-12-09): no J suffix means gull wing; the gull wing pad layout puts the pad row centres 8.60 mm apart, which matches the 8.61 mm footprint."),
     dict(id="I-06", refs="C32", status="fixed by lead",
          text="1206B472K202CT (Walsin): no listing found for this exact MPN. Walsin lists 4.7 nF 2 kV X7R as 1210B472K202CT and 1812B472K202CT; their 1206 4.7 nF part is 1 kV (1206B472K102CT). Options: Fenghua 1206B472K202NT (LCSC C41017, 2 kV 4.7 nF X7R 1206, seen) keeps the footprint, or move to 1210. Resolution: design.py now uses Fenghua 1206B472K202NT (LCSC C41017), same footprint."),
     dict(id="I-07", refs="L1", status="fixed by lead",
@@ -871,16 +889,16 @@ ISSUES: list[dict] = [
          text="Value 'CAUTION amber' but 150060YS75000 is listed as yellow, 590 nm (RS, element14, DigiKey). Either rename the value to yellow or select an amber part (not verified here). Resolution: value renamed to CAUTION yellow; yellow is acceptable for a caution annunciator."),
     dict(id="I-10", refs="D5, D6, D9, R13, R23, R26", status="fixed by lead, bench check",
          text="Green 150060GS75000 is listed with Vf 3.5 V typical (RS). Driven from 3.3 V through 1.5 k (D5) or a 3.3 V GPIO through 1 k (D6), the current will be well below 1 mA and brightness is uncertain. Blue D9 likely has a similar Vf (unverified). Options: a lower Vf green such as 150060VS75000 (listed at 2.4 V, other specs unverified), or drive from V5_SYS with a transistor. Resolution: R13, R23 and R26 changed to 100 Ohm. With an InGaN Vf of roughly 2.7 to 3.0 V at a few mA (estimate, no I-V curve checked) this gives about 3 to 6 mA from 3.3 V, below the 20 mA GPIO limit even at Vf 2.6 V (7 mA). Bench check: measure each LED current; 47 Ohm is the fallback (15 mA worst case)."),
-    dict(id="I-11", refs="C5, C6, C7", status="open",
-         text="CL21A226MAQNNNE: a DigiKey forum post (date unknown) calls it obsolete and suggests Yageo CC0805MKX5R8BB226; LCSC/JLCPCB still list it (C45783). Also check effective capacitance of 22 uF 0805 X5R at 5 V DC bias (not verified here)."),
+    dict(id="I-11", refs="C5, C6, C7", status="open, low impact",
+         text="CL21A226MAQNNNE: a DigiKey forum post (date unknown) calls it obsolete and suggests Yageo CC0805MKX5R8BB226; LCSC/JLCPCB still list it (C45783). Also check effective capacitance of 22 uF 0805 X5R at 5 V DC bias (not verified here). Update 2026-12-09: DigiKey and Mouser list it obsolete and name CL21A226MAYNNNE or Yageo CC0805MKX5R8BB226 (Active, 25 V) as substitutes; JLCPCB still stocks it as a basic part (C45783, 4.49 M), so the JLCPCB BOM keeps it. Effective capacitance at 5 V DC bias is still not verified for either part; C5 to C7 are bulk capacitors with margin (analysis AN-05)."),
     dict(id="I-12", refs="U10, U3, U2", status="open",
          text="Cross check with verified facts: U2's rationale in design.py says V5_SYS is about 4.4 V on USB only supply. That is below MCP2562FD VDD min 4.5 V and TPS2051C VIN min 4.5 V. On USB only power the CAN transceiver and excitation switch run outside their specified supply range unless firmware disables them or the OR-ing drop is reduced."),
     dict(id="I-13", refs="D1, U1, U4", status="note",
          text="SMBJ24CA clamps at up to 38.9 V at 15.5 A, which exceeds the AP63200 absolute maximum VIN of 35 V and the INA226 36 V bus rating. Protection is adequate for bench supplies and hot plug ringing at low surge current, not for a rated Ipp event. Acceptable for this demonstrator if documented."),
     dict(id="I-14", refs="U7", status="note",
          text="design.py description says '2 kSPS'. The verified normal mode range is 20..1000 SPS; 2 kSPS is the turbo mode figure on TI's product title. Suggest wording such as 'up to 2 kSPS (turbo)'."),
-    dict(id="I-15", refs="J2", status="open",
-         text="FTSH-105-01-F-DV-K has a keying shroud ('-K', per a related DigiKey listing). The STLINK-V3MINIE ships with an STDC14 to STDC14 cable only (UM2910); a community report says the 14 pin plug fits a 10 pin header only when no shroud blocks it. The bench kit therefore includes an STDC14 to 10 pin adapter; alternatively use FTSH-105-01-F-DV (no shroud)."),
+    dict(id="I-15", refs="J2", status="open, workaround",
+         text="FTSH-105-01-F-DV-K has a keying shroud ('-K', per a related DigiKey listing). The STLINK-V3MINIE ships with an STDC14 to STDC14 cable only (UM2910); a community report says the 14 pin plug fits a 10 pin header only when no shroud blocks it. The bench kit therefore includes an STDC14 to 10 pin adapter; alternatively use FTSH-105-01-F-DV (no shroud). Update 2026-12-09: '-K' is confirmed as a keying shroud (DigiKey 'Keying Shroud'). The STLINK-V3MINIE ships only with an STDC14 to STDC14 cable (UM2910). A 2x5 1.27 mm IDC plug, such as the MIPI10 cable supplied with the STLINK-V3SET, mates with the shrouded header. The first flash can also use USB DFU (SW2 BOOT), which needs no probe if the factory option bytes honour the BOOT0 pin (not confirmed, see the BSP README)."),
     dict(id="I-16", refs="J8, J9, J10..J13, J5", status="note",
          text="Lead brief check: 1840366 is MC 1,5/2-ST-3,5 (3.5 mm pitch) and mates with the 1844210 header; a '3,81' plug would not mate. 1840379 is the 3 pos plug MC 1,5/3-ST-3,5, not a header; the board header is 1844223 (MC 1,5/3-G-3,5). design.py descriptions are correct. Bench kit uses 1757019, 1840366 x2 and 1840379 x5."),
     dict(id="I-17", refs="J5, J10..J13", status="note",
@@ -889,6 +907,12 @@ ISSUES: list[dict] = [
          text="BZT52C10-7-F power rating differs between listings (500 mW DigiKey, 370 mW LCSC). Bias is about 0.3 mA, so either is fine."),
     dict(id="I-19", refs="Q2", status="note",
          text="BSS138: onsemi lists several orderable codes for this type (for example BSS138 and BSS138-G; BSS138-T obsolete). The plain BSS138 is listed by LCSC (C52895)."),
-    dict(id="I-20", refs="C30, C31, C34, C62, D8, D9, J3", status="note",
-         text="Open verification items (Verified = N): GRM1885C1H270JA01D, GRM1885C1H101JA01D, GRM1885C1H472JA01D, 150060RS75000, 150060BS75000, TSW-103-07-G-S. Values come from design.py and MPN decoding only."),
+    dict(id="I-20", refs="C30, C31, C34, C62, D8, D9, J3", status="closed",
+         text="Open verification items (Verified = N): GRM1885C1H270JA01D, GRM1885C1H101JA01D, GRM1885C1H472JA01D, 150060RS75000, 150060BS75000, TSW-103-07-G-S. Values come from design.py and MPN decoding only. Closed 2026-12-09: GRM1885C1H270JA01D is no longer used (crystal change, C30 and C31 are now 8.2 pF); GRM1885C1H101JA01D, GRM1885C1H472JA01D, 150060RS75000, 150060BS75000 and TSW-103-07-G-S checked against manufacturer or distributor data (see each line's source)."),
+    dict(id="I-21", refs="U5, D1, F1, SW1, SW2, SW3, SW4, J2, U8, U9", status="note",
+         text="JLCPCB stock on 2026-12-09 forced these assembly choices (jlcpcb.py): U5 STM32G474RBT6 instead of RET6 (same datasheet and pinout, 128 KB flash, firmware 39 KB); D1 ST SMBJ24CA-TR instead of the Littelfuse code (same JEDEC type); F1 Littelfuse 1812L050/60MR instead of Bourns MF-MSMF050/60X-2 (same ratings); SW1 to SW3 TL3342F260QG (260 gf); SW4, J2, U8 and U9 the same parts on tape and reel. Run python3 jlcpcb.py --check N before ordering."),
+    dict(id="I-22", refs="U2", status="open, stock",
+         text="AP7361C-33E-13 had only 5 in stock at JLCPCB on 2026-12-09 and no pin compatible replacement was found there (its SOT-223 pinout is IN, GND tab, OUT; 1117 type regulators are GND, OUT tab, IN). If short at order time, leave U2 unplaced and solder it by hand from a DigiKey or Mouser order."),
+    dict(id="I-23", refs="Y1, C30, C31", status="closed",
+         text="Crystal changed from ABM8-16.000MHZ-B2-T (CL 18 pF, ESR 70 Ohm, C0 7 pF max: critical gm 1.77 mA/V, above the STM32G474 Gmcritmax 1.5 mA/V) to YXC X322516MLB4SI (CL 9 pF, ESR 50 Ohm, C0 3 pF max: 0.30 mA/V) with 8.2 pF C0G load capacitors. Same 3225 footprint and pin use. Analysis F-10, AN-17.")
 ]

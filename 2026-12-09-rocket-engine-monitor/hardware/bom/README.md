@@ -28,7 +28,8 @@ in this folder are stale.
 | `REMS-DAQ-01_BOM.csv` | Full BOM, one row per line. |
 | `REMS-DAQ-01_BOM.xlsx` | Same BOM, formatted. Sheets: BOM, Bench kit, Summary, Assembly (JLCPCB), Issues. |
 | `REMS-DAQ-01_BOM.md` | Readable BOM with cost summary, caveats, purchase roll up by MPN and per line notes. |
-| `REMS-DAQ-01_JLCPCB_BOM.csv` | Assembly BOM in the JLCPCB format (Comment, Designator, Footprint, LCSC Part #). |
+| `REMS-DAQ-01_JLCPCB_BOM.csv` | Assembly BOM in the JLCPCB format (Comment, Designator, Footprint, LCSC Part #). Every line has an LCSC code; test pads are left out to match the CPL. |
+| `jlcpcb.py` | JLCPCB sourcing table (LCSC code per design MPN: exact, packaging variant or stock substitute, with the reason) and `python3 jlcpcb.py --check N`, a live stock check for N assembled boards. |
 | `bench_kit.csv`, `bench_kit.md` | Off board bench kit: safe sensors, simulation parts, cables, mating plugs. |
 | `ISSUES.md` | Findings for the design lead (I-01 and up), plus automatic checks. |
 
@@ -69,6 +70,9 @@ Lifecycle, LCSC Part # (verified).
   "not checked" or the line is flagged.
 * LCSC part numbers appear only where the listing for that exact MPN was seen. A blank LCSC cell is deliberate.
   When a search showed only a sibling ordering code, the number is left blank and the note says so.
+  The JLCPCB assembly BOM is different: it takes its codes from `jlcpcb.py`, which records for every line whether
+  the code is the exact MPN, a packaging variant (tape and reel suffix) or a substitute chosen for stock, with the
+  reason. Codes and stock were read from the JLCPCB parts API on 2026-12-09.
 * Prices are indicative snapshots, never quotes. Each price cell names its basis: "lead snapshot" (DigiKey qty
   10, December 2026), "seen" (a search result snippet seen on 2026-12-09, capture date of the cached page
   unknown), or "estimate" (typical price for the part class). Price ranges were resolved to the upper value.

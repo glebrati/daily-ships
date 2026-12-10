@@ -250,8 +250,8 @@ REQS = [
       "Each AIN signal input shall survive +/-24 V applied indefinitely with no damage and no effect on other "
       "channels after removal.",
       "The most likely bench wiring error is a supply lead on a signal terminal.",
-      "T", HWT, "AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors)", "TC-HW-12",
-      "OI-13: the 0.25 W rating of RC1206FR-074K7L is still to be confirmed on the datasheet."),
+      "T", HWT, "AN-15, C-15a to C-15e OK (F-01 closed by the rev A ECO to 1206 resistors; 0.25 W rating of "
+      "RC1206FR-074K7L confirmed on the Yageo datasheet, OI-13 closed)", "TC-HW-12"),
     R("HW-014", "Thermocouple inputs",
       "TC1 and TC2 shall accept type K thermocouples (or a simulator) over -200 to +1350 degC, report open "
       "thermocouple and out of range faults, and tolerate +/-24 V on the terminals.",
@@ -276,8 +276,8 @@ REQS = [
       "fitted load capacitors, and the CAN clock tolerance margin shall be at least 10 times the oscillator "
       "tolerance.",
       "Reliable start up and CAN timing over temperature.",
-      "T", HWT, "AN-17, AN-20: C-17a, C-17b, C-20b OK at the assumed C0 = 3 pF; F-10, OI-01", "TC-HW-15",
-      "F-10: margin depends on the crystal shunt capacitance C0, not yet confirmed."),
+      "T", HWT, "AN-17, AN-20: C-17a, C-17b, C-20b OK; X322516MLB4SI at its datasheet C0 maximum gives "
+      "0.30 mA/V against 1.5 mA/V (F-10 and OI-01 closed)", "TC-HW-15"),
     R("HW-019", "Interface protection",
       "TC, CAN, USB and AIN lines shall carry TVS or ESD protection that clamps below the absolute maximum of "
       "the connected IC.",

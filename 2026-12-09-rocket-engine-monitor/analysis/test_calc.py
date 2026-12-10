@@ -62,9 +62,11 @@ class TestNumbers(unittest.TestCase):
         self.assertEqual(calc.wire_len(4+1+7*32), 241)
 
     def test_crystal(self):
-        g3 = 4*70*(2*math.pi*16e6)**2*(3e-12+18.5e-12)**2
+        # X322516MLB4SI: ESR 50 Ohm, C0 3 pF max, 8.2 pF load caps + 5 pF stray
+        g3 = 4*50*(2*math.pi*16e6)**2*(3e-12+(8.2e-12/2+5e-12))**2
         self.assertAlmostEqual(self.M.gm3, g3, places=9)
-        self.assertLess(self.M.gm3, 1.5e-3)
+        self.assertLess(self.M.gm3, 0.5*1.5e-3)       # at least 2x margin
+        self.assertLess(self.M.gm_cl20, 0.8*1.5e-3)   # holds even if CL were 20 pF
 
     def test_schottky_model(self):
         self.assertAlmostEqual(calc.schottky_vf(1.0), 0.380, places=6)

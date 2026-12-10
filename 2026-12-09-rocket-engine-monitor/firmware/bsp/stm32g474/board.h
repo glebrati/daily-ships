@@ -1,5 +1,5 @@
 /*
- * board.h : REMS-DAQ-01 rev A, STM32G474RET6 (LQFP64) pin map and constants.
+ * board.h : REMS-DAQ-01 rev A, STM32G474RxT6 (LQFP64) pin map and constants.
  *
  * Pin to net assignment: hardware/gen/design.py (schematic source) and the
  * FW-BSP work package brief. Alternate function (AF) numbers: see the AF
@@ -19,7 +19,7 @@
 #define REMS_BOARD_H
 
 /* ------------------------------------------------------------ clocks */
-#define BRD_HSE_HZ          16000000u   /* Y1 16 MHz ABM8, 27 pF loads      */
+#define BRD_HSE_HZ          16000000u   /* Y1 16 MHz X322516MLB4SI, 8.2 pF  */
 #define BRD_SYSCLK_HZ      160000000u   /* PLL R output, see bsp_clock.c    */
 #define BRD_PLLQ_HZ         80000000u   /* PLL Q output, FDCAN kernel clock */
 #define BRD_HSI16_HZ        16000000u   /* I2C2 kernel clock                */

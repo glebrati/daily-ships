@@ -80,7 +80,7 @@ FW_OBJ   := $(patsubst $(FW)/%.c,$(BUILD)/fw/%.o,$(FW_SRC))
 TUSB_OBJ := $(patsubst %.c,$(BUILD)/tinyusb/%.o,$(TUSB_REL))
 OBJ      := $(BSP_OBJ) $(FW_OBJ) $(TUSB_OBJ)
 
-FLASH_BYTES := 524288
+FLASH_BYTES := 131072   # linked for 128 KiB (STM32G474RBT6 and RET6, see the .ld)
 RAM_BYTES   := 131072
 
 .PHONY: all bsp fw sections verify deps clean flash-openocd flash-dfu flash-cubeprog

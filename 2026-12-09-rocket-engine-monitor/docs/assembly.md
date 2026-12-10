@@ -17,14 +17,14 @@ glasses, keep the iron in its stand, wash hands after handling solder paste. Wor
 |---|---|
 | Bare PCB, 100 x 76 mm, 4 layers, ENIG | `hardware/fab/gerbers` (fab package `hardware/fab/REMS-DAQ-01-fab-rev-A.zip`) |
 | Assembly drawing | `hardware/fab/assembly/REMS-DAQ-01-assembly-top.pdf` |
-| Placement data | `hardware/fab/assembly/REMS-DAQ-01-pos-top.csv` (also a JLCPCB CPL file) |
-| Bill of materials | `hardware/gen/design.py` (184 parts, every part with a manufacturer part number) |
+| Placement data | `hardware/fab/assembly/REMS-DAQ-01-pos-top.csv` (KiCad); `hardware/fab/assembly/REMS-DAQ-01_JLCPCB_CPL.csv` for JLCPCB (fiducials, mounting holes and test points excluded) |
+| Bill of materials | `hardware/gen/design.py` (184 parts, every part with a manufacturer part number); `hardware/bom/REMS-DAQ-01_JLCPCB_BOM.csv` with an LCSC code on every line; stock check `python3 hardware/bom/jlcpcb.py --check N` |
 | Enclosure parts | `mechanical/out/stl` (print), `mechanical/out/step`, renders in `mechanical/renders` |
-| Firmware | `firmware/bsp/stm32g474` (`make`, then a flash target, see section 6.4) |
+| Firmware | prebuilt `firmware/release/rems_fw_revA.hex` with SHA256 sums, or `firmware/bsp/stm32g474` (`make`, then a flash target, see section 6.4) |
 
 The board is single sided: 170 SMD parts (including 3 fiducials and 8 SMD test points) and 10 through hole
-connectors, all on the top side. The PCB is being rerouted for the 1206 miswire resistors (F-01 ECO); check that
-the fab package date is after that change.
+connectors, all on the top side. The fab package already
+includes the 1206 miswire resistors (F-01 ECO) and the X322516MLB4SI crystal with 8.2 pF load capacitors.
 
 ## 2. Tools and materials
 
@@ -144,11 +144,13 @@ If all values are inside their ranges, raise the current limit to 0.25 A for the
 
 ### 6.4 Programming over SWD
 
-1. Connect an ST-LINK (V2 or V3) to J2 (10 pin, 1.27 mm Cortex debug connector). Pin 1 is +3V3 target sense; the
+1. Connect an ST-LINK (V2 or V3) to J2 (10 pin, 1.27 mm Cortex debug connector, shrouded). The STLINK-V3SET MIPI10
+   cable fits; the STLINK-V3MINIE needs an STDC14 to 10 pin adapter (BOM I-15). Pin 1 is +3V3 target sense; the
    board is powered from J1, not from the probe.
 2. Build and flash from `firmware/bsp/stm32g474`: `make`, then `make flash-openocd` or `make flash-cubeprog`
-   (see `firmware/bsp/stm32g474/README.md`). Without a probe, hold SW2 BOOT, press SW1 RESET, release SW2, and use
-   `make flash-dfu` over USB.
+   (see `firmware/bsp/stm32g474/README.md`), or program the prebuilt `firmware/release/rems_fw_revA.hex`.
+   Without a probe, hold SW2 BOOT, press SW1 RESET, release SW2, and use `make flash-dfu` over USB. This works only
+   if option bit nSWBOOT0 is 1 (factory value not confirmed); otherwise flash once over SWD and set it.
 3. Press SW1 RESET. D6 RUN is steady during BOOT and BIT, then blinks at 1 Hz in MONITOR (4 Hz means SAFE).
 
 ### 6.5 USB enumeration and dashboard

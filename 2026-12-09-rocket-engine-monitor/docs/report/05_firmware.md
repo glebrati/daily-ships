@@ -110,12 +110,15 @@ keeps the previous configuration.
 
 ## Target build
 
-`firmware/bsp/stm32g474/` builds the full application for the STM32G474RET6 with
+`firmware/bsp/stm32g474/` builds the full application for the STM32G474 with
 `arm-none-eabi-gcc` against pinned commits of ST's CMSIS device headers and
-TinyUSB. Vendor code is referenced, not copied. The build links with zero
-warnings; the image uses 39 252 bytes of the 512 KiB flash (7.5 %) and 18 312
-bytes of the 128 KiB RAM (14.0 %) (snapshot of the BSP build; `make sections`
-prints the current figures). `make verify` rechecks every register constant copied into the BSP
+TinyUSB. Vendor code is referenced, not copied. The schematic names the
+RET6 (512 KiB flash); JLCPCB assembly fits the RBT6 (128 KiB, same datasheet
+and pinout) because the RET6 was out of stock, so the image is linked for
+128 KiB and runs on both. The build links with zero warnings; the image uses
+39 252 bytes of the 128 KiB flash (30.0 %) and 18 312 bytes of the 128 KiB RAM
+(14.0 %). The same image, with SHA256 sums and French flashing instructions,
+is in `firmware/release/`. `make verify` rechecks every register constant copied into the BSP
 against the ST headers. `tools/check_pinmap.py` checks every pin in `board.h`
 against the schematic net and the alternate functions of the KiCad STM32G474RETx
 symbol (PASS, 43 pins plus 7 reset state pins).

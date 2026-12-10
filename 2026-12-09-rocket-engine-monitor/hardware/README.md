@@ -33,7 +33,7 @@ KiCad 7 has no command line ERC or DRC. The board DRC runs through `pcbnew.Write
 | Sensor excitation | U3 TPS2051C | 0.5 A current limited, fault flag to the MCU, firmware controlled. A shorted sensor cable cannot pull down the board. |
 | Analog inputs x4 | U7 ADS1220, per channel 1M pull down, CDSOD323-T24C TVS, 4.7k + BAT54S clamp + 1k + 10 nF C0G | Ratiometric: the ADC reference is the excitation itself (100 ohm / 1 uF filter), so supply drift cancels for bridge or ratiometric sensors. Survives a 24 V miswire (about 4 mA into the clamp). |
 | Thermocouples x2 | U8/U9 MAX31856, 100 nF differential + 2 x 10 nF common mode, TVS | Linearisation and cold junction compensation in the converter; open circuit detection. |
-| MCU | U5 STM32G474RET6, 16 MHz crystal, SWD, BOOT, RESET | FPU for float processing, FDCAN, USB FS, enough SPI for three buses. |
+| MCU | U5 STM32G474RET6 (RBT6 fitted by JLCPCB for stock, same pinout), 16 MHz crystal, SWD, BOOT, RESET | FPU for float processing, FDCAN, USB FS, enough SPI for three buses. |
 | Links | USB-C (USBLC6), CAN FD (MCP2562FD, switchable split termination, NUP2105), UART header, Qwiic | |
 | Storage | U11 W25Q128JV | 87 min of 100 Hz records, soldered (no card connector to fret loose). |
 | HMI | 5 LEDs (PWR, RUN, CAUTION, WARNING, LOG), buzzer, ACK button, off board ST7789 display | Aerospace style master caution and warning annunciation. |

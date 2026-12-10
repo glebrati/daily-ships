@@ -31,11 +31,11 @@ and every number was copied from its output.
 | PCB | Footprints against the KiCad libraries | Inspection | 184 of 184 match |
 | Firmware to board | `tools/check_pinmap.py`: every `board.h` pin against the schematic net and the MCU symbol | Inspection | PASS, 43 pin defines and 7 reset state pins |
 | Firmware to MCU | Alternate function numbers against a CubeMX derived STM32G474RE table | Inspection | 14 of 14 match |
-| BOM | `hardware/bom/test_bom.py` | Inspection | 21 tests OK |
+| BOM | `hardware/bom/test_bom.py` | Inspection | 22 tests OK (including JLCPCB sourcing complete and BOM matching the CPL) |
 | Design calculations | `analysis/calc.py --check` | Analysis | 90 checks: 66 OK, 20 tight, 4 negative and each waived by a finding |
 | Requirements | `analysis/verification.py --check` | Inspection | 72 requirements consistent with calculations and test plan |
 | Firmware | `make -C firmware test sil`, 15 executables with sanitizers | Simulation | 5317 checks, 0 failed |
-| Firmware target | STM32G474 build, `make verify` | Inspection | 0 warnings; flash 39 252 B (7.5 %), RAM 18 312 B (14.0 %); register constants match the ST headers |
+| Firmware target | STM32G474 build, `make verify` | Inspection | 0 warnings; flash 39 252 B (30.0 % of 128 KiB), RAM 18 312 B (14.0 %); register constants match the ST headers; release image identical to a fresh build |
 | ICD | 12 golden vectors decoded and encoded by the C core, the Python reference, the JavaScript console and the bridge | Simulation | All match |
 | Dashboard | `node --test dashboard/test/` | Simulation | 138 tests pass |
 | Bridge | `python3 -m unittest` on `dashboard/bridge` | Simulation | 16 tests OK |
@@ -154,8 +154,10 @@ Figures reported by the SIL runs, in simulated time:
 * Worst display redraw: 6786 bytes of SPI traffic, 2.71 ms at 20 MHz.
 
 **Target build.** `firmware/bsp/stm32g474` builds the same core, drivers and
-application for the STM32G474RET6 with `arm-none-eabi-gcc`. The build has 0
-warnings. Flash use is 39 252 bytes (7.5 %), static RAM 18 312 bytes (14.0 %).
+application for the STM32G474 with `arm-none-eabi-gcc`, linked for 128 KiB of
+flash so the same image runs on the RBT6 fitted by JLCPCB and on the RET6. The
+build has 0 warnings. Flash use is 39 252 bytes (30.0 %), static RAM 18 312
+bytes (14.0 %).
 `make verify` checks every register constant copied into the BSP against the
 ST headers and passes. **The image has never run on a chip.**
 

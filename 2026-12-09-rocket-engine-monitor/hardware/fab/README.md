@@ -136,10 +136,18 @@ The BOM lives in `hardware/bom/` (`REMS-DAQ-01_JLCPCB_BOM.csv` pairs with the CP
 * KiCad and JLCPCB do not always agree on the zero rotation of a package. The CPL
   rotations are passed through unchanged. Check every part in the JLCPCB placement
   preview before paying, especially the SOT-23, SOT-23-6, the LQFP64, the USB-C
-  receptacle and the polarised parts (D1, D3, D4, C1, LEDs).
+  receptacle and the polarised parts (D2, D3, D4, C1, LEDs). D1 is bidirectional.
 * Through hole connectors (J1, J3, J5, J6, J8 to J13) are in the CPL; most
   assembly services charge extra for them, and hand soldering them is easy.
-* Test pads TP1 to TP8, holes and fiducials are excluded from the CPL.
+* Test pads TP1 to TP8, holes and fiducials are excluded from the CPL, and the
+  test pads are also left out of the JLCPCB BOM so the two files match.
+* Stock changes daily. Run `python3 hardware/bom/jlcpcb.py --check N` (N boards
+  to assemble) on the order day: it reads the live JLCPCB parts list, adds the
+  attrition JLCPCB charges, and exits non zero if a line is short. Substitutes
+  forced by stock on 2026-12-09 (U5 STM32G474RBT6 among them) and the reason for
+  each are in `hardware/bom/jlcpcb.py` and BOM issue I-21.
+* A French step by step ordering and build guide is in `GUIDE_CONSTRUCTION.md`
+  at the project root.
 
 ## 3D model coverage
 

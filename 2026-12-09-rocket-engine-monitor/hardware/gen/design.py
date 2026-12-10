@@ -81,7 +81,7 @@ _CAPS = {
     "10uF/50V": ("1210", "GRM32ER71H106KA12L", "Murata", "10 uF 50 V X7R 1210"),
     "10nF C0G": ("0603", "GRM1885C1H103JA01D", "Murata", "10 nF 50 V C0G 0603"),
     "4.7nF C0G": ("0603", "GRM1885C1H472JA01D", "Murata", "4.7 nF 50 V C0G 0603"),
-    "27pF C0G": ("0603", "GRM1885C1H270JA01D", "Murata", "27 pF 50 V C0G 0603"),
+    "8.2pF C0G": ("0603", "GRM1885C1H8R2CA01D", "Murata", "8.2 pF 50 V C0G 0603"),
     "100pF C0G": ("0603", "GRM1885C1H101JA01D", "Murata", "100 pF 50 V C0G 0603"),
     "4.7nF/2kV": ("1206", "1206B472K202NT", "Fenghua", "4.7 nF 2 kV X7R 1206 (shield RC)"),
 }
@@ -276,10 +276,12 @@ PARTS.append(Part("SW2", "Switch:SW_Push", "BOOT/DFU", "Button_Switch_SMD:SW_SPS
                   why="Hold while pressing RESET to enter the ROM USB DFU bootloader (no debugger required)."))
 PARTS.append(Part("Y1", "Device:Crystal_GND24", "16MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
                   {"1": "OSC_IN", "2": "GND", "3": "OSC_OUT", "4": "GND"}, S, "clock",
-                  mpn="ABM8-16.000MHZ-B2-T", mfr="Abracon", desc="Crystal 16 MHz, 3.2x2.5 mm",
-                  why="Accurate clock for FDCAN bit timing (HSI is +-1 %); PLL to 160 MHz SYSCLK / 80 MHz FDCAN."))
-C("C30", "27pF C0G", "OSC_IN", "GND", S, "clock", why="Load cap: C = 2 x (CL - Cstray); value set from crystal CL.")
-C("C31", "27pF C0G", "OSC_OUT", "GND", S, "clock")
+                  mpn="X322516MLB4SI", mfr="YXC", desc="Crystal 16 MHz, CL 9 pF, ESR 50 Ohm max, 3.2x2.5 mm",
+                  why="Accurate clock for FDCAN bit timing (HSI is +-1 %); PLL to 160 MHz SYSCLK / 80 MHz FDCAN. "
+                      "Low CL and ESR keep the HSE start up margin about 5x below the STM32G474 Gmcritmax (AN-17); "
+                      "the earlier ABM8-16.000MHZ-B2-T failed that check at its datasheet maximum C0."))
+C("C30", "8.2pF C0G", "OSC_IN", "GND", S, "clock", why="Load cap: C = 2 x (CL - Cstray) = 2 x (9 - 5) pF, nearest E12 8.2 pF (AN-17).")
+C("C31", "8.2pF C0G", "OSC_OUT", "GND", S, "clock")
 IC("J2", "Connector:Conn_ARM_JTAG_SWD_10", "SWD", S, "debug",
    {"VTref": "+3V3", "SWDIO/TMS": "SWDIO", "GND": "GND", "SWCLK/TCK": "SWCLK", "SWO/TDO": "SWO",
     "GNDDetect": "GND", "~{RESET}": "NRST"}, nc=("KEY", "NC/TDI"),

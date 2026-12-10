@@ -1,5 +1,5 @@
 /*
- * hal_stm32.c : hal.h for REMS-DAQ-01 rev A (STM32G474RET6), bare metal
+ * hal_stm32.c : hal.h for REMS-DAQ-01 rev A (STM32G474RxT6), bare metal
  * CMSIS register code. No ST HAL/LL code is compiled; constants copied
  * from ST headers are cited with file and line and re-checked by
  * `make verify`.
