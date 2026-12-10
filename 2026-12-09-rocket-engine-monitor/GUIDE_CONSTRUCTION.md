@@ -69,7 +69,7 @@ Le routage a été fait par un routeur automatique. Il respecte toutes les règl
 
 ### 1.6 Si une pièce manque
 
-* **U2 (AP7361C-33E-13)** : le stock était faible (5 pièces). S'il manque, retire U2 de l'assemblage. Achète le même composant chez DigiKey ou Mouser et soude ce composant à la main : c'est un boîtier SOT-223, gros et facile.
+* **U2 (AP7361C-33E-13)** : 5 pièces en stock le 2026-12-09, **0 le 2026-12-10**. S'il manque toujours, retire U2 de l'assemblage (décoche sa ligne dans la BOM JLCPCB, le reste de la carte est monté normalement). Achète le même composant chez DigiKey ou Mouser et soude ce composant à la main : c'est un boîtier SOT-223, gros et facile.
 * Pour toute autre pièce : relance `jlcpcb.py --check`, puis cherche le même MPN dans l'outil de choix de pièces de JLCPCB. Ne remplace jamais une pièce par une autre de brochage différent sans relire le schéma.
 
 ## 2. Acheter le reste

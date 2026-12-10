@@ -93,8 +93,10 @@ La liste est détaillée dans `docs/report/09_open_issues.md`. Les points
 principaux avant de commander des cartes :
 
 * relecture humaine du routage automatique de la partie analogique ;
-* stock de U2 (AP7361C) chez JLCPCB, faible le 2026-12-09 : relancer
-  `python3 hardware/bom/jlcpcb.py --check 2` le jour de la commande ;
+* stock de U2 (AP7361C) chez JLCPCB : 5 pièces le 2026-12-09, **0 le
+  2026-12-10**. Sauf retour du stock, U2 se soude à la main (section 1.6 du
+  guide). Relancer `python3 hardware/bom/jlcpcb.py --check 2` le jour de la
+  commande ;
 * flash par USB sur un microcontrôleur neuf : dépend du bit d'option
   nSWBOOT0, dont la valeur d'usine n'est pas confirmée (une sonde ST-LINK
   règle le problème).
