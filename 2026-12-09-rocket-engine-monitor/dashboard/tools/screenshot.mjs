@@ -113,13 +113,32 @@ async function demoTour(page) {
   // the same state on the routed board: affected blocks, then the excitation switch in detail
   await page.evaluate(() => window.remsConsole.showPage('board'));
   await page.waitForTimeout(400);
-  const exc = await page.getAttribute('.bv-card[data-blk="exc"]', 'class');
+  const exc = await page.getAttribute('.bv-syn g[data-blk="exc"]', 'class');
   if (!/st-(caution|warning)/.test(exc || '')) problems.push('BOARD: excitation block not flagged during EXC_OC: ' + exc);
-  await shot(page, '12_board_faults', 'BOARD page, EXC_OC and TC2_OPEN on the routed PCB');
-  await page.click('.bv-card[data-blk="exc"]');
+  const overflow = await page.evaluate(() => {
+    const out = [];
+    for (const g of document.querySelectorAll('.bv-syn g.nd')) {
+      const box = g.querySelector('rect').getBBox();
+      for (const t of g.querySelectorAll('text')) {
+        const bb = t.getBBox();
+        if (bb.width && (bb.x < box.x + 3 || bb.x + bb.width > box.x + box.width - 3)) out.push(`${g.dataset.blk || g.dataset.ext}: ${t.textContent}`);
+      }
+      const nm = g.querySelector('.nd-name');
+      const rf = g.querySelector('.nd-ref');
+      if (nm && rf && rf.textContent && nm.getBBox().x + nm.getBBox().width + 6 > rf.getBBox().x) out.push(`${g.dataset.blk}: name and reference collide`);
+    }
+    return out;
+  });
+  if (overflow.length) problems.push('BOARD synoptic text outside its box: ' + overflow.join('; '));
+  await shot(page, '12_board_faults', 'BOARD page, synoptic: EXC_OC and TC2_OPEN, VEXC line down, affected blocks marked');
+  await page.click('.bv-syn g[data-blk="exc"]');
   await page.waitForTimeout(400);
-  await shot(page, '13_board_exc', 'BOARD page, sensor excitation switch selected: values, fault bits, parts, copper');
-  await page.click('.bv-card[data-blk="exc"]');
+  await shot(page, '13_board_exc', 'BOARD page, excitation switch selected: values, fault bits, parts, connected lines');
+  await page.click('.bv-views button:last-child');
+  await page.waitForTimeout(400);
+  await shot(page, '14_board_pcb', 'BOARD page, PCB view of the same selection: excitation nets highlighted on the copper');
+  await page.click('.bv-views button:first-child');
+  await page.click('.bv-syn g[data-blk="exc"]');
   await page.evaluate(() => window.remsConsole.showPage('faults'));
   await page.waitForTimeout(400);
   await shot(page, '04_faults_panel', 'FAULTS & ALARMS page, 26 fault bits and alarm history');

@@ -15,6 +15,7 @@ import {
   BLOCKS, BUSES, SRC, blockStatus, busState, ledStates, sparkPoints, blockOfRef, boardStats,
   checkOf, CounterWatch, WATCH_S, limitText,
 } from '../js/board.js';
+import { NODES, LINKS, W as SW, H as SH, nodeText, mcuRows, synopticMarkup } from '../js/synoptic.js';
 
 const DASH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(DASH, '..');
@@ -229,4 +230,91 @@ test('sparkline covers the last 30 s of one channel and skips invalid samples', 
   const flat = new SampleRing(10);
   for (let i = 0; i < 5; i++) flat.v[flat.push(i) * icd.CH_COUNT + CH.TC1] = 7;
   assert.ok(sparkPoints({ raw: flat }, CH.TC1).length > 0, 'a flat line still draws');
+});
+
+// ---------------------------------------------------------------- synoptic
+const NODE = Object.fromEntries(NODES.map((n) => [n.id, n]));
+const onEdge = (n, [x, y]) => {
+  const inX = x >= n.x - 0.01 && x <= n.x + n.w + 0.01;
+  const inY = y >= n.y - 0.01 && y <= n.y + n.h + 0.01;
+  return (inY && (Math.abs(x - n.x) < 0.01 || Math.abs(x - n.x - n.w) < 0.01)) || (inX && (Math.abs(y - n.y) < 0.01 || Math.abs(y - n.y - n.h) < 0.01));
+};
+const segs = (l) => l.pts.slice(1).map((p, i) => [l.pts[i], p]);
+const onSeg = ([[x1, y1], [x2, y2]], [x, y]) =>
+  (x1 === x2 && Math.abs(x - x1) < 0.01 && y >= Math.min(y1, y2) && y <= Math.max(y1, y2))
+  || (y1 === y2 && Math.abs(y - y1) < 0.01 && x >= Math.min(x1, x2) && x <= Math.max(x1, x2));
+
+test('synoptic places every block once, inside the drawing, without overlap', () => {
+  const ids = NODES.filter((n) => !n.ext).map((n) => n.id).sort();
+  assert.deepEqual(ids, BLOCKS.map((b) => b.id).sort());
+  for (const n of NODES) {
+    if (n.ext) assert.ok(n.id.startsWith('x_'), n.id);
+    assert.ok(n.x >= 0 && n.y >= 0 && n.x + n.w <= SW && n.y + n.h <= SH, `${n.id} outside the drawing`);
+  }
+  for (let i = 0; i < NODES.length; i++) {
+    for (let j = i + 1; j < NODES.length; j++) {
+      const a = NODES[i];
+      const c = NODES[j];
+      const apart = a.x + a.w + 10 <= c.x || c.x + c.w + 10 <= a.x || a.y + a.h + 6 <= c.y || c.y + c.h + 6 <= a.y;
+      assert.ok(apart, `${a.id} and ${c.id} overlap or touch`);
+    }
+  }
+});
+
+test('synoptic lines are orthogonal, anchored to the boxes they join, and cross no box', () => {
+  const busIds = new Set(BUSES.map((b) => b.id));
+  const lids = new Set();
+  for (const l of LINKS) {
+    assert.ok(!lids.has(l.id), 'duplicate line ' + l.id);
+    lids.add(l.id);
+    assert.ok(NODE[l.from] && NODE[l.to], `${l.id}: unknown end`);
+    assert.ok(l.bus === null || l.bus === 'debug' || busIds.has(l.bus), `${l.id}: unknown bus ${l.bus}`);
+    assert.ok(['pwr', 'rail', 'data'].includes(l.kind), l.id);
+    for (const [[x1, y1], [x2, y2]] of segs(l)) assert.ok(x1 === x2 || y1 === y2, `${l.id}: diagonal segment`);
+    const first = l.pts[0];
+    const last = l.pts[l.pts.length - 1];
+    const ends = [NODE[l.from], NODE[l.to]];
+    assert.ok(ends.some((n) => onEdge(n, first)), `${l.id}: does not start on ${l.from} or ${l.to}`);
+    if (l.junction) {
+      const joins = LINKS.some((o) => o !== l && segs(o).some((sg) => onSeg(sg, last)));
+      assert.ok(joins, `${l.id}: junction end is not on another line`);
+    } else {
+      const other = ends.find((n) => !onEdge(n, first)) ?? ends[1];
+      assert.ok(onEdge(other, last), `${l.id}: does not end on ${other.id}`);
+    }
+    // no segment runs through the inside of a box
+    for (const n of NODES) {
+      for (const [[x1, y1], [x2, y2]] of segs(l)) {
+        const ix0 = Math.max(Math.min(x1, x2), n.x + 0.5);
+        const ix1 = Math.min(Math.max(x1, x2), n.x + n.w - 0.5);
+        const iy0 = Math.max(Math.min(y1, y2), n.y + 0.5);
+        const iy1 = Math.min(Math.max(y1, y2), n.y + n.h - 0.5);
+        assert.ok(!(ix0 <= ix1 && iy0 <= iy1), `${l.id} runs through ${n.id}`);
+      }
+    }
+  }
+  // every block with a data path is reached by at least one line
+  for (const b of BLOCKS) {
+    if (b.id === 'tp') continue; // test points are probed by hand, nothing flows
+    assert.ok(LINKS.some((l) => l.from === b.id || l.to === b.id), `${b.id} is not connected`);
+  }
+});
+
+test('synoptic texts: every box has a value, the MCU box its rows, and the markup is safe', () => {
+  const x = ctx({ health: { cpu_load_permille: 237, loop_overruns: 0, bit_result: 0, uptime_s: 75, reset_cause: 0, vdda_v: 3.301, ads_rate_hz: 200, log_fill_permille: 243, tx_dropped: 0 } });
+  for (const b of BLOCKS) {
+    const [v, sub] = nodeText(b.id, x);
+    assert.equal(typeof v, 'string', b.id);
+    assert.equal(typeof sub, 'string', b.id);
+    if (b.id !== 'mcu') assert.ok(v.length > 0 && v.length <= 15, `${b.id}: value "${v}" too long for its box`);
+    if (b.id !== 'mcu') assert.ok(sub.length <= 24, `${b.id}: detail "${sub}" too long for its box`);
+  }
+  assert.equal(nodeText('ldo', x)[0], '3.301 V');
+  assert.equal(nodeText('adc', x)[0], '200 Hz each');
+  assert.equal(nodeText('can', ctx({ tlm: tlm({ fault_mask: 1 << F.CAN_BUSOFF }) }))[0], 'BUS OFF');
+  assert.equal(nodeText('tc1', ctx({ stale: true }))[0], '----');
+  assert.equal(mcuRows(x).length, 8);
+  const svg = synopticMarkup();
+  assert.ok(!/https?:/.test(svg));
+  for (const b of BLOCKS) assert.ok(svg.includes(`data-blk="${b.id}"`), b.id);
 });

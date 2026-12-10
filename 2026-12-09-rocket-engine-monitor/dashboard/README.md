@@ -98,25 +98,39 @@ python3 dashboard/tools/make_standalone.py --check  # the node tests run this
 * COMMANDS: the ICD host commands above. Mode changes, excitation, BIT, SET_LIMITS, SET_CAL and SAVE
   CONFIG ask for confirmation; LOG_ERASE needs the word ERASE typed. Flash log download runs LOG_DUMP into CSV.
 * CONFIG: the GET_CONFIG table of all 14 channels and an editor for SET_LIMITS and SET_CAL.
-* BOARD: the routed REMS-DAQ-01 drawn from `hardware/kicad/REMS-DAQ-01.kicad_pcb` (184 parts, 578
-  pads, 1493 track segments, 293 vias on the top, inner 2 and bottom copper layers, each layer can be
-  hidden). The 23 electronic blocks of the schematic (power input, power monitor, buck, OR, LDO,
-  excitation switch, ADC, the four analog inputs, both thermocouples, MCU, USB, CAN, flash, display,
-  LEDs and so on) are coloured by their live state: fault bits and channel alarms, plus two checks
-  (BIT result or a loop overrun for the MCU, bad or lost frames for the USB link, each counted only
-  if it happened in the last 10 s of device time). A channel alarm colours the block that owns the
-  quantity (VEXC on the excitation switch, not on the divider that measures it; V5 on both the buck
-  and the USB OR, either can cause it). Signal flow is animated along the real copper of
-  each bus (power path, sensor nets, SPI1, I2C2, USB, SPI3 in RECORD only, SPI2, FDCAN2) and turns
-  red on a bus fault. The status LEDs D5 to D9 and the buzzer follow the firmware rules of `app_io.c`
-  (RUN 1 Hz in MONITOR and CAL, steady in RECORD, 4 Hz in SAFE; CAUTION; WARNING 2 Hz until
-  acknowledged; LOG in RECORD). Click a part or a block card for its channels with a 30 s sparkline
-  and limits, state rows, fault bits (active, sticky, clear, with counts), parts with MPN and
-  description, and the highlighted copper nets. Every value carries its source: M measured on the
-  board and sent in TLM, HEALTH or INFO; L measured by this console on the link; D derived from the
-  firmware behaviour; N not reported by the ICD (whether a display is fitted, the SW4 termination
-  position, presses of the ACK button SW3, a debug probe, devices on the Qwiic connector, test points
-  TP3 and TP5). The page shows nothing the ICD does not carry.
+* BOARD: two views of REMS-DAQ-01, chosen with the SYNOPTIC and PCB switch.
+  * SYNOPTIC (default) is a mimic diagram in the style of ground station software: the 23 electronic
+    blocks of the schematic (power input, power monitor, buck, OR, LDO, excitation switch, ADC, the
+    four analog inputs, both thermocouples, MCU, USB, CAN, flash, display, LEDs and so on) with their
+    reference designators and live values, and 36 orthogonal lines for the power rails and buses
+    between them. The main ones are labelled (5V_SYS and VEXC with their measured voltage, +3V3,
+    ADC1, I2C2, SPI1, SWD, and the telemetry rate on the USB link). The MCU block
+    lists mode, CPU load, die temperature, loop overruns, BIT, uptime, reset cause and firmware.
+  * PCB is the routed board drawn from `hardware/kicad/REMS-DAQ-01.kicad_pcb` (184 parts, 578 pads,
+    1493 track segments, 293 vias on the top, inner 2 and bottom copper layers, each layer can be
+    hidden). Copper stays muted; signal flow is animated along the real copper of each bus.
+  * Dark cockpit: a nominal block or line stays neutral grey. Colour is spent only on what needs the
+    operator: amber caution, red warning, dashed grey for a lost link or a quantity the ICD does not
+    report, blue for the selection and for data in motion. A block in caution or warning shows the
+    reason in place of its secondary value (fault name, or the check that failed).
+  * Status logic: fault bits and channel alarms, plus two checks (BIT result or a loop overrun for
+    the MCU, bad or lost frames for the USB link, each counted only if it happened in the last 10 s
+    of device time). A channel alarm colours the block that owns the quantity (VEXC on the
+    excitation switch, not on the divider that measures it; V5 on both the buck and the USB OR,
+    either can cause it). A bus fault turns its line red and dashed. The status LEDs D5 to D9 and the
+    buzzer follow the firmware rules of `app_io.c` (RUN 1 Hz in MONITOR and CAL, steady in RECORD,
+    4 Hz in SAFE; CAUTION; WARNING 2 Hz until acknowledged; LOG in RECORD).
+  * Side panel: with nothing selected, the board summary, the subsystem list (click to select) and
+    the bus list. Select a block (click, or Tab and Enter) for its channels with a 30 s sparkline and
+    limits, state rows, fault bits (active, sticky, clear, with counts), parts with MPN and
+    description; its lines are highlighted on the synoptic and its copper nets on the PCB.
+  * Every value carries its source: M measured on the board and sent in TLM, HEALTH or INFO; L
+    measured by this console on the link; D derived from the firmware behaviour; N not reported by
+    the ICD (whether a display is fitted, the SW4 termination position, presses of the ACK button
+    SW3, a debug probe, devices on the Qwiic connector, test points TP3 and TP5). The page shows
+    nothing the ICD does not carry.
+* During a replay the console sends nothing, so the ACKs found in the recording are logged as INFO
+  ("Recorded ACK for ..."); on a live link an ACK that matches nothing pending stays a CAUTION.
 
 ## Architecture
 
@@ -136,7 +150,8 @@ host command  ->  CommandEncoder (icd.js)  ->  transport.write  ->  ACK correlat
 | `js/store.js` | 100 Hz sample ring (10 min), 100 ms min and max buckets, alarm episodes from mask edges, events |
 | `js/chart.js` | canvas strip chart with per pixel column decimation, limit lines, lanes, hover |
 | `js/tiles.js`, `js/panels.js`, `js/control.js` | tiles, fault, alarm, event and health panels, commands, config, log download |
-| `js/board.js` | BOARD page: blocks and buses tied to telemetry, status logic, LED rules, SVG of the board |
+| `js/board.js` | BOARD page: blocks and buses tied to telemetry, status logic, LED rules, both views, side panel |
+| `js/synoptic.js` | BOARD synoptic: node and line layout, node texts, SVG markup |
 | `js/board_geom.js` | generated from the KiCad board by `tools/make_board_geom.py`: outline, parts, pads, tracks, vias, nets |
 | `js/app.js`, `index.html`, `css/console.css` | page wiring, top bar, keyboard, render loop |
 | `bridge/bridge.py` | local bridge (stdlib only) |
@@ -155,7 +170,7 @@ node dashboard/tools/screenshot.mjs --recording recordings/sil_faults_demo.rems 
 node dashboard/tools/sil_smoke.mjs                # needs firmware/build/rems_sil
 ```
 
-Results on 2026-12-10: node 151 tests, 151 pass, 0 fail, 0 skipped. Python 16 tests, all pass.
+Results on 2026-12-10: node 155 tests, 155 pass, 0 fail, 0 skipped. Python 16 tests, all pass.
 Both screenshot runs and the simulator check exit 0 with no console errors.
 
 What is verified:
@@ -182,7 +197,7 @@ What is verified:
 * ICD section 2 host rules (`test/link.test.mjs`, scripted device): an ACK with BAD_LEN, UNKNOWN,
   BAD_ARG, BAD_STATE or BUSY resolves the command at once as rejected, with the command name and
   reason in the event log, toast and history (never as a timeout); an ACK that matches nothing
-  pending is reported; intact device messages with a wrong payload length are dropped, counted in
+  pending is reported (as INFO during a replay); intact device messages with a wrong payload length are dropped, counted in
   the length counter (status bar `len`, SYSTEM HEALTH, `rx err`) and the link keeps working.
 * Fault descriptions quote the thresholds of the ICD fault table (for example VBUS_OV above 26.0 V);
   `test/header_tables.test.mjs` fails if a description quotes a number the ICD row does not.
@@ -191,6 +206,10 @@ What is verified:
   block or bus exists on the board; all 26 fault bits and 14 channels appear on some block, and each
   channel alarm colours its owner only; block and
   bus status, the 10 s counter window, the LED rules and the limit wording are checked case by case.
+  Synoptic: every block placed once, inside the drawing, with no overlap; every line orthogonal,
+  starting and ending on a box edge or on another line, crossing no box; every block but the test
+  points connected; node texts fit their box and match the telemetry (for example the LDO reads
+  VDDA, the ADC reads the per channel rate, CAN reads BUS OFF on that fault).
 * Policy: the single file build is current, nothing references a remote URL or font, no long dashes,
   no spaced hyphen as punctuation, and no control like button labels.
 * Bridge: framing helpers, command validation, SSE format, recorder, slow client handling, and end to
@@ -198,12 +217,14 @@ What is verified:
   terminal standing in for the serial port.
 * Screenshot script (Playwright, Chromium): replays the demo through the bridge, checks the NORMAL,
   WARNING (unacknowledged, then acknowledged with key A) and fault states, the reduced motion
-  variant, the UI text rules, and the single file build opened from `file://`; any console error,
+  variant, the UI text rules, the BOARD synoptic (the excitation block in alarm, no text overflowing
+  its box), and the single file build opened from `file://`; any console error,
   page error, failed request or HTTP error fails the run.
 
 Screenshots in `screenshots/` (3200 x 2000 px): `01_nominal`, `02_warning`, `03_faults_monitor`,
 `04_faults_panel`, `05_config`, `06_monitor_2min`, `07_events`, `08_system`, `09_commands`,
-`10_sil_live_commands`, `11_sil_live_monitor`, `12_board_faults`, `13_board_exc`, and `sil_01` to `sil_05` from the simulator capture.
+`10_sil_live_commands`, `11_sil_live_monitor`, `12_board_faults` (synoptic), `13_board_exc`
+(excitation switch selected), `14_board_pcb`, and `sil_01` to `sil_05` from the simulator capture.
 
 ## Board geometry
 

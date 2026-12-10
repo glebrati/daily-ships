@@ -13,6 +13,7 @@ import { BOARD_GEOM as G } from './board_geom.js';
 import { fmtNum } from './store.js';
 import { invalidReason } from './tiles.js';
 import { h, setText, setClass, fmtDur } from './ui.js';
+import { synopticMarkup, LINKS as SYN_LINKS, nodeText, mcuRows } from './synoptic.js';
 
 const F = icd.FAULT;
 const CH = icd.CH;
@@ -416,9 +417,12 @@ export class BoardView {
       return h('div.bv-kpi', h('span.bv-kpi-k', { text: k }), v);
     }));
 
-    this.svgWrap = h('div.bv-svg');
+    this.svgWrap = h('div.bv-svg.bv-pcb');
     this.svgWrap.innerHTML = this.svgMarkup();
     this.svg = this.svgWrap.firstElementChild;
+    this.synWrap = h('div.bv-svg.bv-syn');
+    this.synWrap.innerHTML = synopticMarkup();
+    this.syn = this.synWrap.firstElementChild;
 
     const toggle = (label, cls, on) => {
       const i = h('input', { type: 'checkbox', checked: on ? true : null });
@@ -426,22 +430,22 @@ export class BoardView {
       i.addEventListener('change', () => setClass(this.svg, cls, !i.checked));
       return h('label.chk', i, label);
     };
-    const tools = h('div.bv-tools',
-      toggle('TOP COPPER', 'hide-F', true), toggle('INNER 2', 'hide-In2', true), toggle('BOTTOM', 'hide-B', false),
-      toggle('SIGNAL FLOW', 'hide-flow', true), toggle('LABELS', 'hide-lbl', true),
-      h('span.bv-legend', ...['ok', 'caution', 'warning', 'passive'].map((s) => h('span.bv-leg', h('i.bv-dot.st-' + s), STATUS_TEXT[s]))));
-
-    this.cards = new Map();
-    const grid = h('div.bv-blocks', ...BLOCKS.map((b) => {
-      const sum = h('span.bv-card-sum', { text: dash });
-      const card = h('button.bv-card', { type: 'button', dataset: { blk: b.id }, onclick: () => this.select(this.sel === b.id ? null : b.id) },
-        h('span.bv-card-head', h('i.bv-dot'), h('span.bv-card-name', { text: b.name })), sum);
-      this.cards.set(b.id, { card, sum });
-      return card;
+    this.viewBtns = {};
+    const seg = h('div.seg.bv-views', ...[['syn', 'SYNOPTIC'], ['pcb', 'PCB']].map(([k, t]) => {
+      const b = h('button', { type: 'button', text: t, onclick: () => this.setView(k) });
+      this.viewBtns[k] = b;
+      return b;
     }));
+    this.pcbTools = h('span.bv-layers',
+      toggle('Top copper', 'hide-F', true), toggle('Inner 2', 'hide-In2', true), toggle('Bottom', 'hide-B', false),
+      toggle('Signal flow', 'hide-flow', true), toggle('Labels', 'hide-lbl', true));
+    const tools = h('div.bv-tools', seg, this.pcbTools,
+      h('span.bv-legend', ...['caution', 'warning', 'passive'].map((s) => h('span.bv-leg', h('i.bv-dot.st-' + s), STATUS_TEXT[s].toLowerCase())),
+        h('span.bv-leg.muted', { text: 'nominal blocks stay neutral' })));
 
     this.detail = h('aside.bv-detail');
-    root.append(h('div.bv', h('div.bv-left', kpiRow, h('div.bv-stage', this.svgWrap), tools, grid), this.detail));
+    this.left = h('div.bv-left', kpiRow, tools, h('div.bv-stage', this.synWrap, this.svgWrap));
+    root.append(h('div.bv', this.left, this.detail));
 
     // element indexes for fast updates
     this.blkEls = new Map([...this.svg.querySelectorAll('g.blk')].map((g) => [g.dataset.blk, g]));
@@ -456,16 +460,55 @@ export class BoardView {
     }
     this.hlEls = [];
 
-    this.svg.addEventListener('click', (e) => {
+    // synoptic indexes
+    this.synNodes = new Map();
+    for (const g of this.syn.querySelectorAll('g.nd[data-blk]')) {
+      this.synNodes.set(g.dataset.blk, { g, val: g.querySelector('.nd-val'), sub: g.querySelector('.nd-sub'), rows: [...g.querySelectorAll('.nd-v')] });
+    }
+    this.synLinks = new Map([...this.syn.querySelectorAll('g.lk')].map((g) => [g.dataset.link, g]));
+    this.synLbls = new Map([...this.syn.querySelectorAll('text.lk-lbl')].map((e) => [e.dataset.lbl, e]));
+
+    const pick = (e) => {
       const g = e.target.closest && e.target.closest('[data-blk]');
       this.select(g ? (this.sel === g.dataset.blk ? null : g.dataset.blk) : null);
+    };
+    this.svg.addEventListener('click', pick);
+    this.syn.addEventListener('click', pick);
+    this.syn.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      pick(e);
     });
     this.svg.addEventListener('pointerover', (e) => {
       const g = e.target.closest && e.target.closest('[data-blk]');
       this.hover(g ? g.dataset.blk : null);
     });
     this.svg.addEventListener('pointerleave', () => this.hover(null));
+    this.setView('syn');
     this.select(null);
+  }
+
+  setView(v) {
+    this.view = v;
+    setClass(this.left, 'v-syn', v === 'syn');
+    setClass(this.left, 'v-pcb', v === 'pcb');
+    for (const [k, b] of Object.entries(this.viewBtns)) {
+      setClass(b, 'active', k === v);
+      b.setAttribute('aria-pressed', k === v ? 'true' : 'false');
+    }
+  }
+
+  /** State of a synoptic line: off, on, idle, fault, or unk (not reported). */
+  linkState(l, x) {
+    if (!x.tlm || x.stale) return 'off';
+    if (l.id === 'vbus_usb') return 'unk'; // USB VBUS presence is not in the ICD
+    const t = x.tlm;
+    if (l.id === 'vexc') return bit(t.fault_mask, F.EXC_OC) || bit(t.fault_mask, F.VEXC_LOW) || !bit(t.valid_mask, CH.VEXC) ? 'fault' : 'on';
+    const bus = BUSES.find((b) => b.id === l.bus);
+    if (l.kind !== 'data') return bus && bus.faults.some((f) => bit(t.fault_mask, f)) ? 'fault' : 'on';
+    if (bus) return busState(bus, x);
+    if (l.bus === 'debug') return 'idle';
+    return x.flowing ? 'on' : 'idle';
   }
 
   svgMarkup() {
@@ -587,10 +630,9 @@ export class BoardView {
     setClass(this.svg, 'focus', !!id);
     for (const [bid, g] of this.blkEls) setClass(g, 'sel', bid === id);
     for (const [bid, e] of this.bboxEls) setClass(e, 'on', bid === id);
-    for (const [bid, c] of this.cards) {
-      setClass(c.card, 'sel', bid === id);
-      c.card.setAttribute('aria-pressed', bid === id ? 'true' : 'false');
-    }
+    setClass(this.syn, 'focus', !!id);
+    for (const [bid, n] of this.synNodes) setClass(n.g, 'sel', bid === id);
+    for (const l of SYN_LINKS) setClass(this.synLinks.get(l.id), 'hl', !!id && (l.from === id || l.to === id));
     const b = BLOCKS.find((x) => x.id === id);
     if (b) {
       for (const nm of b.nets) {
@@ -614,11 +656,18 @@ export class BoardView {
       const st = boardStats();
       this.dv.overview = h('div.bv-ov');
       this.dv.buses = BUSES.map((bus) => ({ bus, chip: h('span.chip') }));
+      this.dv.subs = BLOCKS.map((b) => {
+        const dot = h('i.bv-dot');
+        const sum = h('span.bv-sub-v');
+        const row = h('button.bv-sub', { type: 'button', dataset: { blk: b.id }, onclick: () => this.select(b.id) }, dot, h('span.bv-sub-k', { text: b.name }), sum);
+        return { b, row, dot, sum };
+      });
       D.append(
-        h('div.bv-dhead', h('h3', { text: 'WHOLE BOARD' }), h('span.muted.small', { text: 'click a part or a block' })),
-        h('p.bv-role', { text: `REMS-DAQ-01 rev A: ${st.w} x ${st.h} mm, 4 layers, ${st.parts} parts, ${st.pads} pads, ${st.tracks} track segments, ${st.vias} vias, ${st.nets} nets. Drawn from the routed KiCad file; every block below is tied to the telemetry that describes it.` }),
-        h('h4', { text: 'BLOCK STATUS' }), this.dv.overview,
-        h('h4', { text: 'BUSES AND SIGNAL PATHS' }),
+        h('div.bv-dhead', h('h3', { text: 'REMS-DAQ-01 REV A' }), h('span.muted.small', { text: 'select a block' })),
+        h('p.bv-role', { text: `${st.w} x ${st.h} mm, 4 layers, ${st.parts} parts, ${st.tracks} track segments, ${st.vias} vias, ${st.nets} nets, from the routed KiCad file. Each block is tied to the telemetry that describes it.` }),
+        this.dv.overview,
+        h('h4', { text: 'SUBSYSTEMS' }), h('div.bv-subs', ...this.dv.subs.map((r) => r.row)),
+        h('h4', { text: 'BUSES' }),
         h('div.bv-rows', ...this.dv.buses.map(({ bus, chip }) =>
           h('div.bv-row', h('span.k', bus.name), h('span.v', chip), h('span.src', { text: bus.src, title: SRC[bus.src] })))),
         this.legend());
@@ -692,10 +741,25 @@ export class BoardView {
       const g = this.blkEls.get(b.id);
       const cls = 'blk st-' + st + (b.id === this.sel ? ' sel' : '');
       if (g && g.getAttribute('class') !== cls) g.setAttribute('class', cls);
-      const c = this.cards.get(b.id);
-      const ccls = 'bv-card st-' + st + (b.id === this.sel ? ' sel' : '');
-      if (c.card.className !== ccls) c.card.className = ccls;
-      setText(c.sum, this.summary(b, x, st));
+      const n = this.synNodes.get(b.id);
+      if (n) {
+        const ncls = 'nd st-' + st + (b.id === this.sel ? ' sel' : '');
+        if (n.g.getAttribute('class') !== ncls) n.g.setAttribute('class', ncls);
+        if (n.rows.length) {
+          mcuRows(x).forEach(([, v], i) => n.rows[i] && setText(n.rows[i], v));
+        } else {
+          const [v, sub] = nodeText(b.id, x);
+          setText(n.val, v);
+          setText(n.sub, (st === 'caution' || st === 'warning' ? this.reason(b, x) : '') || sub);
+        }
+      }
+    }
+    for (const l of SYN_LINKS) {
+      const g = this.synLinks.get(l.id);
+      const cls = `lk lk-${l.kind} ${this.linkState(l, x)}${g.classList.contains('hl') ? ' hl' : ''}`;
+      if (g.getAttribute('class') !== cls) g.setAttribute('class', cls);
+      const t = this.synLbls.get(l.id);
+      if (t) setText(t, l.text(x));
     }
     for (const bus of BUSES) {
       const st = busState(bus, x);
@@ -715,13 +779,18 @@ export class BoardView {
     this.updateDetail(x, statuses);
   }
 
+  /** Why a block is not nominal: its active fault bits, else its check. */
+  reason(b, x) {
+    const t = x.tlm;
+    if (!t) return '';
+    const active = (b.faults || []).filter((f) => bit(t.fault_mask, f)).map((f) => icd.FAULT_NAME[f]);
+    return active.length ? active.join(' ') : checkOf(b, x).why;
+  }
+
   summary(b, x, st) {
     if (st === 'nodata') return 'no telemetry yet';
     if (st === 'stale') return 'link lost';
-    const t = x.tlm;
-    const active = (b.faults || []).filter((f) => bit(t.fault_mask, f)).map((f) => icd.FAULT_NAME[f]);
-    if (active.length) return active.join(' ');
-    const why = st === 'caution' || st === 'warning' ? checkOf(b, x).why : '';
+    const why = st === 'caution' || st === 'warning' ? this.reason(b, x) : '';
     if (why) return why;
     if ((b.channels || []).length) {
       return b.channels.slice(0, 2).map((ch) => `${this.store.label(ch)} ${chv(x, ch, this.store.unit(ch))}`).join('  ');
@@ -751,6 +820,14 @@ export class BoardView {
             ? h('div.bv-att', ...attention.map((b) => h('button.bv-att-item', { type: 'button', onclick: () => this.select(b.id) },
               h('span.chip.' + STATUS_CHIP[statuses.get(b.id)].split(' ').join('.'), { text: STATUS_TEXT[statuses.get(b.id)] }), ' ', b.name, ': ', this.summary(b, x, statuses.get(b.id)))))
             : h('p.muted.small', { text: x.tlm ? 'Every monitored block is nominal.' : 'Waiting for telemetry: connect a source or start the demo replay.' }));
+      }
+      for (const r of dv.subs) {
+        const st = statuses.get(r.b.id);
+        const cls = 'bv-sub st-' + st;
+        if (r.row.className !== cls) r.row.className = cls;
+        const dcls = 'bv-dot st-' + st;
+        if (r.dot.className !== dcls) r.dot.className = dcls;
+        setText(r.sum, this.summary(r.b, x, st));
       }
       for (const { bus, chip } of dv.buses) {
         const st = busState(bus, x);

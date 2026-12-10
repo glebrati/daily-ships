@@ -83,6 +83,18 @@ test('an ACK that answers nothing pending is reported, not matched', async () =>
   await link.disconnect();
 });
 
+test('in a replay, ACKs belong to the recorded session and are logged as info, not as a caution', async () => {
+  const store = new TelemetryStore();
+  const link = new Link(store);
+  const rec = { kind: 'replay', label: 'rec', readOnly: true, async connect(onBytes, onStatus) { rec.onBytes = onBytes; onStatus({ state: 'connected', detail: 'test' }); }, async write() {}, async disconnect() {} };
+  await link.connect(rec);
+  link.ingest(icd.frame(icd.MSG.ACK, 7, 0, icd.encodeAck({ cmd_id: icd.CMD.PING, status: icd.ACK_STATUS.OK, cmd_seq: 12 })));
+  const ev = store.events.find((x) => x.name === 'ACK');
+  assert.match(ev.text, /^Recorded ACK for PING seq 12: OK/);
+  assert.equal(ev.sev, 0);
+  await link.disconnect();
+});
+
 test('intact device message with the wrong payload length is dropped and counted, the link keeps going', async () => {
   const { link, store } = await connected(() => icd.ACK_STATUS.OK);
   const good = icd.frame(icd.MSG.HEALTH, 1, 1000, new Uint8Array(icd.PAYLOAD_LEN.HEALTH));

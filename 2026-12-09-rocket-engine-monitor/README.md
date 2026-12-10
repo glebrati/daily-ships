@@ -8,7 +8,7 @@ boîtier imprimable et un rapport d'ingénierie.
 
 ![Console sol sur l'enregistrement de démonstration](dashboard/screenshots/02_warning.png)
 
-![Page BOARD : la carte routée, chaque bloc relié à sa télémétrie](dashboard/screenshots/12_board_faults.png)
+![Page BOARD, vue synoptique : chaque bloc de la carte relié à sa télémétrie, défaut d'excitation en cours](dashboard/screenshots/12_board_faults.png)
 
 ## Ce que le système fait, et ce qu'il ne fait pas
 
@@ -39,7 +39,7 @@ sources de ce qui reste à mesurer.
 | Cohérence schéma et carte | 525 broches comparées, 0 écart |
 | Coût BOM | 90,38 USD par carte pour 5 cartes (estimations signalées comme telles) ; chaque ligne JLCPCB a un code LCSC, tout était en stock le 2026-12-10 |
 | Firmware | C11, boucle 100 Hz non bloquante ; cible : 39 252 o de flash sur 128 Ko, 0 warning ; binaire prêt à flasher dans `firmware/release/` |
-| Tests logiciels | 15 exécutables firmware (5317 vérifications), 151 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
+| Tests logiciels | 15 exécutables firmware (5317 vérifications), 155 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
 | Exigences | 72 : 22 vérifiées par analyse, 13 par inspection, 5 par simulation, 15 partiellement par simulation, 1 prévue en simulation, 16 en attente de matériel |
 
 ## Contenu

@@ -165,6 +165,11 @@ export class Link {
     if (!p || p.entry.cmdId !== f.cmd_id) {
       // an ACK that answers nothing pending: late (after TIMEOUT), from another host, or garbled
       const what = icd.CMD_NAME[f.cmd_id] ?? '0x' + icd.hex(f.cmd_id, 2);
+      if (this.transport?.kind === 'replay') {
+        // a replay sends nothing, so every ACK in it answered a command of the recorded session
+        this.store.hostEvent(0, 'ACK', `Recorded ACK for ${what} seq ${f.cmd_seq}: ${statusName}`, hostMs);
+        return;
+      }
       this.store.hostEvent(1, 'ACK', `Unmatched ACK for ${what} seq ${f.cmd_seq}: ${statusName}`, hostMs);
       return;
     }
