@@ -29,7 +29,7 @@ test policy chapter and checked by a script.
 | Manufacturing files | Gerber X2, Excellon, drill maps, placement files (KiCad and JLCPCB), assembly drawing, board STEP | `hardware/fab/` |
 | BOM | Every part with manufacturer, part number, key specifications, estimated price, supplier links and the reason for the choice | `hardware/bom/` |
 | Firmware | Portable C11 core, five device drivers, application, STM32G474 BSP, software in the loop simulator | `firmware/` |
-| Dashboard | Browser console with live values, charts, power, health, faults, events and commands; Python bridge for USB, UART, simulator and replay | `dashboard/` |
+| Dashboard | Browser console with live values, charts, power, health, faults, events and commands, and a view of the routed board with every block tied to its telemetry; Python bridge for USB, UART, simulator and replay | `dashboard/` |
 | Enclosure | Parametric CadQuery model, STEP and STL per part, six dimensioned drawings, interference check | `mechanical/` |
 | Assembly | Assembly and bring up guide | Chapter 13 |
 | Verification | Test and validation report, hardware test plan, 72 requirements in a verification matrix | Chapters 3, 14, 15 |
@@ -76,7 +76,7 @@ test policy chapter and checked by a script.
 | Design calculations | 90 checks: 66 OK, 20 tight, 4 negative, each tied to a documented finding |
 | Firmware tests (unit and SIL, with sanitizers) | 15 executables, 5317 checks, 0 failed |
 | STM32G474 build | 0 warnings, 39 252 B flash (30 % of 128 KiB), 18 312 B RAM; prebuilt image with SHA256 sums in `firmware/release/` |
-| Dashboard and bridge | 138 and 16 tests pass; end to end against the simulator: 12 of 12 commands acknowledged |
+| Dashboard and bridge | 151 and 16 tests pass; end to end against the simulator: 12 of 12 commands acknowledged |
 | Enclosure interference | 297 solid pairs without overlap, 37 clearances within limits |
 | BOM | 22 tests pass; 90.38 USD per board for 5 boards (estimates marked as such); every JLCPCB line has an LCSC code and was in stock on 2026-12-10 |
 

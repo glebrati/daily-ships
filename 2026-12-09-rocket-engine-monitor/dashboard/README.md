@@ -84,7 +84,7 @@ python3 dashboard/tools/make_standalone.py --check  # the node tests run this
 * Top bar: link state, data source, device mode, master annunciator (WARNING red, CAUTION amber,
   NORMAL green; an unacknowledged warning blinks, or shows a steady outline under reduced motion),
   MASTER ACK, NOR log and capture indicators, UTC and mission elapsed time.
-* Keys: A is MASTER ACK, 1 to 6 select the pages, Space toggles replay.
+* Keys: A is MASTER ACK, 1 to 7 select the pages, Space toggles replay.
 * Tiles: value, unit and a limit bar with the caution and warning bands of the active config.
   An invalid channel shows `----` with the reason (TC OPEN, EXC OFF, STALE, NO LINK and so on).
 * Strip charts: temperatures (TC1, TC2, CJ1, CJ2), pressure and analog (P1, P2, AIN3, AIN4), power
@@ -98,6 +98,25 @@ python3 dashboard/tools/make_standalone.py --check  # the node tests run this
 * COMMANDS: the ICD host commands above. Mode changes, excitation, BIT, SET_LIMITS, SET_CAL and SAVE
   CONFIG ask for confirmation; LOG_ERASE needs the word ERASE typed. Flash log download runs LOG_DUMP into CSV.
 * CONFIG: the GET_CONFIG table of all 14 channels and an editor for SET_LIMITS and SET_CAL.
+* BOARD: the routed REMS-DAQ-01 drawn from `hardware/kicad/REMS-DAQ-01.kicad_pcb` (184 parts, 578
+  pads, 1493 track segments, 293 vias on the top, inner 2 and bottom copper layers, each layer can be
+  hidden). The 23 electronic blocks of the schematic (power input, power monitor, buck, OR, LDO,
+  excitation switch, ADC, the four analog inputs, both thermocouples, MCU, USB, CAN, flash, display,
+  LEDs and so on) are coloured by their live state: fault bits and channel alarms, plus two checks
+  (BIT result or a loop overrun for the MCU, bad or lost frames for the USB link, each counted only
+  if it happened in the last 10 s of device time). A channel alarm colours the block that owns the
+  quantity (VEXC on the excitation switch, not on the divider that measures it; V5 on both the buck
+  and the USB OR, either can cause it). Signal flow is animated along the real copper of
+  each bus (power path, sensor nets, SPI1, I2C2, USB, SPI3 in RECORD only, SPI2, FDCAN2) and turns
+  red on a bus fault. The status LEDs D5 to D9 and the buzzer follow the firmware rules of `app_io.c`
+  (RUN 1 Hz in MONITOR and CAL, steady in RECORD, 4 Hz in SAFE; CAUTION; WARNING 2 Hz until
+  acknowledged; LOG in RECORD). Click a part or a block card for its channels with a 30 s sparkline
+  and limits, state rows, fault bits (active, sticky, clear, with counts), parts with MPN and
+  description, and the highlighted copper nets. Every value carries its source: M measured on the
+  board and sent in TLM, HEALTH or INFO; L measured by this console on the link; D derived from the
+  firmware behaviour; N not reported by the ICD (whether a display is fitted, the SW4 termination
+  position, presses of the ACK button SW3, a debug probe, devices on the Qwiic connector, test points
+  TP3 and TP5). The page shows nothing the ICD does not carry.
 
 ## Architecture
 
@@ -117,9 +136,11 @@ host command  ->  CommandEncoder (icd.js)  ->  transport.write  ->  ACK correlat
 | `js/store.js` | 100 Hz sample ring (10 min), 100 ms min and max buckets, alarm episodes from mask edges, events |
 | `js/chart.js` | canvas strip chart with per pixel column decimation, limit lines, lanes, hover |
 | `js/tiles.js`, `js/panels.js`, `js/control.js` | tiles, fault, alarm, event and health panels, commands, config, log download |
+| `js/board.js` | BOARD page: blocks and buses tied to telemetry, status logic, LED rules, SVG of the board |
+| `js/board_geom.js` | generated from the KiCad board by `tools/make_board_geom.py`: outline, parts, pads, tracks, vias, nets |
 | `js/app.js`, `index.html`, `css/console.css` | page wiring, top bar, keyboard, render loop |
 | `bridge/bridge.py` | local bridge (stdlib only) |
-| `tools/` | demo recording generator, single file packer, screenshot script |
+| `tools/` | demo recording generator, single file packer, board geometry extractor, screenshot script |
 
 Rendering is throttled: charts at 20 Hz (4 Hz under reduced motion), tiles and top bar at 10 Hz,
 tables at 4 Hz, whatever the input rate.
@@ -134,7 +155,7 @@ node dashboard/tools/screenshot.mjs --recording recordings/sil_faults_demo.rems 
 node dashboard/tools/sil_smoke.mjs                # needs firmware/build/rems_sil
 ```
 
-Results on 2026-12-09: node 138 tests, 138 pass, 0 fail, 0 skipped. Python 16 tests, all pass.
+Results on 2026-12-10: node 151 tests, 151 pass, 0 fail, 0 skipped. Python 16 tests, all pass.
 Both screenshot runs and the simulator check exit 0 with no console errors.
 
 What is verified:
@@ -165,6 +186,11 @@ What is verified:
   the length counter (status bar `len`, SYSTEM HEALTH, `rx err`) and the link keeps working.
 * Fault descriptions quote the thresholds of the ICD fault table (for example VBUS_OV above 26.0 V);
   `test/header_tables.test.mjs` fails if a description quotes a number the ICD row does not.
+* BOARD page (`test/board.test.mjs`): the geometry matches the current KiCad file; every part except
+  the mounting holes and fiducials belongs to exactly one block; every main part and net named by a
+  block or bus exists on the board; all 26 fault bits and 14 channels appear on some block, and each
+  channel alarm colours its owner only; block and
+  bus status, the 10 s counter window, the LED rules and the limit wording are checked case by case.
 * Policy: the single file build is current, nothing references a remote URL or font, no long dashes,
   no spaced hyphen as punctuation, and no control like button labels.
 * Bridge: framing helpers, command validation, SSE format, recorder, slow client handling, and end to
@@ -177,7 +203,17 @@ What is verified:
 
 Screenshots in `screenshots/` (3200 x 2000 px): `01_nominal`, `02_warning`, `03_faults_monitor`,
 `04_faults_panel`, `05_config`, `06_monitor_2min`, `07_events`, `08_system`, `09_commands`,
-`10_sil_live_commands`, `11_sil_live_monitor`, and `sil_01` to `sil_05` from the simulator capture.
+`10_sil_live_commands`, `11_sil_live_monitor`, `12_board_faults`, `13_board_exc`, and `sil_01` to `sil_05` from the simulator capture.
+
+## Board geometry
+
+```sh
+/usr/bin/python3 dashboard/tools/make_board_geom.py          # needs KiCad 7 (pcbnew module)
+/usr/bin/python3 dashboard/tools/make_board_geom.py --check  # exit 1 if board_geom.js is stale
+```
+
+`board_geom.js` stores the first 16 hex digits of the SHA 256 of the `.kicad_pcb` file; the node test
+fails when the board changes and the geometry was not regenerated. Run `make_standalone.py` after it.
 
 ## Demo recording
 

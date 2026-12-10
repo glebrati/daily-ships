@@ -37,7 +37,7 @@ and every number was copied from its output.
 | Firmware | `make -C firmware test sil`, 15 executables with sanitizers | Simulation | 5317 checks, 0 failed |
 | Firmware target | STM32G474 build, `make verify` | Inspection | 0 warnings; flash 39 252 B (30.0 % of 128 KiB), RAM 18 312 B (14.0 %); register constants match the ST headers; release image identical to a fresh build |
 | ICD | 12 golden vectors decoded and encoded by the C core, the Python reference, the JavaScript console and the bridge | Simulation | All match |
-| Dashboard | `node --test dashboard/test/` | Simulation | 138 tests pass |
+| Dashboard | `node --test dashboard/test/` | Simulation | 151 tests pass |
 | Bridge | `python3 -m unittest` on `dashboard/bridge` | Simulation | 16 tests OK |
 | Dashboard end to end | `node dashboard/tools/sil_smoke.mjs` against the SIL | Simulation | 12 of 12 host commands acknowledged, LOG_DUMP 200 records, 823 frames, 0 errors, 0 lost |
 | Dashboard rendering | Two screenshot tours, synthetic and SIL recordings | Simulation | No console errors |
@@ -180,8 +180,10 @@ once during integration, with the VBUS warning limit, and the test caught it.
 
 ## 7. Dashboard and bridge
 
-* `node --test dashboard/test/`: 138 tests pass. They cover framing, ICD
-  vectors, ICD tables, link handling, console logic and the command policy.
+* `node --test dashboard/test/`: 151 tests pass. They cover framing, ICD
+  vectors, ICD tables, link handling, console logic, the command policy and
+  the BOARD page (geometry matches the KiCad file, every part in one block,
+  all 26 fault bits and 14 channels placed, LED rules of `app_io.c`).
 * Bridge unit tests: 16 OK.
 * Screenshot tours on the synthetic recording and on the real SIL capture:
   no console errors.

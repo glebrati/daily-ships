@@ -110,6 +110,16 @@ async function demoTour(page) {
     return s.devMs - s.firstDevMs >= 60000 && (s.tlm.fault_mask & (1 << 8));
   }, null, 'EXC_OC active at 60 s');
   await shot(page, '03_faults_monitor', 'MONITOR, EXC_OC and TC2_OPEN active, invalid channels shown as ----');
+  // the same state on the routed board: affected blocks, then the excitation switch in detail
+  await page.evaluate(() => window.remsConsole.showPage('board'));
+  await page.waitForTimeout(400);
+  const exc = await page.getAttribute('.bv-card[data-blk="exc"]', 'class');
+  if (!/st-(caution|warning)/.test(exc || '')) problems.push('BOARD: excitation block not flagged during EXC_OC: ' + exc);
+  await shot(page, '12_board_faults', 'BOARD page, EXC_OC and TC2_OPEN on the routed PCB');
+  await page.click('.bv-card[data-blk="exc"]');
+  await page.waitForTimeout(400);
+  await shot(page, '13_board_exc', 'BOARD page, sensor excitation switch selected: values, fault bits, parts, copper');
+  await page.click('.bv-card[data-blk="exc"]');
   await page.evaluate(() => window.remsConsole.showPage('faults'));
   await page.waitForTimeout(400);
   await shot(page, '04_faults_panel', 'FAULTS & ALARMS page, 26 fault bits and alarm history');

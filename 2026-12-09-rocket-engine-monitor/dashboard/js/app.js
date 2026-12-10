@@ -7,6 +7,7 @@ import { SerialTransport, BridgeTransport, ReplayTransport } from './transports.
 import { TileGrid } from './tiles.js';
 import { FaultMatrix, FaultTable, ActiveAlarms, AlarmHistory, EventLog, HealthPanel } from './panels.js';
 import { CommandPanel, ConfigPanel, LogDump, sendCmd } from './control.js';
+import { BoardView } from './board.js';
 import { $, $$, setText, setClass, fmtUtc, fmtMet, initDialog, toast, download, stamp, reducedMotion } from './ui.js';
 
 const DEMO_URL = 'recordings/demo_faults.rems';
@@ -60,6 +61,12 @@ const health = new HealthPanel($('#health'), store, link);
 const commands = new CommandPanel($('#commands'), link, store);
 const config = new ConfigPanel($('#config'), link, store);
 const logDump = new LogDump($('#logdump'), link, store);
+const board = new BoardView($('#board'), store, link, () => ({
+  stale: linkStale(),
+  flowing: !!store.tlm && !linkStale() && link.state === 'connected' && !(state.replay && !state.replay.playing),
+  unacked: state.unackedWarning,
+  source: sourceDescription().join(', '),
+}));
 
 const pages = {
   monitor: [faultMatrix, activeAlarms, recentEvents],
@@ -68,6 +75,7 @@ const pages = {
   system: [health],
   command: [commands, logDump],
   config: [config],
+  board: [board],
 };
 
 // --------------------------------------------------------------- pages
@@ -80,6 +88,7 @@ function showPage(name) {
     t.setAttribute('aria-selected', on ? 'true' : 'false');
   }
   for (const p of $$('.page')) setClass(p, 'active', p.id === 'page-' + name);
+  setClass(document.body, 'pg-board', name === 'board'); // the board page has its own KPI row
   if (name === 'events') eventLog.rebuild();
   updatePanels(true);
   for (const c of charts) c.ranges.clear();
@@ -147,7 +156,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'a' || e.key === 'A') {
     e.preventDefault();
     masterAck();
-  } else if (/^[1-6]$/.test(e.key)) {
+  } else if (/^[1-7]$/.test(e.key)) {
     showPage(Object.keys(pages)[Number(e.key) - 1]);
   } else if (e.key === ' ' && state.replay) {
     e.preventDefault();

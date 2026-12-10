@@ -8,6 +8,8 @@ boîtier imprimable et un rapport d'ingénierie.
 
 ![Console sol sur l'enregistrement de démonstration](dashboard/screenshots/02_warning.png)
 
+![Page BOARD : la carte routée, chaque bloc relié à sa télémétrie](dashboard/screenshots/12_board_faults.png)
+
 ## Ce que le système fait, et ce qu'il ne fait pas
 
 REMS **mesure, surveille, enregistre et signale**. Il ne commande rien : pas
@@ -37,7 +39,7 @@ sources de ce qui reste à mesurer.
 | Cohérence schéma et carte | 525 broches comparées, 0 écart |
 | Coût BOM | 90,38 USD par carte pour 5 cartes (estimations signalées comme telles) ; chaque ligne JLCPCB a un code LCSC, tout était en stock le 2026-12-10 |
 | Firmware | C11, boucle 100 Hz non bloquante ; cible : 39 252 o de flash sur 128 Ko, 0 warning ; binaire prêt à flasher dans `firmware/release/` |
-| Tests logiciels | 15 exécutables firmware (5317 vérifications), 138 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
+| Tests logiciels | 15 exécutables firmware (5317 vérifications), 151 tests console, 16 tests passerelle, essai de bout en bout console contre simulateur |
 | Exigences | 72 : 22 vérifiées par analyse, 13 par inspection, 5 par simulation, 15 partiellement par simulation, 1 prévue en simulation, 16 en attente de matériel |
 
 ## Contenu
@@ -51,7 +53,7 @@ sources de ce qui reste à mesurer.
 | `hardware/gen/` | Générateur unique : `design.py` décrit la carte, tout le reste en est dérivé |
 | `analysis/` | 90 vérifications de marges, constats F-01 à F-13, exigences et matrice de vérification |
 | `firmware/` | Cœur portable, pilotes, application, BSP STM32G474, simulateur SIL, tests |
-| `dashboard/` | Console sol dans le navigateur et passerelle Python (USB, UART, SIL, rejeu) |
+| `dashboard/` | Console sol dans le navigateur (dont la page BOARD : la carte routée reliée à la télémétrie) et passerelle Python (USB, UART, SIL, rejeu) |
 | `mechanical/` | Boîtier paramétrique CadQuery, STEP et STL, 6 plans cotés, rendus, contrôle d'interférences |
 | `docs/` | ICD, plan de test, montage et mise en service, rapport de test, rapport PDF |
 
